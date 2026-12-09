@@ -1502,6 +1502,80 @@ class CoreStability(unittest.TestCase):
             self.assert_card(backend.boot()["live"], 50000, 50000)
 
 
+    def test_53_sync_center_shows_uncertain_then_confirmed_card_write(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            backend.save(1)
+            page = session.page()
+            open_edit(page, tx_id(1))
+            date_edit(page, DAY_24)
+            session.reply(page, "monoSaveRecovery086", "drop-after")
+            page.clock.fast_forward(46000)
+            page.locator('#liveDialog button').get_by_text("Close", exact=True).click()
+            page.evaluate("go('activity')")
+            page.get_by_role("button", name="Review unresolved changes").click()
+            panel = page.locator("#syncCenter090")
+            self.assertIn("Outcome uncertain", panel.inner_text())
+            self.assertNotIn("All changes synced", panel.inner_text())
+            self.assertIn(DAY_24, panel.inner_text())
+            self.assertIn("Mandiri credit card", panel.inner_text())
+            panel.get_by_role("button", name="Check outcome", exact=True).click()
+            session.reply(page, "monoCheckTxRecovery085")
+            self.assertIn("All changes synced", panel.inner_text())
+            self.assertEqual(len(backend.call("rows", "Transactions")), 2)
+            self.assert_card(backend.boot()["live"], 50000, 50000)
+
+    def test_54_product_views_preserve_navigation_and_financial_inputs(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            office = tx_id(70)
+            context = dict(qid=tx_id(71), method="monoContext06",
+                           p=dict(id=office, name="Office", group="CONTEXT", action="save"))
+            self.assertEqual(backend.batch(context)["acked"], [context["qid"]])
+            for serial, month in enumerate(range(4,12), 1):
+                backend.save(serial, account="wallet", date=f"2026-{month:02d}-25", amount=5000,
+                             name="Office lunch", tags=[office])
+            backend.call("monoValuationLive", dict(id=tx_id(60), goal="goal", date=TODAY, value=100000, capital=90000))
+            page = session.page()
+            for viewport in ({"width":375,"height":812}, {"width":430,"height":932}):
+                page.set_viewport_size(viewport)
+                self.assertTrue(page.locator('[data-widget08="quick"]').is_hidden())
+                self.assertEqual(page.locator("#wallets .wallet090").count(), 2)
+                self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), viewport["width"])
+            open_add(page, account="wallet", category="food")
+            self.assertTrue(page.locator('[data-ob="lv.date"]').is_visible())
+            self.assertTrue(page.locator('[data-ob="lv.name"]').is_visible())
+            self.assertEqual(page.locator('[data-ob="lv.name"]').evaluate("(input)=>input.closest('label').nextElementSibling.className"), "note084-sug")
+            self.assertIn("Office lunch", page.locator(".note084-sug").inner_text())
+            page.get_by_role("button", name="Close", exact=True).click()
+            page.evaluate("go('budget'); qaPickCategory('food')")
+            self.assertGreaterEqual(page.locator(".trend090-col").count(), 8)
+            self.assertEqual(page.locator(".note084-spark").count(), 0)
+            page.locator("button[data-note084]").first.click()
+            self.assertIn("Office lunch", page.locator("#allTx").inner_text())
+            page.evaluate("go('budget');qaInsightSet('context');qaPickContext(" + json.dumps(office) + ")")
+            self.assertIn("Office lunch", page.locator("#qaTrends").inner_text())
+            page.evaluate("go('home');go('budget')")
+            self.assertEqual(page.evaluate("qaInsightMode"), "category")
+            page.evaluate("go('wealth')")
+            page.get_by_role("button", name="Details", exact=True).click()
+            self.assertIn("Unrealized gain or loss", page.locator("#obInvestments").inner_text())
+            self.assertIn("Valuation history", page.locator("#obInvestments").inner_text())
+            self.assertEqual(page.locator(".qa-invest").count(), 0)
+
+    def test_55_same_timestamp_investment_keeps_valuation_cutover_order(self):
+        with Backend() as backend:
+            backend.save(1, type="INVEST", account="wallet", to="asset", category="", amount=25000, date=TODAY)
+            backend.call("monoValuationLive", dict(id=tx_id(10), goal="goal", date=TODAY, value=120000, capital=90000))
+            second = transaction(2, type="INVEST", account="wallet", to="asset", category="", amount=15000, date=TODAY)
+            for _ in range(2):
+                self.assertEqual(backend.batch(dict(qid=second["id"], method="monoSaveLive", p=second))["acked"], [second["id"]])
+            view = backend.boot()["live"]
+            self.assertEqual(row(view, "accounts", "wallet")["balance"], 960000)
+            self.assertEqual(row(view, "investments", "goal")["value"], 135000)
+            self.assertEqual(row(view, "investments", "goal")["capital"], 105000)
+            self.assertEqual(len(backend.call("rows", "Transactions")), 2)
+            self.assertEqual(len(row(view, "investments", "goal")["valuations"]), 1)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", choices=("chromium", "webkit"), default="chromium")

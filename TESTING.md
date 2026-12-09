@@ -58,3 +58,7 @@ Phase 1B adds tests 42–50 and keeps the same six known audit failures visible.
 ## v0.9.0 integration
 
 Run the same original suites and the full 55-case audit from the candidate branch. The former six known-failure assertions are now part of the passing control selection. Tests 51–55 cover the two Phase 1B acceptance blockers, Sync Center, product flows at mobile widths, and the same-timestamp investment cutover. The [implementation report](V090_IMPLEMENTATION.md) records device and integration limits.
+
+## v0.9.0 RC1
+
+The expanded audit now includes tests 56–60 for opt-in coalescing, compact reply verification, stale-history fallback, cross-tab submission and reload after a lost callback. The final run passed 60/60. See the [RC1 report](V090_RELEASE_RC1.md) for the synthetic performance measurements and DEV acceptance gates.

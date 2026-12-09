@@ -1,3 +1,9 @@
+# Unreleased · MONO v0.9.0 RC1
+
+- Add opt-in Smart Sync, bounded coalescing and SHA-256-verified compact history updates.
+- Skip hidden Activity row construction and preserve the validated v0.9.0 product workflows.
+- See the [RC1 release, DEV checks and upgrade guide](V090_RELEASE_RC1.md).
+
 # Unreleased · MONO v0.9.0 integration
 
 - Close the two Phase 1B acceptance blockers and address MONO-03, MONO-04, MONO-05, MONO-06, MONO-08 and MONO-09 in the synthetic suite.

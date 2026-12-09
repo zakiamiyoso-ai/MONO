@@ -2,6 +2,8 @@
 
 **Audited baseline** `51cad83c10fab77e8d249e228979dd398c07c282`, the tip of `origin/main` when fetched on 9 December 2026 Jakarta time. It includes engineering foundation PR #1. Application source is v0.8.4. Audit branch `audit/core-stability`.
 
+The test counts below are from the original core audit at `ceb93ee`. The [transaction durability follow-up](TRANSACTION_DURABILITY_AUDIT.md) expands the current runner and records the new results.
+
 ## Executive summary
 
 There are two independent failure paths behind the reported card symptoms. A pending card purchase is eligible for local creation but its date correction and removal use online validation. The current queue guard blocks that correction until reconciliation, and an editor opened while the record is Pending can keep Remove disabled even after background sync confirms it. Separately, a previously confirmed card purchase can lock the editor indefinitely when its direct edit RPC delivers neither callback. A lost response can also make a later retry report that a different date was saved while the original request is the only one recorded.

@@ -3,6 +3,7 @@ const { randomUUID } = require('node:crypto');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { createInterface } = require('node:readline');
+const { performance } = require('node:perf_hooks');
 const vm = require('node:vm');
 
 const root = join(__dirname, '..');
@@ -16,6 +17,8 @@ class AuditDate extends Date {
     return Date.parse(clock);
   }
 }
+
+let profile = null;
 
 class Sheet {
   constructor(header) {
@@ -36,12 +39,24 @@ class Sheet {
 
   getRange(row, column, height = 1, width = 1) {
     return {
-      getValues: () => Array.from({ length: height }, (_, i) =>
-        Array.from({ length: width }, (_, j) => this.rows[row - 1 + i]?.[column - 1 + j] ?? '')),
-      setValues: values => values.forEach((cells, i) => {
-        const target = this.rows[row - 1 + i] ??= [];
-        cells.forEach((value, j) => { target[column - 1 + j] = value; });
-      }),
+      getValues: () => {
+        if (profile) {
+          profile.rangeReads++;
+          profile.cellsRead += height * width;
+        }
+        return Array.from({ length: height }, (_, i) =>
+          Array.from({ length: width }, (_, j) => this.rows[row - 1 + i]?.[column - 1 + j] ?? ''));
+      },
+      setValues: values => {
+        if (profile) {
+          profile.rangeWrites++;
+          profile.cellsWritten += values.reduce((sum, cells) => sum + cells.length, 0);
+        }
+        values.forEach((cells, i) => {
+          const target = this.rows[row - 1 + i] ??= [];
+          cells.forEach((value, j) => { target[column - 1 + j] = value; });
+        });
+      },
       setValue: value => this.getRange(row, column).setValues([[value]]),
     };
   }
@@ -90,7 +105,7 @@ const context = vm.createContext({
       if (id !== properties.MONO_DATABASE_ID) throw new Error('Unexpected synthetic database ID');
       return ss;
     },
-    flush() {},
+    flush() { if (profile) profile.flushes++; },
   },
   PropertiesService: { getScriptProperties: () => ({ getProperty: key => properties[key] }) },
   Utilities: { formatDate, getUuid: randomUUID },
@@ -125,6 +140,54 @@ seed('Investment_Goals', ['goal', 'Asset', 'asset', '', '', true, '']);
 seed('Projects', ['trip', 'Synthetic trip', 'TRAVEL', '2026-11-25', '2026-12-10', 'IDR', 'JPY', '', 'ACTIVE', '']);
 seed('Project_Budgets', ['budget', 'trip', 'travel-food', 200000, true]);
 
+function profileSync({ history, batchSize }) {
+  if (!Number.isInteger(history) || history < 0 || history > 5000 || ![1, 6].includes(batchSize)) {
+    throw new Error('Unsupported profile dimensions');
+  }
+  const table = sheets.Transactions;
+  const savedRows = table.rows;
+  const tx = n => ({
+    id: 'm_' + n.toString(16).padStart(32, '0'), date: '2026-12-05',
+    type: 'EXPENSE', account: 'wallet', category: 'food', name: 'Synthetic profile expense',
+    amount: 1, currency: 'IDR',
+  });
+  table.rows = savedRows.slice(0, 1);
+  const original = context.monoLiveCalcCore082_;
+  try {
+    context.payload = tx(0);
+    run('monoSaveLive(payload)');
+    const sample = table.rows.pop();
+    for (let i = 1; i <= history; i++) {
+      const historical = [...sample];
+      historical[0] = historical[12] = tx(i).id;
+      table.appendRow(historical);
+    }
+    context.payload = {
+      items: Array.from({ length: batchSize }, (_, i) => {
+        const p = tx(history + i + 1);
+        return { qid: p.id, method: 'monoSaveLive', p };
+      }),
+    };
+    profile = { rangeReads: 0, cellsRead: 0, rangeWrites: 0, cellsWritten: 0, flushes: 0, recalcs: 0 };
+    context.monoLiveCalcCore082_ = (...args) => {
+      profile.recalcs++;
+      return original(...args);
+    };
+    const start = performance.now();
+    const result = run('monoSync082(payload)');
+    const elapsed = performance.now() - start;
+    if (result.failed || result.acked.length !== batchSize ||
+        result.live.transactions.length !== history + batchSize) {
+      throw new Error('Profile batch did not fully commit');
+    }
+    return { ...profile, elapsedMs: elapsed, responseBytes: Buffer.byteLength(JSON.stringify(result)) };
+  } finally {
+    profile = null;
+    context.monoLiveCalcCore082_ = original;
+    table.rows = savedRows;
+  }
+}
+
 const allowed = new Set(['monoBoot083', 'monoSaveLive', 'monoSync082', 'monoValuationLive', 'monoPeriodTests_']);
 const readable = new Set(['Transactions', 'Ledger_Postings', 'Audit_Log', 'CC_Settlements']);
 const pipe = createInterface({ input: process.stdin, crlfDelay: Infinity });
@@ -135,6 +198,8 @@ pipe.on('line', line => {
     context.payload = payload;
     if (allowed.has(method)) {
       response = run(method + '(payload)');
+    } else if (method === 'profileSync') {
+      response = profileSync(payload);
     } else if (method === 'rows' && readable.has(payload)) {
       response = sheets[payload].rows.slice(1);
     } else if (method === 'closePeriod') {

@@ -759,6 +759,239 @@ class CoreStability(unittest.TestCase):
                                  "Confirmed purchase still has a disabled Remove control in the open editor")
 
 
+    def test_23_close_immediately_after_each_save_button(self):
+        for another in (False, True):
+            with self.subTest(another=another), Backend() as backend, self.browser_case(backend) as session:
+                page = session.page()
+                open_add(page, account="wallet", category="food", amount=8000, name="Close after Save")
+                request_id = page.evaluate("liveRequest")
+                if another:
+                    page.get_by_role("button", name="Save & add another", exact=True).click()
+                    self.assertNotEqual(page.evaluate("liveRequest"), request_id)
+                else:
+                    save(page)
+                self.assertIn("Saved locally", page.locator("#toast").text_content())
+                self.assertEqual(state(page)["requests"], 0)
+                page.close()
+                self.assertEqual(backend.call("rows", "Transactions"), [])
+                reopened = session.page(seed=False, elapsed_seconds=10)
+                self.assertEqual([q["qid"] for q in state(reopened)["queue"]], [request_id])
+                self.assertTrue(state(reopened)["view"]["transactions"][0]["pending"])
+                self.assertEqual(state(reopened)["requests"], 0)
+                sync(reopened)
+                session.reply(reopened, "monoSync082")
+                self.assertEqual([r[0] for r in backend.call("rows", "Transactions")], [request_id])
+                self.assertEqual(state(reopened)["queue"], [])
+
+    def test_24_rapid_distinct_entries_survive_reload_and_drain_in_order(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            page = session.page()
+            ids = []
+            for i in range(7):
+                open_add(page, account="wallet", category="food", amount=1000 + i, name=f"Rapid {i}")
+                ids.append(page.evaluate("liveRequest"))
+                save(page)
+            self.assertEqual(len(set(ids)), 7)
+            self.assertEqual(state(page)["requests"], 0)
+            page.reload(wait_until="domcontentloaded")
+            self.assertEqual([q["qid"] for q in state(page)["queue"]], ids)
+            self.assertEqual(state(page)["requests"], 0)
+            sync(page)
+            first = session.reply(page, "monoSync082")
+            page.clock.fast_forward(200)
+            last = session.reply(page, "monoSync082")
+            self.assertEqual([item["qid"] for item in first["payload"]["items"]], ids[:6])
+            self.assertEqual([item["qid"] for item in last["payload"]["items"]], ids[6:])
+            self.assertEqual([r[0] for r in backend.call("rows", "Transactions")], ids)
+            self.assertEqual(state(page)["queue"], [])
+            self.assertEqual(row(backend.boot()["live"], "accounts", "wallet")["balance"],
+                             1000000 - sum(range(1000, 1007)))
+
+    def test_25_close_during_submit_before_and_after_commit(self):
+        for mode in ("drop-before", "drop-after"):
+            with self.subTest(mode=mode), Backend() as backend, self.browser_case(backend) as session:
+                page = session.page()
+                open_add(page, account="card_acct", category="food", amount=23000)
+                save(page)
+                qid = state(page)["queue"][0]["qid"]
+                sync(page)
+                session.reply(page, "monoSync082", mode)
+                page.close()
+                self.assertEqual(len(backend.call("rows", "Transactions")), int(mode == "drop-after"))
+                reopened = session.page(seed=False, elapsed_seconds=10)
+                self.assertEqual([q["qid"] for q in state(reopened)["queue"]], [qid])
+                sync(reopened)
+                session.reply(reopened, "monoSync082")
+                self.assertEqual(state(reopened)["queue"], [])
+                self.assertEqual([r[0] for r in backend.call("rows", "Transactions")], [qid])
+                self.assert_card(backend.boot()["live"], 23000, 23000)
+
+    def test_26_injected_queue_loss_before_and_after_commit_has_distinct_outcomes(self):
+        for mode in ("drop-before", "drop-after"):
+            with self.subTest(mode=mode), Backend() as backend, self.browser_case(backend) as session:
+                page = session.page()
+                open_add(page, account="wallet", category="food", amount=6200)
+                save(page)
+                qid = state(page)["queue"][0]["qid"]
+                sync(page)
+                session.reply(page, "monoSync082", mode)
+                # Model loss of this one synthetic browser key, retaining the old snapshot.
+                page.evaluate("id => localStorage.removeItem(key07+'q:'+id)", qid)
+                page.close()
+                reopened = session.page(seed=False, elapsed_seconds=10)
+                self.assertEqual(state(reopened)["queue"], [])
+                self.assertEqual(state(reopened)["view"]["transactions"], [])
+                sync(reopened)
+                session.reply(reopened, "monoSync082")
+                expected = [qid] if mode == "drop-after" else []
+                self.assertEqual([t["id"] for t in state(reopened)["view"]["transactions"]], expected)
+                self.assertEqual([r[0] for r in backend.call("rows", "Transactions")], expected)
+
+    def test_27_resume_checks_due_work_but_manual_only_keeps_it_for_days(self):
+        for interval in (30, 0):
+            with self.subTest(interval=interval), Backend() as backend, self.browser_case(backend) as session:
+                page = session.page()
+                page.evaluate("interval => { prefs08.interval=interval; writePref08(); }", interval)
+                open_add(page, account="wallet", category="food", amount=40000)
+                save(page)
+                qid = state(page)["queue"][0]["qid"]
+                page.evaluate("""() => {
+                    Object.defineProperty(document, 'visibilityState', {value:'hidden', configurable:true});
+                    document.dispatchEvent(new Event('visibilitychange'));
+                }""")
+                self.assertEqual(state(page)["requests"], 0)
+                # Model a suspended page by moving wall time without running timers.
+                page.clock.set_system_time(CLOCK + dt.timedelta(days=3))
+                page.evaluate("""() => {
+                    Object.defineProperty(document, 'visibilityState', {value:'visible', configurable:true});
+                    document.dispatchEvent(new Event('visibilitychange'));
+                }""")
+                self.assertEqual([q["qid"] for q in state(page)["queue"]], [qid])
+                if not interval:
+                    self.assertEqual(state(page)["requests"], 0)
+                    self.assertEqual(backend.call("rows", "Transactions"), [])
+                    sync(page)
+                session.reply(page, "monoSync082")
+                self.assertEqual([r[0] for r in backend.call("rows", "Transactions")], [qid])
+
+    def test_28_rejected_head_blocks_independent_valid_tail(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            page = session.page()
+            open_add(page, date=DAY_24, account="card_acct", category="food", amount=50000)
+            save(page)
+            open_add(page, date=TODAY, account="wallet", category="food", amount=1000)
+            save(page)
+            ids = [q["qid"] for q in state(page)["queue"]]
+            backend.call("closePeriod", "2026-11")
+            sync(page)
+            outcome = session.reply(page, "monoSync082")["outcome"]["value"]
+            self.assertEqual(outcome["failed"]["id"], ids[0])
+            self.assertEqual(outcome["acked"], [])
+            self.assertEqual([q["qid"] for q in state(page)["queue"]], ids)
+            self.assertEqual(state(page)["view"]["transactions"], [])
+            page.clock.fast_forward(48 * 3600000)
+            self.assertEqual(state(page)["requests"], 1)
+            self.assertEqual(backend.call("rows", "Transactions"), [])
+            self.assertEqual([q["qid"] for q in state(page)["queue"]], ids)
+
+    def test_29_upgrade_from_bundled_v083e_preserves_normal_pending_create(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            old = (ROOT / "rollback" / "Index_Claude_v083e.html").read_text()
+            old = old.replace("MONO_STORAGE_SCOPE_07", "audit", 1)
+            old = old.replace("<head>", "<head><script>" + BRIDGE + "</script>", 1)
+            session.context.route(ORIGIN + "/", lambda route: route.fulfill(
+                content_type="text/html; charset=utf-8", body=old))
+            page = session.page()
+            open_add(page, date=TODAY, account="wallet", category="food", amount=9100)
+            save(page)
+            qid = state(page)["queue"][0]["qid"]
+            self.assertEqual(backend.call("rows", "Transactions"), [])
+            page.close()
+            session.context.unroute(ORIGIN + "/")
+            if session.errors:
+                self.fail(f"v0.8.3e page error: {session.errors}")
+            reopened = session.page(seed=False, elapsed_seconds=10)
+            self.assertEqual([q["qid"] for q in state(reopened)["queue"]], [qid])
+            sync(reopened)
+            session.reply(reopened, "monoSync082")
+            self.assertEqual([r[0] for r in backend.call("rows", "Transactions")], [qid])
+
+    def test_30_scope_change_hides_original_pending_without_deleting_it(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            page = session.page()
+            open_add(page, account="wallet", category="food", amount=3300)
+            save(page)
+            qid = state(page)["queue"][0]["qid"]
+            page.close()
+            changed_scope = HTML.replace("const storageScope07='audit';", "const storageScope07='audit-new';", 1)
+            self.assertNotEqual(changed_scope, HTML)
+            session.context.route(ORIGIN + "/", lambda route: route.fulfill(
+                content_type="text/html; charset=utf-8", body=changed_scope))
+            other = session.page(seed=False, elapsed_seconds=10)
+            session.reply(other, "monoBoot083")
+            self.assertEqual(state(other)["queue"], [])
+            self.assertEqual(state(other)["view"]["transactions"], [])
+            self.assertIsNotNone(other.evaluate("key => localStorage.getItem(key)", SCOPE + "q:" + qid))
+            separate_origin = "http://mono-audit-other.invalid/"
+            session.context.route(separate_origin, lambda route: route.fulfill(
+                content_type="text/html; charset=utf-8", body=HTML))
+            other.goto(separate_origin, wait_until="domcontentloaded")
+            session.reply(other, "monoBoot083")
+            self.assertEqual(state(other)["queue"], [])
+            self.assertIsNone(other.evaluate("key => localStorage.getItem(key)", SCOPE + "q:" + qid))
+            session.context.unroute(ORIGIN + "/")
+            original = session.page(seed=False, elapsed_seconds=20)
+            self.assertEqual([q["qid"] for q in state(original)["queue"]], [qid])
+            self.assertEqual(backend.call("rows", "Transactions"), [])
+
+    @regression
+    def test_31_cross_tab_undo_cannot_claim_cancellation_after_other_tab_posts(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            a = session.page()
+            b = session.page(seed=False, elapsed_seconds=5)
+            open_add(a, account="card_acct", category="food", amount=31000)
+            save(a)
+            qid = state(a)["queue"][0]["qid"]
+            b.wait_for_function("queue07().length === 1")
+            sync(b)
+            session.reply(b, "monoSync082", "drop-after")
+            self.assertEqual([r[0] for r in backend.call("rows", "Transactions")], [qid])
+            a.get_by_role("button", name="Undo", exact=True).click()
+            self.assertEqual([q["qid"] for q in state(a)["queue"]], [qid],
+                             f"Unresolved key was removed and the UI said: {a.locator('#toast').text_content()}")
+
+    @regression
+    def test_32_status_cannot_claim_synced_during_unresolved_direct_edit(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            backend.save(1)
+            page = session.page()
+            open_edit(page, tx_id(1))
+            date_edit(page, DAY_24)
+            session.reply(page, "monoSaveLive", "drop-after")
+            self.assertEqual(state(page)["online"], 1)
+            self.assertEqual(state(page)["queue"], [])
+            self.assertNotIn("synced", page.locator("#monoConnection").text_content().casefold(),
+                             "Direct edit is unresolved while the connection summary reports Synced")
+
+    @regression
+    def test_33_rejected_only_reply_cannot_advance_last_successful_sync(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            page = session.page()
+            sync(page)
+            session.reply(page, "monoSync082")
+            prior = page.evaluate("lastSync07")
+            page.clock.fast_forward(60000)
+            open_add(page, account="wallet", category="food", amount=11000)
+            save(page)
+            backend.call("closePeriod", "2026-12")
+            sync(page)
+            reply = session.reply(page, "monoSync082")["outcome"]["value"]
+            self.assertEqual(reply["acked"], [])
+            self.assertIsNotNone(reply["failed"])
+            self.assertEqual(page.evaluate("lastSync07"), prior,
+                             "A reply acknowledging no operations advanced the last sync timestamp")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", choices=("chromium", "webkit"), default="chromium")

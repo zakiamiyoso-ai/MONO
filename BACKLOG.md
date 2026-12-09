@@ -40,6 +40,13 @@ The reported production symptoms below are open. Source findings refer to the v0
 - **Confirmed in source and mock tests.** Cache-first startup can avoid an extra boot RPC within the verified freshness window. Missing, invalid or stale snapshots take the verification path. A new Jakarta day or financial period also affects reuse. Real Home Screen storage lifetime remains unverified.
 - **Reproduction and acceptance.** Measure cold launch, warm reopen, background return, stale/missing cache, rollover on the 24th/25th, and accessible but unwritable storage with pending work. Use the existing cache render time, boot request count, response time, and confirmation diagnostics. A fresh usable cache should show Home without an extra boot call. A stale usable cache should remain visible during verification. Pending entries and preferences must survive the tested transitions.
 
+## 7. Transaction durability and immediate queued sync
+
+- **Reported in production.** Previously recorded transactions sometimes cannot be found in iPhone Activity. No specific loss before server commit has been verified.
+- **Confirmed in source and synthetic tests.** Both save buttons acknowledge local persistence before the first RPC. Same-storage close and reload retained pending creates in Chromium. Injecting queue-key loss before commit erased the sole synthetic copy. After commit, refresh recovered the record. An invalid queue head retained and blocked the valid tail. Cross-tab Undo can report cancellation after another tab posts (MONO-07). Direct edits can leave the all-synced indicator visible, and rejected-only replies can advance the display timestamp (MONO-08 and MONO-09).
+- **Priority and dependencies.** Resolve MONO-01/MONO-02 and MONO-07 before starting automatic submission sooner. Fix status and checkpoint adoption alongside MONO-04/MONO-06. Continue financial validation work on MONO-03 and MONO-05. Preserve ordering and the manual-only preference.
+- **Acceptance.** Review [TRANSACTION_DURABILITY_AUDIT.md](TRANSACTION_DURABILITY_AUDIT.md) for the recommended hybrid drain and minimal Sync Center. Verify same ID and one financial effect across close/reload, storage faults, tab changes, upgrades, suspension and rejection. Measure GAS cost and background behavior on isolated synthetic fixtures before enabling immediate mode.
+
 ## Follow-on priorities
 
 After the reported reliability issues, expand backward-compatibility checks for older queue, snapshot and preference payloads and verify the rollback path on synthetic data. Benchmark startup and replay with large synthetic histories before changing render or read paths. Address usability after reliability and performance work, and keep visual refinements within MONO's existing identity.

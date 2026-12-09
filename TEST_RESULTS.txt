@@ -1,0 +1,26 @@
+PASS fresh cache renders Home immediately
+PASS fresh cache avoids boot RPC
+PASS baseline balance
+PASS date edit queues one ordinary correction
+PASS date edit changes period, keeps ID and cash
+PASS no extra RPC before sync
+PASS multiple pending edits retain one effective transaction
+PASS manual sync sends ordered correction queue
+PASS failed checkpoint keeps both queue items and previous confirmation time
+PASS retry sends first pending item only
+PASS first ACK checkpoints then removes only first item
+PASS remaining edit drains automatically
+PASS final ACK clears Pending, preserves balance and stable ID
+PASS legacy signature trim normalization
+PASS new queued create trims locally
+PASS stale cache requests boot without hiding Home
+PASS manual sync waits for boot
+PASS manual sync runs after boot confirmation
+PASS HTTP 0 retains queue and optimistic balance
+PASS malformed ACK does not discard queued change
+PASS confirmed retry clears queue without double debit
+PASS read-only storage keeps pending visible and blocks direct online mutation
+PASS unreadable queue blocks request, retains raw bytes
+PASS reload cleans confirmed queue before replay
+PASS no browser runtime exceptions
+TOTAL 25 PASS

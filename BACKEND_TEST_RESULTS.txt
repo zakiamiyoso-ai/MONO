@@ -1,0 +1,14 @@
+PASS server trims create name and posts balance exactly once
+PASS legacy untrimmed expected signature accepted for date correction
+PASS backend date correction preserves transaction ID, original timestamp, balance and moves period
+PASS second correction restores date with no duplicate row
+PASS retry already ACKed edits remains idempotent
+PASS retry create after corrections does not restore original data or duplicate
+PASS real conflicting edit rejected, original row unchanged
+PASS closed destination period rejected, transaction remains unchanged
+PASS legacy metadata signature accepted without balance changes
+PASS create plus date edit in same batch posts once and keeps correct balance
+PASS zero budget remains active, not removed
+PASS remove budget does not change transaction balances
+PASS locks released after accepted and rejected operations
+TOTAL 13 PASS

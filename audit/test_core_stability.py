@@ -12,7 +12,7 @@ from playwright.sync_api import sync_playwright
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ORIGIN = "http://mono-audit.invalid"
+ORIGIN = "https://mono-audit.invalid"
 SCOPE = "mono07:audit:"
 CLOCK = dt.datetime(2026, 12, 5, 4, tzinfo=dt.timezone.utc)
 TODAY = "2026-12-05"
@@ -120,6 +120,8 @@ class BrowserSession:
         return page
 
     def reply(self, page, method, mode="reply"):
+        page.wait_for_function("method => auditRpcs.some(x => x.method === method && !x.answered)",
+                               arg=method, polling=10)
         request = page.evaluate(
             """method => {
                 const r = auditRpcs.find(x => x.method === method && !x.answered);
@@ -142,10 +144,12 @@ class BrowserSession:
     @staticmethod
     def deliver(page, request):
         page.evaluate(
-            """({index,outcome}) => {
+            """async ({index,outcome}) => {
                 const r = auditRpcs[index];
                 if ('error' in outcome) r.fail({message:outcome.error});
                 else r.ok(outcome.value);
+                if (typeof txLockName085 !== 'undefined')
+                    await navigator.locks.request(txLockName085, () => {});
             }""", request,
         )
 
@@ -154,12 +158,16 @@ class BrowserSession:
 
 
 def state(page):
-    return page.evaluate("""() => ({
+    return page.evaluate("""async () => {
+      if (typeof txLockName085 !== 'undefined')
+        await navigator.locks.request(txLockName085, () => {});
+      return {
         queue:queue07(), view:live, error:error07,
         dialog:obEl('liveDialog').open, busy:liveBusy, online:onlineWrite07,
         saveDisabled:obEl('liveSave').disabled, saveError:obEl('liveError').textContent,
         pendingSync:syncing07, booting:bootInFlight083, requests:auditRpcs.length
-    })""")
+      };
+    }""")
 
 
 def open_edit(page, record_id):
@@ -275,6 +283,8 @@ class CoreStability(unittest.TestCase):
             self.assertEqual(result["requests"], 0)
             page.locator('#liveDialog button').first.click()
             page.get_by_role("button", name="Undo", exact=True).click()
+            fenced = session.reply(page, "monoCheckTxRecovery085")
+            self.assertTrue(fenced["payload"]["cancel"])
             self.assertEqual(state(page)["queue"], [])
             self.assert_card(state(page)["view"], 0, 0)
             self.assertEqual(backend.call("rows", "Transactions"), [])
@@ -290,12 +300,14 @@ class CoreStability(unittest.TestCase):
             self.assertIn("HTTP 0", state(page)["saveError"])
             self.assertFalse(state(page)["busy"])
             save(page)
+            session.reply(page, "monoCheckTxRecovery085")
+            page.get_by_role("button", name="Retry original", exact=True).click()
+            session.reply(page, "monoCheckTxRecovery085")
             session.reply(page, "monoSaveLive")
             self.assertIn("Period is closed", state(page)["saveError"])
             self.assertFalse(state(page)["saveDisabled"])
             self.assertEqual(len(backend.call("rows", "Transactions")), 1)
 
-    @regression
     def test_05_linked_missing_callback_wedges_before_or_after_commit(self):
         for mode in ("drop-before", "drop-after"):
             with self.subTest(mode=mode), Backend() as backend, self.browser_case(backend) as session:
@@ -568,7 +580,6 @@ class CoreStability(unittest.TestCase):
                              "Contribution ACK debited cash but omitted the increment from valuation")
 
 
-    @regression
     def test_15_changed_retry_cannot_acknowledge_old_payload_as_new_save(self):
         with Backend() as backend, self.browser_case(backend) as session:
             backend.save(1)
@@ -581,13 +592,17 @@ class CoreStability(unittest.TestCase):
             self.assertFalse(state(page)["busy"])
             later = "2026-11-26"
             date_edit(page, later)
-            second = session.reply(page, "monoSaveLive")
+            second = session.reply(page, "monoCheckTxRecovery085")
+            self.assertEqual(second["payload"]["p"]["id"], first["payload"]["id"])
+            self.assertEqual(second["payload"]["p"]["date"], DAY_24)
+            self.assertEqual(page.evaluate("auditRpcs.filter(r => r.method === 'monoSaveLive').length"), 1)
+            self.assertEqual(len(backend.call("rows", "Transactions")), 2)
             result = state(page)
             confirmed_date = backend.boot()["live"]["transactions"][0]["date"]
             if confirmed_date != later:
                 self.assertTrue(result["dialog"] and not page.locator("#liveError").is_hidden(),
                                 f"Visible success for unchanged date {confirmed_date}; requested {later}; "
-                                f"same request ID={first['payload']['id'] == second['payload']['id']}")
+                                f"same request ID={first['payload']['id'] == second['payload']['p']['id']}")
 
     def test_16_cold_start_timeout_retries_without_losing_legacy_queue(self):
         with Backend() as backend, self.browser_case(backend) as session:
@@ -615,16 +630,16 @@ class CoreStability(unittest.TestCase):
             self.assert_card(backend.boot()["live"], 50000, 50000)
 
     def test_17_concurrent_card_edit_rejects_stale_replacement(self):
-        with Backend() as backend, self.browser_case(backend) as session:
+        with Backend() as backend, self.browser_case(backend) as session, self.browser_case(backend) as other:
             backend.save(1)
             a = session.page()
-            b = session.page(seed=False)
+            b = other.page()
             open_edit(a, tx_id(1))
             open_edit(b, tx_id(1))
             date_edit(a, DAY_24)
             date_edit(b, "2026-11-26")
             session.reply(a, "monoSaveLive")
-            session.reply(b, "monoSaveLive")
+            other.reply(b, "monoSaveLive")
             self.assertIn("Transaction changed", state(b)["saveError"])
             self.assertFalse(state(b)["busy"])
             confirmed = backend.boot()["live"]
@@ -648,6 +663,8 @@ class CoreStability(unittest.TestCase):
             self.assertEqual(reply["failed"]["id"], ids[0])
             self.assertEqual([q["qid"] for q in state(page)["queue"]], ids)
             page.evaluate("discard07()")  # Explicit user-confirmed rejection discard.
+            attempt = session.reply(page, "monoCheckTxRecovery085")
+            self.assertTrue(attempt["payload"]["cancel"])
             self.assertEqual([q["qid"] for q in state(page)["queue"]], ids[1:])
             self.assertEqual(backend.call("rows", "Transactions"), [])
 
@@ -932,7 +949,7 @@ class CoreStability(unittest.TestCase):
             self.assertEqual(state(other)["queue"], [])
             self.assertEqual(state(other)["view"]["transactions"], [])
             self.assertIsNotNone(other.evaluate("key => localStorage.getItem(key)", SCOPE + "q:" + qid))
-            separate_origin = "http://mono-audit-other.invalid/"
+            separate_origin = "https://mono-audit-other.invalid/"
             session.context.route(separate_origin, lambda route: route.fulfill(
                 content_type="text/html; charset=utf-8", body=HTML))
             other.goto(separate_origin, wait_until="domcontentloaded")
@@ -944,7 +961,6 @@ class CoreStability(unittest.TestCase):
             self.assertEqual([q["qid"] for q in state(original)["queue"]], [qid])
             self.assertEqual(backend.call("rows", "Transactions"), [])
 
-    @regression
     def test_31_cross_tab_undo_cannot_claim_cancellation_after_other_tab_posts(self):
         with Backend() as backend, self.browser_case(backend) as session:
             a = session.page()
@@ -990,6 +1006,201 @@ class CoreStability(unittest.TestCase):
             self.assertIsNotNone(reply["failed"])
             self.assertEqual(page.evaluate("lastSync07"), prior,
                              "A reply acknowledging no operations advanced the last sync timestamp")
+
+
+    def test_34_reload_recovers_confirmed_direct_edit_and_ignores_late_callback(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            backend.save(1)
+            a = session.page()
+            open_edit(a, tx_id(1))
+            date_edit(a, DAY_24)
+            lost = session.reply(a, "monoSaveLive", "drop-after")
+            a.clock.fast_forward(46000)
+            self.assertFalse(state(a)["busy"])
+            self.assertIn("uncertain", state(a)["saveError"])
+            session.deliver(a, lost)
+            self.assertEqual(a.evaluate("txRecovery085().p.id"), lost["payload"]["id"])
+            self.assertTrue(state(a)["dialog"])
+            a.close()
+            b = session.page(seed=False, elapsed_seconds=48)
+            self.assertEqual(b.evaluate("txRecovery085().p.id"), lost["payload"]["id"])
+            b.get_by_role("button", name="Check transaction outcome", exact=True).click()
+            checked = session.reply(b, "monoCheckTxRecovery085")
+            self.assertEqual(checked["outcome"]["value"]["state"], "confirmed")
+            self.assertEqual(b.evaluate("txRecovery085()"), None)
+            view = state(b)["view"]
+            self.assertEqual([(t["id"], t["date"], t["period"]) for t in view["transactions"]],
+                             [(lost["payload"]["id"], DAY_24, "2026-11")])
+            self.assertEqual(len(backend.call("rows", "Transactions")), 2)
+            self.assertEqual(backend.call("rows", "Ledger_Postings"), [])
+            self.assert_card(view, 50000, 50000)
+
+    def test_35_explicit_original_retry_checks_first_and_late_execution_is_idempotent(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            backend.save(1)
+            a = session.page()
+            open_edit(a, tx_id(1))
+            date_edit(a, DAY_24)
+            lost = session.reply(a, "monoSaveLive", "drop-before")
+            a.close()
+            b = session.page(seed=False, elapsed_seconds=10)
+            check = b.get_by_role("button", name="Check transaction outcome", exact=True)
+            check.click()
+            absent = session.reply(b, "monoCheckTxRecovery085")
+            self.assertEqual(absent["outcome"]["value"]["state"], "missing")
+            self.assertEqual(state(b)["requests"], 1)
+            b.get_by_role("button", name="Retry original after checking", exact=True).click()
+            session.reply(b, "monoCheckTxRecovery085")
+            retry = session.reply(b, "monoSaveLive")
+            self.assertEqual(retry["payload"], lost["payload"])
+            self.assertEqual(backend.call("monoSaveLive", lost["payload"])["state"], "confirmed")
+            self.assertEqual(b.evaluate("txRecovery085()"), None)
+            view = state(b)["view"]
+            self.assertEqual([t["id"] for t in view["transactions"]], [lost["payload"]["id"]])
+            self.assertEqual(view["transactions"][0]["period"], "2026-11")
+            self.assertEqual(len(backend.call("rows", "Transactions")), 2)
+            self.assert_card(view, 50000, 50000)
+            conflict = backend.call("monoSaveLive", lost["payload"] | {"date": TODAY})
+            self.assertEqual(conflict["state"], "conflict")
+            self.assertEqual(backend.boot()["live"]["transactions"][0]["date"], DAY_24)
+
+    def test_36_storage_failures_keep_request_or_block_dispatch(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            backend.save(1)
+            page = session.page()
+            open_edit(page, tx_id(1))
+            page.evaluate("""() => {
+                window.store085 = Storage.prototype.setItem;
+                window.failSuffix085 = 'txRecovery085';
+                Storage.prototype.setItem = function (k,v) {
+                    if (k.endsWith(failSuffix085)) throw new DOMException('Synthetic quota','QuotaExceededError');
+                    store085.call(this,k,v);
+                };
+            }""")
+            date_edit(page, DAY_24)
+            before = state(page)
+            self.assertFalse(before["busy"])
+            self.assertIn("Synthetic quota", before["saveError"])
+            self.assertEqual(before["requests"], 0)
+            self.assertEqual(page.locator('[data-ob="lv.date"]').input_value(), DAY_24)
+            self.assertEqual(len(backend.call("rows", "Transactions")), 1)
+            page.evaluate("window.failSuffix085 = 'snapshot'")
+            save(page)
+            sent = session.reply(page, "monoSaveLive")
+            self.assertTrue(state(page)["dialog"])
+            self.assertIn("uncertain", state(page)["saveError"])
+            self.assertEqual(page.evaluate("txRecovery085().p.id"), sent["payload"]["id"])
+            page.evaluate("window.failSuffix085 = ':never'")
+            save(page)
+            session.reply(page, "monoCheckTxRecovery085")
+            result = state(page)
+            self.assertFalse(result["dialog"])
+            self.assertEqual(page.evaluate("txRecovery085()"), None)
+            self.assertEqual(len(backend.call("rows", "Transactions")), 2)
+            self.assert_card(result["view"], 50000, 50000)
+
+    def test_37_other_tab_cannot_submit_new_intent_while_direct_write_unresolved(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            backend.save(1)
+            a = session.page()
+            b = session.page(seed=False, elapsed_seconds=10)
+            open_edit(a, tx_id(1))
+            date_edit(a, DAY_24)
+            lost = session.reply(a, "monoSaveLive", "drop-after")
+            open_edit(b, tx_id(1))
+            date_edit(b, "2026-11-26")
+            reconciled = session.reply(b, "monoCheckTxRecovery085")
+            self.assertEqual(reconciled["payload"]["p"]["id"], lost["payload"]["id"])
+            self.assertEqual(b.evaluate("auditRpcs.map(r=>r.method)"), ["monoCheckTxRecovery085"])
+            self.assertIn("draft was not submitted", state(b)["saveError"])
+            self.assertEqual(len(backend.call("rows", "Transactions")), 2)
+            self.assert_card(backend.boot()["live"], 50000, 50000)
+
+    def test_38_undo_fence_prevents_late_create_and_fails_closed_on_storage_fault(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            page = session.page()
+            open_add(page, account="card_acct", category="food", amount=12000)
+            save(page)
+            q, = state(page)["queue"]
+            page.evaluate("""() => {
+                window.saveItem085 = Storage.prototype.setItem;
+                Storage.prototype.setItem = function (k,v) {
+                    if (k.includes(':attempt085:')) throw new DOMException('Synthetic attempt quota','QuotaExceededError');
+                    saveItem085.call(this,k,v);
+                };
+            }""")
+            sync(page)
+            retained = state(page)
+            self.assertEqual(retained["queue"], [q])
+            self.assertEqual(retained["requests"], 0)
+            self.assertIn("Synthetic attempt quota", retained["error"])
+            page.get_by_role("button", name="Undo", exact=True).click()
+            fenced = session.reply(page, "monoCheckTxRecovery085")
+            self.assertTrue(fenced["payload"]["cancel"])
+            self.assertEqual(state(page)["queue"], [])
+            late = backend.batch({"qid": q["qid"], "method": q["method"], "p": q["p"]})
+            self.assertEqual(late["acked"], [])
+            self.assertIn("Cancelled before posting", late["failed"]["message"])
+            self.assertEqual(backend.call("rows", "Transactions"), [])
+            self.assert_card(backend.boot()["live"], 0, 0)
+
+    def test_39_server_rejects_changed_create_and_reconciles_legacy_rows(self):
+        with Backend() as backend:
+            p = transaction(1)
+            item = {"qid": p["id"], "method": "monoSaveLive", "p": p}
+            self.assertEqual(backend.batch(item)["acked"], [p["id"]])
+            self.assertEqual(backend.batch(item)["acked"], [p["id"]])
+            changed = {"qid": p["id"], "method": "monoSaveLive", "p": p | {"amount": 60000}}
+            self.assertEqual(backend.batch(changed)["acked"], [])
+            backend.call("stripTxRequest")
+            self.assertEqual(backend.batch(item)["acked"], [p["id"]])
+            self.assertIn("different transaction intent", backend.batch(changed)["failed"]["message"])
+            self.assertEqual(len(backend.call("rows", "Transactions")), 1)
+            self.assert_card(backend.boot()["live"], 50000, 50000)
+
+    def test_40_effective_replacement_after_commit_prevents_false_confirmation(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            backend.save(1)
+            page = session.page()
+            open_edit(page, tx_id(1))
+            date_edit(page, DAY_24)
+            prior = session.reply(page, "monoSaveLive", "drop-after")
+            backend.save(2, replaces=prior["payload"]["id"], date=TODAY)
+            session.deliver(page, prior | {"outcome": {"error": "HTTP 0 after commit"}})
+            save(page)
+            resolved = session.reply(page, "monoCheckTxRecovery085")
+            self.assertEqual(resolved["outcome"]["value"]["state"], "superseded")
+            self.assertTrue(state(page)["dialog"])
+            self.assertIn("effective transaction has changed", state(page)["saveError"])
+            self.assertNotIn("Saved to Google Sheets", page.locator("#toast").text_content())
+            view = state(page)["view"]
+            self.assertEqual([(t["id"], t["date"]) for t in view["transactions"]], [(tx_id(2), TODAY)])
+            self.assertEqual(len(backend.call("rows", "Transactions")), 3)
+            self.assert_card(view, 50000, 50000)
+
+
+    def test_41_wrong_effective_snapshot_does_not_confirm_the_request(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            backend.save(1)
+            page = session.page()
+            open_edit(page, tx_id(1))
+            date_edit(page, DAY_24)
+            attempt = session.reply(page, "monoSaveLive", "drop-after")
+            value = attempt["outcome"]["value"]
+            value["live"]["transactions"][0]["date"] = TODAY
+            session.deliver(page, attempt)
+            result = state(page)
+            self.assertTrue(result["dialog"])
+            self.assertIn("Could not verify the effective transaction", result["saveError"])
+            self.assertEqual(page.evaluate("txRecovery085().p.id"), attempt["payload"]["id"])
+            save(page)
+            session.reply(page, "monoCheckTxRecovery085")
+            verified = state(page)
+            self.assertFalse(verified["dialog"])
+            self.assertEqual(verified["view"]["transactions"][0]["date"], DAY_24)
+            self.assertEqual(len(backend.call("rows", "Transactions")), 2)
+            self.assert_card(verified["view"], 50000, 50000)
+
 
 
 def main():

@@ -188,7 +188,7 @@ function profileSync({ history, batchSize }) {
   }
 }
 
-const allowed = new Set(['monoBoot083', 'monoSaveLive', 'monoSync082', 'monoValuationLive', 'monoPeriodTests_']);
+const allowed = new Set(['monoBoot083', 'monoSaveLive', 'monoSync082', 'monoValuationLive', 'monoPeriodTests_', 'monoCheckTxRecovery085']);
 const readable = new Set(['Transactions', 'Ledger_Postings', 'Audit_Log', 'CC_Settlements']);
 const pipe = createInterface({ input: process.stdin, crlfDelay: Infinity });
 pipe.on('line', line => {
@@ -202,6 +202,13 @@ pipe.on('line', line => {
       response = profileSync(payload);
     } else if (method === 'rows' && readable.has(payload)) {
       response = sheets[payload].rows.slice(1);
+    } else if (method === 'stripTxRequest') {
+      for (const row of sheets.Transactions.rows.slice(1)) {
+        const notes = JSON.parse(row[16]);
+        delete notes.txRequest085;
+        row[16] = JSON.stringify(notes);
+      }
+      response = true;
     } else if (method === 'closePeriod') {
       seed('Financial_Periods', [payload, '', '', 'CLOSED', '', '']);
       response = true;

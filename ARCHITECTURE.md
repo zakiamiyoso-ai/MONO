@@ -2,6 +2,8 @@
 
 This describes the v0.8.4 release candidate in repository revision `d53e95e`. The live deployment and iPhone storage behavior have not been verified.
 
+The Phase 1 candidate adds scoped direct-write recovery and shared queue dispatch coordination while keeping the underlying interval queue. See [TRANSACTION_RECOVERY.md](TRANSACTION_RECOVERY.md) for the changes to the baseline flow below.
+
 ## Runtime and data ownership
 
 | Component | Repository source | Responsibility |

@@ -18,6 +18,33 @@ dialog#mmDialog{border:1px solid var(--line);border-radius:24px;padding:22px;wid
 @media(prefers-reduced-motion:no-preference){body:not(.noMotion083d) button:not(:disabled),body:not(.noMotion083d) .tx083{transition:scale 120ms ease}body:not(.noMotion083d) button:not(:disabled):active,body:not(.noMotion083d) .tx083:active{scale:.975}}
 @media(prefers-reduced-motion:reduce){.money083d-tabs button,.ci083a-row,.tx083{animation:none!important;transition:none!important}}
 </style><style>.note084{margin-top:6px}.note084-row{display:grid;gap:6px;width:100%;text-align:left;padding:11px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;cursor:pointer;min-width:0;border-radius:0}.note084-row:last-child{border-bottom:0}.note084-top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}.note084-top strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.note084-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.note084-spark{display:inline-flex;align-items:flex-end;gap:3px;height:22px}.note084-spark i{display:block;width:7px;min-height:2px;border-radius:2px;background:var(--line)}.note084-spark i.on{background:#9acb72}.note084-sug{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.note084-sug[hidden]{display:none!important}.note084-chip{border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:12px;font-weight:700;padding:8px 10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}.note084-chipbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;margin:0 0 10px;background:var(--bg);border:1px solid var(--line);border-radius:12px}.note084-chipbar button{font-size:11px;padding:6px 10px;flex:none}.note084-chipbar .small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style><style>
+.sync090 {max-width: 740px}
+.sync090-title {font-size: 1.15rem; font-weight: 700; margin: 14px 0}
+.sync090-metrics {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0;margin:12px 0 20px}
+.sync090-metrics div {padding:10px 0;border-bottom:1px solid var(--line)}
+.sync090-metrics dt {font-size:.85rem;color:var(--muted)}
+.sync090-metrics dd {margin:.3rem 0 0;font-weight:700;overflow-wrap:anywhere}
+.sync090-detail {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sync090-detail small {grid-column:1/-1;color:var(--muted)}
+.sync090 button {min-height:44px}
+</style><style>
+#wallets {display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+.wallet090 {min-height:48px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px;text-align:left;background:var(--bank-bg);color:var(--bank-fg);border:0;border-radius:10px;font:inherit;padding:7px 9px}
+.wallet090 span {overflow-wrap:anywhere}
+.wallet090 strong {text-align:right;white-space:normal}
+.txMeta090 {display:flex;flex-wrap:wrap;gap:3px 8px}
+.txMeta090 span:first-child {font-weight:700;color:var(--ink)}
+.txPhase090 {display:inline-flex;margin-inline-end:6px;color:var(--forest);font-weight:700}
+.note084-sug button,.qa-account-brand {min-height:44px}
+@media(prefers-reduced-motion:no-preference){body:not(.noMotion083d) .view.active{animation:monoView090 150ms ease-out}@keyframes monoView090{from{opacity:.75;transform:translateY(3px)}to{opacity:1;transform:none}}}
+</style><style>
+.trend090 {display:flex;gap:8px;overflow-x:auto;padding:8px 1px;scrollbar-width:thin}
+.trend090-col {flex:0 0 54px;text-align:center;min-width:0}
+.trend090-plot {height:94px;position:relative;border-bottom:1px solid var(--line)}
+.trend090-plot>span {position:absolute;inset:auto 7px 0;background:#9acb72;border-radius:4px 4px 0 0}
+.trend090-plot>i {position:absolute;left:4px;right:4px;border-top:2px solid var(--ink)}
+.trend090 small {display:block;margin-top:5px;white-space:normal}
 </style></head><body class="onboarding-open"><section id="obGate" class="ob-gate"><div class="ob-frame"><div id="obPanel" class="ob-loading"><h2>Preparing your space…</h2><p>v0.8.4 · Starting interface</p></div><div id="obError" class="ob-error" role="alert" hidden></div></div></section><div class="shell"><aside class="sidebar"><div class="brand"><span class="brandmark">m.</span>mono.</div><button class="workspace" onclick="go('projects')"><span class="bubble"><i data-i="layers"></i></span><span><strong>Personal space</strong><span class="small">Your everyday finances</span></span><i data-i="chevron"></i></button><nav class="nav" id="sideNav"></nav><div class="sidefoot"><i data-i="sparkle"></i><strong style="display:block;margin-top:8px">Little steps, big things.</strong><p>Build the life you're saving for.</p></div></aside><main class="main"><header class="top"><div class="top-left"><button class="circle mobile-menu" onclick="document.querySelector('.menu-pop').classList.toggle('open')" aria-label="Open menu"><i data-i="grid"></i></button><div class="mobile-brand">mono.</div><span class="crumb">Your workspace <span style="margin:0 7px">/</span> <span id="crumb">Overview</span></span></div><div class="top-right"><button class="circle" onclick="togglePrivacy()" aria-label="Hide or show balances"><i data-i="eye"></i></button><button class="circle" onclick="toggleTheme()" aria-label="Toggle dark mode"><i data-i="moon"></i></button><button class="circle avatar" onclick="go('settings')" aria-label="Settings">M</button><button class="primary desktop-add" onclick="openAdd()"><i data-i="plus"></i> Add transaction</button></div><div class="menu-pop" id="menuPop"></div></header>
 <div role="status" aria-live="polite" style="margin:10px 0 16px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);font-size:12px;line-height:1.5"><strong>MONO v0.8.4 · SEAMLESS BETA</strong><br><span id="monoConnection">Checking database connection…</span> <button type="button" id="syncNow07" class="outline" onclick="manualSync07()">Sync now</button><button type="button" id="syncDiscard07" class="outline" onclick="discard07()" hidden>Discard rejected</button><p id="syncIssue07" hidden role="alert" class="small"></p><br><span id="trackStart07" class="small"></span></div>
 <section class="view active" id="home"><div class="hero"><div><div class="eyebrow">MONEY, MADE MINDFUL.</div><h1>Good morning!</h1><p>Make room for what matters.</p></div><svg class="art" viewBox="0 0 320 160" role="img" aria-label="Illustration of a growing savings plant and coins"><defs><linearGradient id="pot" x2="1" y2="1"><stop stop-color="#f9cc85"/><stop offset="1" stop-color="#ce9665"/></linearGradient><linearGradient id="coin" x2="1" y2="1"><stop stop-color="#fae6a0"/><stop offset="1" stop-color="#dfb45a"/></linearGradient></defs><ellipse cx="176" cy="145" rx="135" ry="11" fill="#527f5b" opacity=".13"/><circle cx="205" cy="64" r="54" fill="#eff6d9" opacity=".8"/><path d="M177 111Q167 65 190 28M177 112Q197 68 239 57M176 112Q155 70 122 62" fill="none" stroke="#457c57" stroke-width="5" stroke-linecap="round"/><path d="M188 48Q166 10 211 12Q215 36 188 48" fill="#659f67"/><path d="M199 85Q204 45 254 47Q247 84 199 85" fill="#87b878"/><path d="M156 83Q109 88 105 48Q142 43 156 83" fill="#78af7b"/><path d="M146 103h67l-10 41h-47z" fill="url(#pot)"/><rect x="141" y="98" width="77" height="11" rx="5" fill="#e8b67a"/><g fill="url(#coin)" stroke="#b99445" stroke-width="1.5"><ellipse cx="81" cy="136" rx="30" ry="7"/><rect x="51" y="125" width="60" height="11" rx="5"/><ellipse cx="81" cy="125" rx="30" ry="7"/><rect x="58" y="114" width="53" height="10" rx="5"/><ellipse cx="84" cy="114" rx="26" ry="7"/><circle cx="116" cy="104" r="23"/><circle cx="116" cy="104" r="17" fill="none"/></g><text x="116" y="111" text-anchor="middle" fill="#98712f" font-size="17" font-weight="800">$</text><path d="M261 108l6-12 5 12 12 5-12 5-5 12-6-12-12-5z" fill="#f6f3c5"/><path d="M78 47l4-9 4 9 9 4-9 4-4 9-4-9-9-4z" fill="#fff" opacity=".9"/></svg></div><div class="heading"><h2>Your overview</h2><button class="outline" onclick="livePeriodShift(-1)">‹</button><button class="outline" onclick="livePeriodShift(1)">›</button><button class="period" onclick="qaChoosePeriod()"><i data-i="calendar"></i> <span id="periodLabel">25–24</span> <i data-i="chevron"></i></button></div><div class="dashboard"><div class="stack"><div class="card balance"><div class="row"><span class="label">Available to spend</span><button class="circle" onclick="togglePrivacy()" aria-label="Hide balance"><i data-i="eye"></i></button></div><div class="money" id="available">Rp 0</div><div class="sub">After savings & upcoming commitments</div><div class="metrics"><div><div class="metric-label"><i data-i="down"></i> Income</div><strong class="sensitive" id="income">Rp 0</strong></div><div><div class="metric-label"><i data-i="up"></i> Expenses</div><strong class="sensitive" id="expense">Rp 0</strong></div></div></div><div><div class="row" style="margin-bottom:10px"><h2 class="card-title">My wallets</h2><button class="link" onclick="go('wealth')">See all →</button></div><div class="wallets" id="wallets"></div></div><div class="mini-grid"><div class="card mini"><div class="row"><span class="bubble"><i data-i="pig"></i></span><button class="link" onclick="go('budget')">↗</button></div><div class="small">Savings allocated</div><div class="money" id="savingPct">0%</div><div class="progress"><span id="savingBar" style="width:0%"></span></div><div class="small">Target set in Insights</div></div><div class="card mini"><div class="row"><span class="bubble purple"><i data-i="credit"></i></span><button class="link" onclick="go('credit')">↗</button></div><div class="small">Unpaid credit card</div><div class="money" id="ccTotal">Rp 0</div><div class="small" id="ccCount">0 transactions</div><div style="font-size:11px;color:#a37b43;font-weight:700">Review individual payments in Credit cards</div></div></div><div class="card activity"><div class="row"><h2 class="card-title">Recent activity</h2><button class="link" onclick="go('activity')">See all →</button></div><div id="recent"></div></div></div><div class="stack"><div class="card"><div class="row"><h2 class="card-title">Spending breakdown</h2><button class="link" onclick="go('budget')">Details →</button></div><div class="donut-wrap"><div class="donut" id="donut"><div><span class="small">Total spent</span><strong class="sensitive" id="donutTotal">Rp 0</strong></div></div><div class="legend" id="legend"></div></div></div><div class="card"><div class="row"><h2 class="card-title">Projects & travel</h2><button class="link" onclick="go('projects')">View all →</button></div><div id="mmHomeProjects"><p class="small">No projects yet.</p></div></div><div class="card"><div class="row"><h2 class="card-title">Upcoming bills</h2><button class="link" onclick="go('bills')">View all →</button></div><div id="homeBills"></div></div></div></div></section>
@@ -298,12 +325,13 @@ function liveTxFields(r) {
     }
     const f = liveField, options = wallets.concat(isExp ? cc : []), more = !['EXPENSE', 'INCOME', 'TRANSFER','POCKET_ADD','INVEST'].includes(kind), categories = live.categories.filter(c => (c.active!==false || (liveEdit && (c.id===live.transactions.find(t=>t.id===liveEdit)?.category || c.id===live.categories.find(x=>x.id===live.transactions.find(t=>t.id===liveEdit)?.category)?.parent))) && c.type === (kind === 'INCOME' ? 'INCOME' : 'EXPENSE') && String(c.project || '') === p && c.name !== 'Unallocated'), chosen = categories.find(c => c.id === r.category), root = chosen?.parent || chosen?.id || r.root || '', roots = categories.filter(c => !c.parent), children = categories.filter(c => c.parent === root);
     let fields = '<input type="hidden" data-ob="lv.type" value="' + e(kind) + '"><div class="qa-types">' + types.slice(0, 5).map(([v, n]) => ("<button type=\"button\" class=\"" + (v === kind ? 'on' : '') + "\" data-kind=\"" + (v) + "\">" + (n) + "</button>")).join('') + '<button type="button" id="qaMoreType" class="' + (more ? 'on' : '') + '">More ▾</button></div><div id="qaExtraTypes" ' + (more ? '' : 'hidden') + ' class="qa-types qa-extra">' + types.slice(5).map(([v, n]) => ("<button type=\"button\" class=\"" + (v === kind ? 'on' : '') + "\" data-kind=\"" + (v) + "\">" + (n) + "</button>")).join('') + '</div>';
-    fields += '<div class="qa-amount">' + qaMoneyField('Amount (' + (isExp ? r.currency : 'IDR') + ')', r.amount) + '</div>';
+    fields += '<div class="qa-amount">' + qaMoneyField('Amount (' + (isExp ? r.currency : 'IDR') + ')', r.amount) + '</div>' + f('Date', 'date', r.date, 'date');
     if (isExp && p)
         fields += '<p class="qa-context">' + e(live.master.projects.find(x => x.id === p)?.name || 'Project') + ' · ' + e(r.currency) + '</p>';
     if (kind === 'BILL')
         fields += f('Bill', 'bill', r.bill, 'select', [['', 'Choose bill'], ...live.master.bills.map(x => [x.id, x.name])]);
     if(isCat){fields+='<input type="hidden" data-ob="lv.category" value="'+e(chosen?.id||'')+'"><div id="catPicker082" class="picker082">'+picker082(roots,categories,r,chosen,kind,p)+'</div>';}
+    fields += f('Notes (optional)', 'name', r.name);
     fields += '<div class="qa-label">' + (kind === 'TRANSFER' ? 'From account' : kind === 'INCOME' ? 'Received in' : 'Pay with / account') + '</div><input type="hidden" data-ob="lv.account" value="' + e(r.account || '') + '"><div class="qa-accounts">' + options.filter(x => x[0]).map(([id, label]) => { const a = live.master.accounts.find(x => x.id === id) || live.master.cards.find(x => x.account === id); return '<button type="button" data-account="'+e(id)+'" aria-pressed="'+(r.account===id?'true':'false')+'" class="qa-account-brand '+(r.account===id?'on':'')+'"'+qaBankStyle(a?.brand||'CC')+'>'+qaLogo(a?.brand||'CC')+'<span>'+e(a?.name||label)+'</span>'+(r.account===id?'<span class="qa-bank-check" aria-hidden="true">✓</span>':'')+'</button>'; }).join('') + '</div>';
     if (!options.some(x => x[0]))
         fields += '<p class="small">Add a wallet in Wealth first.</p>';
@@ -318,9 +346,10 @@ function liveTxFields(r) {
     if (isCat) {
         fields += '<div class="qa-label">Context <span class="small">optional</span></div><div class="qa-chips">' + live.tags.filter(t => t.active !== false || r.tags?.includes(t.id)).map(t => ("<label class=\"qa-tag\"><input type=\"checkbox\" data-tag value=\"" + (e(t.id)) + "\" " + (r.tags?.includes(t.id) ? 'checked' : '') + "><span>" + (e(t.name)) + "</span></label>")).join('') + '</div>';
     }
-    fields += '<details class="qa-details" ' + (r.details || liveEdit || r.historical || r.pocket || isExp && r.currency !== 'IDR' ? 'open' : '') + '><summary>' + e(r.date === obState.connection.today ? 'Today' : r.date) + ' · ' + e(isExp ? r.currency : 'IDR') + ' — More details</summary>' + f('Date', 'date', r.date, 'date') + f('Notes (optional)', 'name', r.name);
+    if(isExp)fields += f('Workspace', 'project', p, 'select', [['', 'Personal finance'], ...live.master.projects.filter(x => x.status !== 'COMPLETED' || x.id === p).map(x => [x.id, x.name])]);
+    const advanced=['EXPENSE','INCOME','TRANSFER','POCKET_ADD','POCKET_RELEASE'].includes(kind);
+    if(advanced)fields += '<details class="qa-details" '+(r.details||r.historical||r.pocket||r.currency!=='IDR'?'open':'')+'><summary>Advanced options</summary>';
     if (isExp) {
-        fields += f('Workspace', 'project', p, 'select', [['', 'Personal finance'], ...live.master.projects.filter(x => x.status !== 'COMPLETED' || x.id === p).map(x => [x.id, x.name])]);
         if (true)
             fields += '<label class="qa-tag"><input type="checkbox" data-historical ' + (r.historical ? 'checked' : '') + '> '+(p?'Track budget only (no wallet / CC change)':'Already reflected in starting balance (no wallet change)')+'</label>';
         fields += pocketField;
@@ -333,13 +362,13 @@ function liveTxFields(r) {
     }
     if(['TRANSFER','POCKET_ADD','POCKET_RELEASE'].includes(kind))fields += '<label class="qa-tag hist082"><input type="checkbox" data-historical '+(r.historical?'checked':'')+'> '+t08('Already reflected in starting balances (no balance change)','Sudah tercermin dalam saldo awal (tanpa perubahan saldo)')+'</label><p class="small">'+t08('Only for dates on or before Financial Starting Point.','Hanya untuk tanggal pada atau sebelum posisi keuangan awal.')+'</p>';
     if(kind==='INCOME') fields += '<label class="qa-tag"><input type="checkbox" data-historical '+(r.historical?'checked':'')+'> Already received in starting balance (no wallet change)</label>';
-    fields += '</details>';
+    if(advanced)fields += '</details>';
     if (liveEdit)
         fields += '<button type="button" class="outline" onclick="liveVoid()">Remove transaction</button>';
     obEl('liveFields').innerHTML = fields;
     const moneyInput = obEl('liveFields').querySelector('[data-ob="lv.amount"]');
     moneyInput.addEventListener('input', () => { const raw = moneyInput.value.replace(/[^0-9]/g, '').slice(0, 15); moneyInput.value = raw ? Number(raw).toLocaleString('en-US') : ''; });
-    const field = k => obEl('liveFields').querySelector(("[data-ob=\"lv." + (k) + "\"]")), state = () => ({ ...r, ...liveForm(), pickerLevel082:obEl('catPicker082')?.dataset.level082||'',pickerMisc082:obEl('catPicker082')?.dataset.misc082==='1', details: obEl('liveFields').querySelector('details').open }), redraw = v => liveTxFields(v);
+    const field = k => obEl('liveFields').querySelector(("[data-ob=\"lv." + (k) + "\"]")), state = () => ({ ...r, ...liveForm(), pickerLevel082:obEl('catPicker082')?.dataset.level082||'',pickerMisc082:obEl('catPicker082')?.dataset.misc082==='1', details: obEl('liveFields').querySelector('details.qa-details')?.open }), redraw = v => liveTxFields(v);
     obEl('qaMoreType').onclick = () => { const el = obEl('qaExtraTypes'); el.hidden = !el.hidden; };
     obEl('liveFields').querySelectorAll('[data-kind]').forEach(el => el.onclick = () => { if (el.dataset.kind === kind)
         return; const v = state(); v.type = el.dataset.kind; v.pickerLevel082='';v.pickerMisc082=false;v.project = ''; v.category = ''; v.root = ''; v.pocket = ''; v.to = ''; v.bill = ''; v.purchase = ''; v.currency = 'IDR'; v.rate = 1; v.historical = false; v.name = ''; v.account = wallets.some(x => x[0] === v.account) ? v.account : ''; redraw(v); });
@@ -448,8 +477,9 @@ render = function () {
     const edit = (type, i) => ("<button class=\"outline\" onclick=\"liveMasterEdit('" + (type) + "'," + (i) + ")\">Edit</button>");
     const row = (name, detail, val, actions = '') => ("<div class=\"asset-row\"><div style=\"min-width:0;flex:1;overflow-wrap:anywhere\"><strong>" + (e(name)) + "</strong><div class=\"small\">" + (e(detail)) + "</div></div><span class=\"money sensitive\">" + (rp(val)) + "</span>" + (actions) + "</div>");
     obEl('wealthWallets').innerHTML = m.accounts.map((x, i) => row(x.name, x.brand + ' · Reserved ' + rp(x.reserved), x.balance, edit('accounts', i))).join('') || '<p class="small">No wallets yet.</p>';
-    obEl('wallets').innerHTML = m.accounts.map(x => '<div class="wallet qa-wallet-brand"'+qaBankStyle(x.brand)+'><div class="bank">'+qaLogo(x.brand)+'</div><div class="qa-wallet-name">'+e(x.name)+'</div><div class="money sensitive">'+rp(x.balance)+'</div></div>').join('') || '<p class="small">No wallets yet.</p>';
-    obEl('obInvestments').innerHTML = m.investments.map((x, i) => row(x.name, x.platform + ' · ' + x.valuationDate, x.value, ("<button class=\"outline\" onclick=\"liveValuation(" + (i) + ")\">Value</button>") + edit('investments', i))).join('') || '<p class="small">No investments yet.</p>';
+    obEl('wallets').innerHTML = m.accounts.map((x,i) => '<button type="button" class="wallet090" '+qaBankStyle(x.brand)+' onclick="openWallet090('+i+')">'+qaLogo(x.brand)+'<span>'+e(x.name)+'</span><strong class="sensitive">'+rp(x.balance)+'</strong></button>').join('') || '<p class="small">No wallets yet.</p>';
+    obEl('obInvestments').innerHTML = m.investments.map((x, i) => row(x.name, x.platform + ' · ' + x.valuationDate, x.value, ('<button class="outline" data-invest090="'+e(x.id)+'">Details</button>') + ("<button class=\"outline\" onclick=\"liveValuation(" + (i) + ")\">Value</button>") + edit('investments', i))).join('') || '<p class="small">No investments yet.</p>';
+    obEl('obInvestments').querySelectorAll('[data-invest090]').forEach(button=>button.onclick=()=>openInvestment090(button.dataset.invest090));
     obEl('pocketCards').innerHTML = m.pockets.map((x, i) => ("<div class=\"card\"><span class=\"bubble\">" + (icon('pig')) + "</span><h2>" + (e(x.name)) + "</h2><div class=\"money sensitive\">" + (rp(x.balance)) + "</div><p class=\"small\">" + (rp(x.target)) + " target \u00B7 " + (e(x.date)) + " \u00B7 " + (rp(x.monthly)) + "/period</p><div class=\"progress\"><span style=\"width:" + (Math.max(0, Math.min(100, 100 * x.balance / x.target))) + "%\"></span></div><div class=\"live-actions\">" + (edit('pockets', i)) + "<button class=\"outline\" onclick=\"livePocket(" + (i) + ",'POCKET_ADD')\">Allocate</button><button class=\"outline\" onclick=\"livePocket(" + (i) + ",'POCKET_RELEASE')\">Release</button><button class=\"outline\" onclick=\"livePocket(" + (i) + ",'EXPENSE')\">Spend</button></div></div>")).join('') || '<p class="small">No pockets yet.</p>';
     obEl('ccList').innerHTML = m.cards.map((x, i) => ("<div class=\"card sectiongap\">" + (row(x.name, 'Due day ' + x.due + ' · target day 24', x.balance, edit('cards', i)).replace('<div class="asset-row">','<div class="asset-row">'+qaLogo(x.brand))) + (live.purchases.filter(p => p.card === x.id).map(p => row(p.name, (p.date || 'Opening') + ' · ' + (p.remaining ? 'Unpaid ' + rp(p.remaining) : 'Paid'), p.amount, p.remaining ? ("<button class=\"outline\" onclick=\"livePayCC(" + (live.purchases.indexOf(p)) + ")\">Pay</button>") : '')).join('')) + "</div>")).join('') || '<p class="small">No cards yet.</p>';
     obEl('billList').innerHTML = m.bills.map((b, i) => ({ b, i })).filter(({ b }) => qaBillActive(b, livePeriod)).map(({ b, i }) => row(b.name, qaBillDue(b, livePeriod) + ' · ' + (live.bills[b.id + '|' + livePeriod] ? 'Paid' : qaBillDue(b, livePeriod) < obState.connection.today ? 'Overdue' : 'Unpaid'), b.amount, edit('bills', i) + (live.bills[b.id + '|' + livePeriod] || livePeriod !== live.period.period_id ? '' : ("<button class=\"outline\" onclick=\"livePayBill(" + (i) + ")\">Pay</button>")))).join('') || '<p class="small">No bills yet.</p>';
@@ -501,10 +531,30 @@ obEl('liveDialog').addEventListener('cancel', ev => { if (liveBusy)
 function qaBillDue(b, period) { const [y, m] = period.split('-').map(Number), month = m - 1 - (Number(b.due) >= 25 ? 1 : 0), last = new Date(Date.UTC(y, month + 1, 0)).getUTCDate(); return new Date(Date.UTC(y, month, Math.min(last, Number(b.due)))).toISOString().slice(0, 10); }
 function qaBillActive(b, period) { const [y, m] = period.split('-').map(Number), start = new Date(Date.UTC(y, m - 2, 25)).toISOString().slice(0, 10), end = new Date(Date.UTC(y, m - 1, 24)).toISOString().slice(0, 10); return (!b.start || b.start <= end) && (!b.end || b.end >= start); }
 function qaPeriod(d) { const [y, m, n] = d.split('-').map(Number); return new Date(Date.UTC(y, m - 1 + (n >= 25 ? 1 : 0), 24)).toISOString().slice(0, 7); }
-function qaHistory() { const m = live.master, inv = m.investments; const node = obEl('obInvestments'); inv.forEach((x, i) => { const vals = (x.valuations || []), cap = x.capital === '' || x.capital == null ? null : Number(x.capital), gain = cap === null ? null : x.value - cap; const capRows = vals.filter(v => v.capital !== ''); const max = Math.max(1, ...vals.map(v => v.value), ...capRows.map(v => Number(v.capital))); const coords = (v, key) => [14 + 282 * vals.indexOf(v) / Math.max(1, vals.length - 1), 96 - 82 * Number(v[key]) / max]; const path = (rows, key) => rows.map((v, j) => (j ? 'L' : 'M') + coords(v, key).join(' ')).join(' '); const chart = vals.length > 1 ? ("<svg viewBox=\"0 0 310 110\" width=\"100%\" role=\"img\" aria-label=\"Investment value and capital history\"><path d=\"M14 14H296M14 55H296M14 96H296\" stroke=\"currentColor\" opacity=\".12\"/><path d=\"" + (path(vals, 'value')) + "\" stroke=\"#5b9b79\" fill=\"none\" stroke-width=\"2.5\"/><path d=\"" + (path(capRows, 'capital')) + "\" stroke=\"#b48b49\" fill=\"none\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/></svg><p class=\"small\">Green: market value \u00B7 Gold: recorded capital (where known)</p>") : ''; let hist = vals.map((v, j) => { const prev = vals[j - 1]; let growth = null; if (prev) {
-    const net = live.transactions.filter(t => t.type === 'INVEST' && t.to === x.accountId && (t.date > prev.date || t.date === prev.date && t.createdAt > prev.createdAt) && (t.date < v.date || t.date === v.date && t.createdAt <= v.createdAt)).reduce((s, t) => s + t.idr, 0);
-    growth = v.value - prev.value - net;
-} return ("<tr><td>" + (e(v.date)) + "</td><td>" + (rp(v.value)) + "</td><td>" + (growth === null ? '—' : rp(growth)) + "</td></tr>"); }).join(''); node.insertAdjacentHTML('beforeend', ("<details class=\"qa-details qa-invest\"><summary>" + (e(x.name)) + " \u00B7 Investment insights</summary><div class=\"qa-statgrid sensitive\"><div><span class=\"small\">Capital</span><strong>" + (cap === null ? 'Not entered' : rp(cap)) + "</strong></div><div><span class=\"small\">Gain / loss</span><strong>" + (gain === null ? '—' : rp(gain)) + " " + (cap > 0 ? '(' + ((gain / cap) * 100).toFixed(2) + '%)' : '') + "</strong></div></div>" + (chart) + "<p class=\"small\">Selected period contribution: " + (rp(liveSum(live.transactions.filter(t => t.type === 'INVEST' && t.to === x.accountId && t.period === livePeriod)))) + " \u00B7 " + (Number(x.target) > 0 ? 'Goal ' + Math.round(100 * x.value / Number(x.target)) + '%' : 'No goal set') + "</p><p class=\"small\">Last valuation: " + (e(x.valuationDate)) + " \u00B7 Update on day 24; market value may be stale. Growth excludes recorded contributions; withdrawals not supported.</p><div class=\"qa-table sensitive\"><table><thead><tr><th>Valuation</th><th>Value</th><th>Growth vs previous</th></tr></thead><tbody>" + (hist) + "</tbody></table></div></details>")); }); }
+let investmentDetail090='';
+function openInvestment090(id){
+ investmentDetail090=id;
+ render();
+ obEl('obInvestments').scrollIntoView({block:'start'});
+}
+function qaHistory(){
+ const host=obEl('obInvestments'),index=live.master.investments.findIndex(x=>x.id===investmentDetail090);
+ if(index<0)return;
+ const x=live.master.investments[index],capital=x.capital===''||x.capital==null?null:Number(x.capital);
+ const contributions=live.transactions.filter(t=>t.type==='INVEST'&&t.to===x.accountId).sort((a,b)=>b.date.localeCompare(a.date)||time082(b)-time082(a));
+ const valuations=(x.valuations||[]).slice().reverse();
+ host.innerHTML='<button type="button" class="outline" onclick="openInvestment090(\'\')">‹ All investments</button>'+
+  '<div class="row"><h3>'+e(x.name)+'</h3><button class="outline" onclick="liveValuation('+index+')">Update valuation</button></div>'+
+  '<dl class="sync090-metrics">'+[['Current value',rp(x.value)],['Invested capital',capital===null?'Unknown':rp(capital)],
+   ['Unrealized gain or loss',capital===null?'Unknown':rp(x.value-capital)],['Last valuation',x.valuationDate||'None']].map(([label,value])=>
+   '<div><dt>'+e(label)+'</dt><dd class="sensitive">'+e(value)+'</dd></div>').join('')+'</dl>'+
+  '<h4>Contributions</h4><p class="small sensitive">'+rp(liveSum(contributions))+' recorded across '+contributions.length+' transactions</p>'+
+  liveTxRows(contributions)+'<h4>Valuation history</h4>'+
+  (valuations.length?'<div class="qa-table sensitive"><table><thead><tr><th>Date</th><th>Market value</th><th>Capital</th></tr></thead><tbody>'+
+    valuations.map(v=>'<tr><td>'+e(v.date)+'</td><td>'+rp(v.value)+'</td><td>'+(v.capital===''?'—':rp(v.capital))+'</td></tr>').join('')+
+    '</tbody></table></div>':'<p class="small">No valuations recorded.</p>');
+}
+
 let qaTagFilter = '';
 function qaTagDetail() { const el = obEl('qaTagBreakdown'); if (!el)
     return; const t = live.tags.find(x => x.id === qaTagFilter); if (!t) {
@@ -535,7 +585,24 @@ function qaPickCategory(id) { qaCatSelected = id; qaSubSelected = ''; qaTrends()
 function qaPickSub(id) { qaSubSelected = id; qaTrends(); }
 function qaPickContext(id) { qaContextSelected = id; qaTrends(); }
 function qaBars(rows, click = '', max = null) { const scale = Math.max(1, max || 0, ...rows.map(r => r.amount)); return '<div class="qa-bars">' + (rows.length ? rows.map((r, i) => { const tag = click ? 'button' : 'div', event = click ? (" type=\"button\" data-drill=\"" + (e(r.id)) + "\" data-handler=\"" + (click) + "\"") : ''; return ("<" + (tag) + " class=\"qa-barline sensitive\"" + (event) + "><div class=\"row\"><strong>" + (e(r.name)) + "</strong><span>" + (rp(r.amount)) + (click ? ' ›' : '') + "</span></div><div class=\"progress\"><span style=\"background:" + (['#a4ce55', '#82c9ad', '#bca4e9', '#efbe88', '#8ab7d8'][i % 5]) + ";width:" + (Math.max(0, 100 * r.amount / scale)) + "%\"></span></div></" + (tag) + ">"); }).join('') : '<p class="small">No records in this period.</p>') + '</div>'; }
-function qaTrend(tx, fn) { const [y, m] = livePeriod.split('-').map(Number), ps = Array.from({ length: 6 }, (_, i) => new Date(Date.UTC(y, m - 6 + i, 24)).toISOString().slice(0, 7)), rs = ps.map(p => ({ name: qaMonthName(p, true), amount: liveSum(tx.filter(t => t.period === p && fn(t))) })), max = Math.max(1, ...rs.map(r => r.amount)); return '<div class="qa-trend-bars sensitive">' + rs.map(r => ("<div class=\"row\"><span class=\"small\">" + (e(r.name)) + "</span><div class=\"progress\"><span style=\"width:" + (100 * r.amount / max) + "%\"></span></div><strong style=\"font-size:12px\">" + (rp(r.amount)) + "</strong></div>")).join('') + '</div><p class="small">Six periods through the selected month; zero means no recorded spending.</p>'; }
+function qaTrend(tx,fn,budgetCategory=''){
+ const periods=new Set([livePeriod,...live.transactions.map(t=>t.period),...(live.categoryBudgets083||[]).map(b=>b.period)]);
+ const ordered=[...periods].filter(p=>/^\d{4}-\d{2}$/.test(p)).sort();
+ const totals=new Map(),income=new Map(),budgets=new Map();
+ for(const t of tx)if(fn(t))totals.set(t.period,(totals.get(t.period)||0)+t.idr);
+ for(const t of live.transactions)if(t.type==='INCOME'&&!t.project)income.set(t.period,(income.get(t.period)||0)+t.idr);
+ for(const b of live.categoryBudgets083||[])if(b.category===budgetCategory)budgets.set(b.period,b);
+ const rows=ordered.map(period=>({period,amount:totals.get(period)||0,
+  budget:budgetAmount083(budgets.get(period)||budgets.get('DEFAULT'),income.get(period)||0)}));
+ const scale=rows.reduce((max,r)=>Math.max(max,r.amount,r.budget||0),1);
+ return '<div class="trend090 sensitive" tabindex="0" aria-label="Monthly amounts by financial period">'+rows.map(r=>{
+  const label=qaMonthName(r.period,true)+' · '+rp(r.amount)+(r.budget===null?'':' · Budget '+rp(r.budget));
+  return '<div class="trend090-col" title="'+e(label)+'"><div class="trend090-plot" role="img" aria-label="'+e(label)+'">'+
+   '<span style="height:'+100*r.amount/scale+'%"></span>'+(r.budget===null?'':'<i style="bottom:'+100*r.budget/scale+'%"></i>')+
+   '</div><small>'+e(qaMonthName(r.period,true))+'</small></div>';
+ }).join('')+'</div>'+(budgetCategory?'<p class="small">Horizontal marks show category budgets where set.</p>':'');
+}
+
 qaTrends = function () {
     const el = obEl('qaTrends');
     if (!el || !live)
@@ -555,7 +622,7 @@ qaTrends = function () {
             const unspecified = liveSum(tx.filter(t => t.category === selected.id));
             if (unspecified)
                 children.push({ id: '', name: 'No subcategory', amount: unspecified });
-            html = '<button class="outline" data-back="category">← All categories</button>' + head(e(selected.name) + (sub ? ' / ' + e(sub.name) : ''), 'Selected period: ' + rp(liveSum(tx.filter(match)))) + (children.length ? '<h3>Subcategories</h3>' + qaBars(children, 'sub', liveSum(tx.filter(t => ids(selected).includes(t.category)))) : '') + '<div class="qa-drill"><h3>' + e(sub?.name || selected.name) + ' · 6-period trend</h3>' + qaTrend(all, match) + '</div>';
+            html = '<button class="outline" data-back="category">← All categories</button>' + head(e(selected.name) + (sub ? ' / ' + e(sub.name) : ''), 'Selected period: ' + rp(liveSum(tx.filter(match)))) + (children.length ? '<h3>Subcategories</h3>' + qaBars(children, 'sub', liveSum(tx.filter(t => ids(selected).includes(t.category)))) : '') + '<div class="qa-drill"><h3>' + e(sub?.name || selected.name) + ' · Monthly spending</h3>' + qaTrend(all, match) + '</div>';
         }
     }
     else if (qaInsightMode === 'context') {
@@ -565,7 +632,7 @@ qaTrends = function () {
         }
         else {
             const matched = tx.filter(t => t.tags.includes(selected.id));
-            html = '<button class="outline" data-back="context">← All contexts</button>' + head(e(selected.name), rp(liveSum(matched))) + qaBars(rootRows(matched).filter(x => x.amount > 0), '', liveSum(matched)) + '<div class="qa-drill"><h3>6-period trend</h3>' + qaTrend(all, t => t.tags.includes(selected.id)) + '</div>';
+            html = '<button class="outline" data-back="context">← All contexts</button>' + head(e(selected.name), rp(liveSum(matched))) + qaBars(rootRows(matched).filter(x => x.amount > 0), '', liveSum(matched)) + '<div class="qa-drill"><h3>Monthly spending</h3>' + qaTrend(all, t => t.tags.includes(selected.id)) + '</div>';
         }
     }
     else if (qaInsightMode === 'budget') {
@@ -724,6 +791,7 @@ function txRecoveryControls085(){
  try{
   el.hidden=!txRecovery085();
   const selected=list.value,records=recoveryArchives086();
+  archivedCount090=records.length;
   list.replaceChildren(...records.map(([key,r])=>new Option(
    (r.kind==='queued'?'Queue: ':'Draft: ')+(r.p?.name||r.p?.date||r.p?.id||r.item?.qid)+' · '+(r.receipt.message||'Rejected'),key)));
   if(records.some(([key])=>key===selected))list.value=selected;
@@ -766,6 +834,7 @@ function txViewMatches085(p,d){
 }
 let recoveryOwner086=null, recoveryProtocol086=false;
 const recoveryArchive086=key07+'rejected086:';
+let archivedCount090=0;
 const recoveryHold086=key07+'review086:';
 function txPersist086(key,value){
  const raw=JSON.stringify(value);
@@ -793,7 +862,7 @@ function recoverTx085(draft,retry=false){
  if(onlineWrite07||onlineRead084||syncing07||bootInFlight083||!ready07){
   txRecoveryError085('Wait for the current operation before checking this transaction.');return;
  }
- const owner={editor};
+ const owner={editor,phase:'Checking outcome'};
  recoveryOwner086=owner;liveBusy=true;
  const sameEditor=()=>editor!==null&&dialog.open&&editor===liveEditor086;
  const finish=()=>{
@@ -826,11 +895,13 @@ function recoverTx085(draft,retry=false){
    const q=queue07();
    if(q.length||queueFault084)throw new Error('Connection or local changes are being reconciled. Finish sync first, then retry.');
    if(storageScope07==='MONO_'+'STORAGE_SCOPE_07')throw new Error('Transaction recovery storage is unavailable.');
-   txPersist086(txRecoveryKey085,draft);
+   txPersist086(txRecoveryKey085,{...draft});
    record=txRecovery085();
+   try{txPersist086(txRecoveryKey085+':at',{id:record.p.id,at:Date.now()});}catch(_){}
    txRecoveryControls085();
   }
   const send=()=>{
+   owner.phase='Submitting';
    progress('Transaction submitted. Waiting for confirmation…');
    txRpc085('monoSaveRecovery086',{...record.p,recovery085:true},receipt=>complete(receipt,false),uncertain,
     ()=>progress('Still waiting for confirmation. This transaction may already have posted.'));
@@ -867,6 +938,7 @@ function recoverTx085(draft,retry=false){
      if(sameEditor()&&liveRequest===p.id)liveRequest=JSON.parse(localStorage.getItem(key)).draftId||liveId();
     }else{uncertain({message:'Unverified server response.'});return;}
     localStorage.removeItem(txRecoveryKey085);
+    try{localStorage.removeItem(txRecoveryKey085+':at');}catch(_){}
     txRecoveryControls085();
     if(receipt.state==='rejected'){
      feedback(receipt.message||'Transaction rejected. Review the rejected draft before trying again.');
@@ -889,9 +961,8 @@ function recoverTx085(draft,retry=false){
   else send();
  },fail),fail);
 }
-function reviewRejected086(dismiss){
+function reviewRejected086(dismiss,key=obEl('txRejectedList086').value){
  if(liveBusy||recoveryOwner086)return;
- const select=obEl('txRejectedList086'),key=select.value;
  txLock085(()=>{
   if(!key.startsWith(recoveryArchive086))return;
   const raw=localStorage.getItem(key);
@@ -900,7 +971,7 @@ function reviewRejected086(dismiss){
   check07(rejected.receipt?.state==='rejected','The rejection could not be verified. Preserve the record.');
   if(dismiss){
    if(confirm('Dismiss this definitively rejected intent? No posted transaction will be changed.')){
-    localStorage.removeItem(key);txRecoveryControls085();
+    localStorage.removeItem(key);txRecoveryControls085();status07();
    }
    return;
   }
@@ -938,7 +1009,7 @@ function initTxRecovery085(){
   rejected.append(button);
  }
  obEl('syncNow07').after(controls,rejected);txRecoveryControls085();
- window.addEventListener('storage',e=>{if(e.key===txRecoveryKey085||e.key?.startsWith(recoveryArchive086)||e.key===null)txRecoveryControls085();});
+ window.addEventListener('storage',e=>{if(e.key===txRecoveryKey085||e.key?.startsWith(recoveryArchive086)||e.key===null){txRecoveryControls085();status07();}});
 }
 
 function sync07(force){if(syncing07||onlineWrite07||liveBusy||mmBusy||pdBusy||!ready07)return;const q=queue07();if(!q.length&&!force)return;if(rejected07){status07();return;}syncing07=true;error07='';status07();const ticket=++syncTicket07;const timeout=setTimeout(()=>{if(ticket!==syncTicket07)return;syncTicket07++;syncing07=false;error07='Sync timed out. Queue retained; retry safely.';status07();},60000);rawCall07('monoBatch07',{items:q.slice(0,25).map(x=>x.p)},r=>{if(ticket!==syncTicket07)return;clearTimeout(timeout);syncing07=false;lastSync07=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});base07=copy07(r.live);if(r.today)obState.connection.today=r.today;storeBase07();for(const id of r.acked||[])localStorage.removeItem(key07+'q:'+id);rejected07=r.failed?.id||'';error07=r.failed?'Not synced: '+r.failed.message:'';rebuild07();},err=>{if(ticket!==syncTicket07)return;clearTimeout(timeout);syncing07=false;error07='Sync failed. Local transactions retained. '+(err.message||'Retry when connected.');status07();});}
@@ -1129,7 +1200,8 @@ setInterval(()=>due08(),15000);document.addEventListener('visibilitychange',()=>
 const widgetDefs08={overview:['Financial overview','Ringkasan keuangan'],quick:['Quick actions','Akses cepat'],wallets:['My wallets','Rekeningku'],savings:['Savings & credit cards','Tabungan & kartu kredit'],activity:['Recent activity','Aktivitas terakhir'],spending:['Spending breakdown','Rincian pengeluaran'],projects:['Projects & travel','Proyek & liburan'],bills:['Upcoming bills','Tagihan mendatang'],pockets:['Pocket savings','Kantong tabungan'],wealth:['Net wealth','Kekayaan bersih']};
 let widgetNodes08={};
 function initHome08(){const home=obEl('home'),dashboard=home.querySelector('.dashboard'),stacks=dashboard.querySelectorAll('.stack');const a=[...stacks[0].children],b=[...stacks[1].children];widgetNodes08={overview:a[0],wallets:a[1],savings:a[2],activity:a[3],spending:b[0],projects:b[1],bills:b[2]};for(const id of ['quick','pockets','wealth']){const el=document.createElement('div');el.className='card';dashboard.append(el);widgetNodes08[id]=el;}Object.entries(widgetNodes08).forEach(([id,el])=>{el.dataset.widget08=id;});dashboard.classList.add('dash08');const heading=home.querySelector('.heading');const btn=document.createElement('button');btn.className='outline';btn.id='custom08';btn.onclick=customize08;heading.after(btn);const sync=obEl('monoConnection').closest('[role="status"]');sync.id='syncFooter08';home.append(sync);sync.querySelector('strong').textContent='mono. · v0.8.4';sync.insertAdjacentHTML('beforeend','<button type="button" class="outline" id="undo08" onclick="undoLast08()" hidden>Undo last local transaction</button>');const warning=document.createElement('button');warning.id='syncWarn08';warning.className='outline';warning.hidden=true;warning.textContent='Sync needs attention';warning.onclick=()=>{go('home');obEl('syncFooter08').scrollIntoView({block:'center'});};document.querySelector('.shell').append(warning);}
-function drawHome08(){if(!live||!widgetNodes08.overview)return;const m=live.master;for(const [id,el] of Object.entries(widgetNodes08)){el.hidden=prefs08.hidden.includes(id);el.style.order=Math.max(0,prefs08.order.indexOf(id));el.classList.toggle('compact08',prefs08.compact.includes(id));}obEl('custom08').textContent=t08('Customize home','Atur beranda');if(!widgetNodes08.quick.hidden)widgetNodes08.quick.innerHTML='<div class="quick08">'+[['arrow','Transfer','Transfer',"liveTxOpen({type:'TRANSFER'})"],['list','Pay bill','Bayar tagihan',"go('bills')"],['pig','Save','Isi kantong',"go('pockets')"],['plane','Projects','Proyek',"go('projects')"]].map(([i,en,id,act])=>'<button class="outline" onclick="'+act+'">'+icon(i)+'<span>'+t08(en,id)+'</span></button>').join('')+'</div>';if(!widgetNodes08.pockets.hidden)widgetNodes08.pockets.innerHTML='<h2 class="card-title">'+t08('Pocket savings','Kantong tabungan')+'</h2><div class="money sensitive">'+rp(liveSum(m.pockets,'balance'))+'</div>'+m.pockets.slice(0,5).map((p,i)=>'<div class="row"><span>'+e(p.name)+'</span><button class="outline" onclick="livePocket('+i+',\'POCKET_ADD\')">'+t08('Add','Isi')+'</button></div>').join('')+'<button class="outline" onclick="go(\'pockets\')">'+t08('View all','Lihat semua')+'</button>';if(!widgetNodes08.wealth.hidden)widgetNodes08.wealth.innerHTML='<h2 class="card-title">'+t08('Net wealth','Kekayaan bersih')+'</h2><div class="money sensitive">'+rp(liveSum(m.accounts,'balance')+liveSum(m.investments,'value')-liveSum(m.cards,'balance'))+'</div><button class="outline" onclick="go(\'wealth\')">'+t08('View wealth','Lihat aset')+'</button>';}
+function drawHome08(){if(!live||!widgetNodes08.overview)return;const m=live.master;for(const [id,el] of Object.entries(widgetNodes08)){el.hidden=id==='quick'||prefs08.hidden.includes(id);el.style.order=Math.max(0,prefs08.order.indexOf(id));el.classList.toggle('compact08',prefs08.compact.includes(id));}obEl('custom08').textContent=t08('Customize home','Atur beranda');if(!widgetNodes08.quick.hidden)widgetNodes08.quick.innerHTML='<div class="quick08">'+[['arrow','Transfer','Transfer',"liveTxOpen({type:'TRANSFER'})"],['list','Pay bill','Bayar tagihan',"go('bills')"],['pig','Save','Isi kantong',"go('pockets')"],['plane','Projects','Proyek',"go('projects')"]].map(([i,en,id,act])=>'<button class="outline" onclick="'+act+'">'+icon(i)+'<span>'+t08(en,id)+'</span></button>').join('')+'</div>';if(!widgetNodes08.pockets.hidden)widgetNodes08.pockets.innerHTML='<h2 class="card-title">'+t08('Pocket savings','Kantong tabungan')+'</h2><div class="money sensitive">'+rp(liveSum(m.pockets,'balance'))+'</div>'+m.pockets.slice(0,5).map((p,i)=>'<div class="row"><span>'+e(p.name)+'</span><button class="outline" onclick="livePocket('+i+',\'POCKET_ADD\')">'+t08('Add','Isi')+'</button></div>').join('')+'<button class="outline" onclick="go(\'pockets\')">'+t08('View all','Lihat semua')+'</button>';if(!widgetNodes08.wealth.hidden)widgetNodes08.wealth.innerHTML='<h2 class="card-title">'+t08('Net wealth','Kekayaan bersih')+'</h2><div class="money sensitive">'+rp(liveSum(m.accounts,'balance')+liveSum(m.investments,'value')-liveSum(m.cards,'balance'))+'</div><button class="outline" onclick="go(\'wealth\')">'+t08('View wealth','Lihat aset')+'</button>';}
+function openWallet090(i){go('wealth');const wallet=obEl('wealthWallets').children[i];wallet?.scrollIntoView({block:'center'});if(wallet){wallet.tabIndex=-1;wallet.focus({preventScroll:true});}}
 function customize08(){const rows=prefs08.order.map(id=>'<div class="row widgetedit08" data-widgetedit="'+id+'"><label><input type="checkbox" data-show08 '+(!prefs08.hidden.includes(id)?'checked':'')+'> '+e(t08(...widgetDefs08[id]))+'</label><label class="small"><input type="checkbox" data-compact08 '+(prefs08.compact.includes(id)?'checked':'')+'> '+t08('Compact','Ringkas')+'</label><button type="button" class="outline" data-up08>↑</button><button type="button" class="outline" data-down08>↓</button></div>').join('');liveModal(t08('Customize home','Atur beranda'),'<p class="small">'+t08('Choose widgets and change their order.','Pilih widget dan atur urutannya.')+'</p><div id="widgetEdit08">'+rows+'</div>',()=>{const all=[...obEl('widgetEdit08').children];prefs08.order=all.map(x=>x.dataset.widgetedit);prefs08.hidden=all.filter(x=>!x.querySelector('[data-show08]').checked).map(x=>x.dataset.widgetedit);prefs08.compact=all.filter(x=>x.querySelector('[data-compact08]').checked).map(x=>x.dataset.widgetedit);writePref08();liveBusy=false;obEl('liveDialog').close();drawHome08();},t08('Save layout','Simpan tampilan'));const box=obEl('widgetEdit08');box.onclick=ev=>{const row=ev.target.closest('[data-widgetedit]');if(!row)return;if(ev.target.hasAttribute('data-up08')&&row.previousElementSibling)box.insertBefore(row,row.previousElementSibling);if(ev.target.hasAttribute('data-down08')&&row.nextElementSibling)box.insertBefore(row.nextElementSibling,row);};}
 // Day headings and inherited category icons.
 const oldTxRows08=liveTxRows;
@@ -1205,7 +1277,7 @@ let retry082=0,retryAt082=0,activeBatch082=0,acked082=0,runCount082=0;
 function backoff082(){retry082++;retryAt082=Date.now()+Math.min(300000,15000*Math.pow(2,Math.min(retry082-1,5)));}
 const oldDue082=due08;due08=function(){if(bootInFlight083||onlineRead084||syncing07||onlineWrite07||liveBusy||mmBusy||pdBusy||!ready07)return;if(manualRequested084){manualSync07();return;}const q=queue07();if(queueFault084||rejected07)return;if(retryAt082){if(prefs08.interval>0&&Date.now()>=retryAt082&&q.length)sync07(false);return;}oldDue082();};
 function checkpoint082(){if(!storage07||!base07||!setup07)return false;try{const d=copy07(base07);d.master.projects.forEach(p=>p.cover='');localStorage.setItem(key07+'snapshot',JSON.stringify({setup:setup07,live:d,at:lastSync07}));return true;}catch(e){error07='Server responded, but local checkpoint failed. Queue retained. Export queue before clearing data.';return false;}}
-let queueAdmission085=false;
+let queueAdmission085=false,syncIds090=new Set();
 sync07=function(force){
  if(queueAdmission085)return;
  queueAdmission085=true;
@@ -1232,7 +1304,7 @@ function syncBatch085(force){
    check07(localStorage.getItem(key)==='1','Could not preserve sync attempt. Local changes retained.');
   }
  }catch(err){error07=err.message||'Could not preserve sync attempt. Local changes retained.';status07();return;}
- manualRequested084=false;syncing07=true;error07='';activeBatch082=batch.length;runCount082++;status07();const ticket=++syncTicket07;
+ manualRequested084=false;syncing07=true;error07='';syncIds090=new Set(batch.map(q=>q.qid));activeBatch082=batch.length;runCount082++;status07();const ticket=++syncTicket07;
  let soft=setTimeout(()=>{if(ticket!==syncTicket07)return;error07='Server still processing. Waiting for confirmation; do not close or retry yet.';status07();},45000);
  let hard=setTimeout(()=>{if(ticket!==syncTicket07)return;syncTicket07++;clearTimeout(soft);syncing07=false;backoff082();error07='No confirmation after 6½ minutes. Local queue retained; retry safely.';status07();},390000);
  const clear=()=>{clearTimeout(soft);clearTimeout(hard);};
@@ -1257,18 +1329,19 @@ function diagnostics082(){const rows=queue07();liveModal(t08('Sync diagnostics',
 const oldStatus082=status07;status07=function(){oldStatus082();const t=obEl('monoConnection'),q=queue07();if(t&&syncing07)t.textContent='Syncing '+activeBatch082+' changes · '+q.length+' pending';else if(t&&(queueFault084||!storage07&&q.length))t.textContent='Local queue needs recovery';else if(t&&rejected07)t.textContent='Sync needs attention · '+q.length+' pending';else if(t&&manualRequested084)t.textContent='Sync requested · waiting for connection';else if(t&&bootInFlight083)t.textContent='Checking for updates'+(q.length?' · '+q.length+' pending':'');else if(t&&retryAt082&&q.length)t.textContent='Sync retry scheduled · '+q.length+' pending';
  if(t&&!syncing07){
   try{if(txRecovery085()||recoveryOwner086)t.textContent=recoveryOwner086?'Checking transaction outcome…':'Transaction outcome uncertain';
-   else if(!ready07||!storage07||queueFault084||q.length||rejected07||error07)return;
+   else if(archivedCount090&&!q.length)t.textContent='Rejected intents need review';
   }catch(_){t.textContent='Recovery storage unavailable';}
  }
+ drawSyncCenter090();
 };
 // Settings directory and submenu panels. Existing cards keep their IDs/event handlers.
 let settingsPage082='',settingsReady082=false,settingsScroll082=0;
 function openSettings082(id){if(page!=='settings')go('settings');if(!settingsPage082)settingsScroll082=window.scrollY;settingsPage082=id;settingsShow082();window.scrollTo(0,0);}
 function settingsBack082(){settingsPage082='';settingsShow082();window.scrollTo(0,settingsScroll082);}
-function settingsShow082(){if(!settingsReady082)return;obEl('settingsIndex082').hidden=!!settingsPage082;for(const node of document.querySelectorAll('#settings [data-settings-panel082]'))node.hidden=node.dataset.settingsPanel082!==settingsPage082;obEl('settingsBack082').hidden=!settingsPage082;if(settingsPage082==='categories'&&live)cmRender071();if(settingsPage082==='context'&&live)contextsPrev082();}
+function settingsShow082(){if(!settingsReady082)return;obEl('settingsIndex082').hidden=!!settingsPage082;for(const node of document.querySelectorAll('#settings [data-settings-panel082]'))node.hidden=node.dataset.settingsPanel082!==settingsPage082;obEl('settingsBack082').hidden=!settingsPage082;if(settingsPage082==='sync')drawSyncCenter090();if(settingsPage082==='categories'&&live)cmRender071();if(settingsPage082==='context'&&live)contextsPrev082();}
 const contextsPrev082=qaContexts;qaContexts=function(){if(page==='settings'&&settingsPage082==='context')contextsPrev082();};qaCategoryList=function(){if(page==='settings'&&settingsPage082==='categories')cmRender071();};
 const cmPrev082=cmRender071;cmRender071=function(){cmPrev082();const root=obEl('qaCategories');if(!root||!live)return;const head=root.querySelector('.row');if(head){const b=document.createElement('button');b.className='outline';b.textContent=t08('Quick Add layout','Atur catat cepat');b.onclick=customizeCats082;head.append(b);}};
-function initSettings082(){const root=obEl('settings'),title=root.querySelector('.page-title'),starting=Array.from(root.children).find(x=>x.querySelector('[onclick="starting07()"]')),prefs=obEl('prefs08'),appearance=Array.from(root.children).find(x=>x.querySelector('[onclick="toggleTheme()"]'));const panel=(el,id)=>{el.dataset.settingsPanel082=id;el.hidden=true;};panel(starting,'starting');panel(prefs,'preferences');panel(appearance,'appearance');panel(obEl('qaCategories'),'categories');panel(obEl('qaContexts'),'context');const back=document.createElement('button');back.id='settingsBack082';back.className='outline';back.style.marginBottom='12px';back.textContent='‹ Settings';back.onclick=settingsBack082;title.after(back);const index=document.createElement('div');index.id='settingsIndex082';back.after(index);const groups=[['Financial management','Keuangan',[['wealth','Wealth & wallets','Aset & rekening','wallet'],['credit','Credit cards','Kartu kredit','credit'],['pockets','Pocket savings','Kantong tabungan','pig'],['bills','Monthly bills','Tagihan rutin','calendar'],['projects','Projects & travel','Proyek & liburan','plane'],['targets','Budget targets','Target anggaran','chart']]],['Master data','Data utama',[['categories','Manage categories','Kelola kategori','grid'],['context','Manage context','Kelola konteks','list']]],['Personalization','Personalisasi',[['home','Customize home','Atur beranda','home'],['quick','Quick actions','Akses cepat','bolt'],['appearance','Appearance & privacy','Tampilan & privasi','settings'],['preferences','Language & sync interval','Bahasa & interval sync','settings']]],['Data & system','Data & sistem',[['starting','Financial Starting Point','Posisi keuangan awal','calendar'],['sync','Synchronization','Sinkronisasi','arrow'],['reports081','Export & Reports','Ekspor & laporan','list']]]];const build=()=>{index.innerHTML=groups.map(([en,id,items])=>'<p class="eyebrow" style="margin:20px 0 7px">'+e(t08(en,id))+'</p><div class="card settingsList082">'+items.map(([key,en,id,ic])=>'<button type="button" data-setting082="'+key+'">'+icon(ic)+'<span>'+e(t08(en,id))+'</span><span aria-hidden="true">›</span></button>').join('')+'</div>').join('');};index.onclick=ev=>{const key=ev.target.closest('[data-setting082]')?.dataset.setting082;if(!key)return;if(['wealth','credit','pockets','bills','projects','reports081'].includes(key))go(key);else if(key==='targets')liveConfig('targets');else if(key==='home')customize08();else if(key==='quick')quickCustomize081();else if(key==='sync')diagnostics082();else openSettings082(key);};const oldAppearanceButtons=appearance.querySelector('.live-actions');if(oldAppearanceButtons)oldAppearanceButtons.hidden=true;build();obEl('lang08').addEventListener('change',build);settingsReady082=true;settingsShow082();const diag=document.createElement('button');diag.className='outline';diag.textContent='Sync details';diag.onclick=diagnostics082;obEl('syncNow07').after(diag);}
+function initSettings082(){const root=obEl('settings'),title=root.querySelector('.page-title'),starting=Array.from(root.children).find(x=>x.querySelector('[onclick="starting07()"]')),prefs=obEl('prefs08'),appearance=Array.from(root.children).find(x=>x.querySelector('[onclick="toggleTheme()"]'));const panel=(el,id)=>{el.dataset.settingsPanel082=id;el.hidden=true;};panel(starting,'starting');panel(prefs,'preferences');panel(appearance,'appearance');panel(obEl('qaCategories'),'categories');panel(obEl('qaContexts'),'context');const back=document.createElement('button');back.id='settingsBack082';back.className='outline';back.style.marginBottom='12px';back.textContent='‹ Settings';back.onclick=settingsBack082;title.after(back);const index=document.createElement('div');index.id='settingsIndex082';back.after(index);const groups=[['Financial management','Keuangan',[['wealth','Wealth & wallets','Aset & rekening','wallet'],['credit','Credit cards','Kartu kredit','credit'],['pockets','Pocket savings','Kantong tabungan','pig'],['bills','Monthly bills','Tagihan rutin','calendar'],['projects','Projects & travel','Proyek & liburan','plane'],['targets','Budget targets','Target anggaran','chart']]],['Master data','Data utama',[['categories','Manage categories','Kelola kategori','grid'],['context','Manage context','Kelola konteks','list']]],['Personalization','Personalisasi',[['home','Customize home','Atur beranda','home'],['quick','Quick actions','Akses cepat','bolt'],['appearance','Appearance & privacy','Tampilan & privasi','settings'],['preferences','Language & sync interval','Bahasa & interval sync','settings']]],['Data & system','Data & sistem',[['starting','Financial Starting Point','Posisi keuangan awal','calendar'],['sync','Synchronization','Sinkronisasi','arrow'],['reports081','Export & Reports','Ekspor & laporan','list']]]];const build=()=>{index.innerHTML=groups.map(([en,id,items])=>'<p class="eyebrow" style="margin:20px 0 7px">'+e(t08(en,id))+'</p><div class="card settingsList082">'+items.map(([key,en,id,ic])=>'<button type="button" data-setting082="'+key+'">'+icon(ic)+'<span>'+e(t08(en,id))+'</span><span aria-hidden="true">›</span></button>').join('')+'</div>').join('');};index.onclick=ev=>{const key=ev.target.closest('[data-setting082]')?.dataset.setting082;if(!key)return;if(['wealth','credit','pockets','bills','projects','reports081'].includes(key))go(key);else if(key==='targets')liveConfig('targets');else if(key==='home')customize08();else if(key==='quick')quickCustomize081();else if(key==='sync')openSyncCenter090();else openSettings082(key);};const oldAppearanceButtons=appearance.querySelector('.live-actions');if(oldAppearanceButtons)oldAppearanceButtons.hidden=true;build();obEl('lang08').addEventListener('change',build);settingsReady082=true;settingsShow082();const diag=document.createElement('button');diag.className='outline';diag.textContent='Sync details';diag.onclick=openSyncCenter090;obEl('syncNow07').after(diag);}
 const navPrev082=navRender;navRender=function(){navPrev082();const b=obEl('mobileNav').querySelector('button:last-child');if(b){b.innerHTML=icon('settings')+t08('Settings','Pengaturan');b.classList.toggle('active',!['home','activity','budget'].includes(page));b.onclick=()=>go('settings');}};
 const goPrev082=go;go=function(id){if(id==='settings'){settingsPage082='';}goPrev082(id);if(id==='settings')settingsShow082();};
 const quickPrev082=quickDefs081;quickDefs081=function(){return [...quickPrev082(),['save','pig','Save','Menabung',()=>liveTxOpen({type:'POCKET_ADD'})],['invest','chart','Invest','Investasi',()=>liveTxOpen({type:'INVEST'})]];};
@@ -1307,9 +1380,31 @@ window.addEventListener('online',()=>{if(!ready07||error07&&!syncing07)obLoad();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ready07&&!syncing07&&!onlineWrite07&&!onlineRead084&&!bootInFlight083&&!liveBusy&&!mmBusy&&!pdBusy&&!queue07().length&&!queueFault084)obLoad();});
 const diagPrev083=diagnostics082;diagnostics082=function(){diagPrev083();const d=storageDiag083(),items=queue07();obEl('liveFields').insertAdjacentHTML('afterbegin','<p class="small">Storage: '+(d.ok?'writable':'unavailable')+' · snapshot '+(d.has?'present':'absent')+' · '+Math.round(d.bytes/1024)+' KB · '+d.n+' stored queue items. Preferences are device/browser scoped.</p><p class="small">Cache: '+e(bootMetrics084.cache)+' · render '+bootMetrics084.cacheMs+' ms · boot requests '+bootMetrics084.bootRequests+' · last boot '+(bootMetrics084.bootMs===null?'not requested / not completed':bootMetrics084.bootMs+' ms')+' · last confirmed '+e(verifiedAt084?new Date(verifiedAt084).toLocaleString():'unknown')+'</p>'+(queueFault084?'<p role="alert" class="ob-error">'+e(queueFault084)+'</p>':'')+'<details open><summary>Pending change details</summary>'+items.map(q=>{const t=base07?.transactions.find(x=>x.id===q.p.id),next=q.p.next;return '<p class="small">'+e(q.method==='monoEditOrdinary083'?'Transaction correction':q.method)+' · '+e(next?.name||q.p.name||t?.name||q.p.row?.name||q.p.id||'')+' · '+e(next?.date?(t?.date?t.date+' → ':'')+next.date:q.p.date||'')+' · '+e(q.qid===rejected07?'Rejected':q.qid===replayId084?'Needs review':'Queued')+'</p>';}).join('')+'</details>');};
 // Compact transaction row, without inline Edit button. Keyboard and tap both open the existing editor.
-function txRow083(t,withDate=true){const c=live.categories.find(x=>x.id===t.category),parent=c&&live.categories.find(x=>x.id===c.parent),idx=live.transactions.findIndex(x=>x.id===t.id),movement=!['EXPENSE','BILL','INCOME'].includes(t.type),badge=c?'<span class="bubble">'+qaCatIcon(parent||c)+'</span>':'<span class="bubble">'+icon(t.type==='TRANSFER'?'arrow':t.type==='CC_PAYMENT'?'credit':t.type==='INCOME'?'down':t.project?'plane':'list')+'</span>',source=t.historical?(t.project?'Budget only':'Historical record'):liveName(t.account),detail=[source,c?.name||({CC_PAYMENT:'Card payment',POCKET_ADD:'Savings',POCKET_RELEASE:'Withdrawal',INVEST:'Investment',TRANSFER:'Transfer'})[t.type]||t.type].filter(Boolean).join(' · ');return '<button type="button" class="tx083" onclick="liveEditTx('+idx+')" aria-label="Edit '+e(t.name)+'">'+badge+'<span class="tx083-text"><strong>'+e(t.name)+'</strong><small>'+e(detail)+'</small>'+(withDate||t.pending||t.currency!=='IDR'?'<small>'+e([withDate?qaDate(t.date):'',t.currency!=='IDR'?t.currency+' '+Number(t.amount).toLocaleString('en-US'):'',t.pending?'Pending':''].filter(Boolean).join(' · '))+'</small>':'')+'</span><span class="tx083-amount '+(movement?'neutral':t.type==='INCOME'?'in':'out')+' sensitive">'+rp(t.idr)+'</span></button>';}
-recent082=function(rows){return rows.length?rows.map(t=>txRow083(t)).join(''):'<p class="small">No transactions yet.</p>';};
-liveTxRows=function(rows){if(!rows.length)return '<p class="small">No transactions yet.</p>';const groups=new Map();for(const t of rows){if(!groups.has(t.date))groups.set(t.date,[]);groups.get(t.date).push(t);}return [...groups].map(([date,ts])=>'<div class="day08">'+e(new Intl.DateTimeFormat(prefs08.lang==='id'?'id-ID':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T00:00:00Z')))+'</div>'+ts.map(t=>txRow083(t,false)).join('')).join('');};
+function txRow083(t,withDate=true){
+ const c=live.categories.find(x=>x.id===t.category),parent=c&&live.categories.find(x=>x.id===c.parent);
+ const idx=live.transactions.findIndex(x=>x.id===t.id),movement=!['EXPENSE','BILL','INCOME'].includes(t.type);
+ const badge=c?qaCatIcon(parent||c):icon(t.type==='TRANSFER'?'arrow':t.type==='CC_PAYMENT'?'credit':t.type==='INCOME'?'down':t.project?'plane':'list');
+ const source=t.historical?(t.project?'Budget only':'Historical record'):liveName(t.account);
+ const category=c?.name||({CC_PAYMENT:'Card payment',POCKET_ADD:'Savings',POCKET_RELEASE:'Withdrawal',INVEST:'Investment',TRANSFER:'Transfer'})[t.type]||t.type;
+ let phase=t.pending?'Pending':'';
+ try{
+  const direct=activityRecovery090;
+  if(direct&&(direct.id===t.id||direct.replaces===t.id))phase=recoveryOwner086?.phase||'Outcome uncertain';
+  else if(t.pending&&syncing07&&syncIds090.has(t.id))phase='Submitting';
+  else if(t.pending&&localStorage.getItem(txAttemptKey085(t.id))!==null)phase='Outcome uncertain';
+ }catch(_){}
+ const context=[withDate?qaDate(t.date):'',t.currency!=='IDR'?t.currency+' '+Number(t.amount).toLocaleString('en-US'):''].filter(Boolean).join(' · ');
+ return '<button type="button" class="tx083" onclick="liveEditTx('+idx+')" aria-label="Edit '+e(t.name)+'">'+
+  '<span class="bubble">'+badge+'</span><span class="tx083-text"><strong>'+e(t.name)+'</strong>'+
+  '<small class="txMeta090"><span>'+e(source)+'</span><span>'+e(category)+'</span></small>'+
+  (phase||context?'<small>'+e(context)+(phase?'<span class="txPhase090">'+e(phase)+'</span>':'')+'</small>':'')+
+  '</span><span class="tx083-amount '+(movement?'neutral':t.type==='INCOME'?'in':'out')+' sensitive">'+rp(t.idr)+'</span></button>';
+}
+let activityRecovery090=null;
+function refreshActivityRecovery090(){try{activityRecovery090=txRecovery085()?.p||null;}catch(_){activityRecovery090=null;}}
+
+recent082=function(rows){refreshActivityRecovery090();return rows.length?rows.map(t=>txRow083(t)).join(''):'<p class="small">No transactions yet.</p>';};
+liveTxRows=function(rows){refreshActivityRecovery090();if(!rows.length)return '<p class="small">No transactions yet.</p>';const groups=new Map();for(const t of rows){if(!groups.has(t.date))groups.set(t.date,[]);groups.get(t.date).push(t);}return [...groups].map(([date,ts])=>'<div class="day08">'+e(new Intl.DateTimeFormat(prefs08.lang==='id'?'id-ID':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T00:00:00Z')))+'</div>'+ts.map(t=>txRow083(t,false)).join('')).join('');};
 // Ordinary edits: stable ID, reversible local projection, exact server recalculation and conflict check.
 function ordinary083(t){return !!t&&['EXPENSE','INCOME','TRANSFER'].includes(t.type)&&!t.card&&!t.pocket&&!t.bill&&!t.purchase;}
 function ordSig083(t){return JSON.stringify([t.type,String(t.date),String(t.account||''),String(t.to||''),String(t.project||''),String(t.category||''),String(t.currency||'IDR'),Number(t.amount),Number(t.rate||1),!!t.historical,String(t.name||'').trim(),[...new Set((t.tags||[]).map(String))].sort()]);}
@@ -1352,16 +1447,21 @@ const reportPrev083=reports08;reports08=function(d,start,end,pending){const resu
 
 // v0.8.3d UI-only: category spending, budget and transactions in one drill-down.
 const trendsPrev083=qaTrends;
+let overBudget090=false;
 function categoryInsight083a(){
  const el=obEl('qaTrends'),all=live.transactions.filter(t=>!t.project&&['EXPENSE','BILL'].includes(t.type)),tx=all.filter(t=>t.period===livePeriod),income=liveSum(live.transactions.filter(t=>t.period===livePeriod&&t.type==='INCOME'&&!t.project)),cats=live.categories.filter(c=>c.scope==='PERSONAL'&&c.type==='EXPENSE'),roots=cats.filter(c=>!c.parent),ids=c=>new Set([c.id,...cats.filter(x=>x.parent===c.id).map(x=>x.id)]),match=(c,t)=>ids(c).has(t.category),visible=c=>c.active!==false||tx.some(t=>match(c,t)),selected=roots.find(c=>c.id===qaCatSelected),sub=selected&&cats.find(c=>c.id===qaSubSelected&&c.parent===selected.id),current=sub||selected;
- const activeRoots=roots.filter(visible),planned=Object.values(categoryPlanTotals083(live,livePeriod,income)).reduce((a,b)=>a+b,0),scale=Math.max(1,...activeRoots.map(c=>categoryActual083(c,livePeriod)));
- const rows=(items,kind)=>items.map(c=>{const b=currentBudget083(c),limit=budgetAmount083(b,income),a=categoryActual083(c,livePeriod),pct=limit>0?100*a/limit:limit===0&&a>0?100:0,fill=limit===null?100*a/scale:pct;return '<button type="button" class="ci083a-row" data-ci-kind="'+kind+'" data-ci-id="'+e(c.id)+'"><span class="ci083a-top"><span class="ci083a-label">'+qaCatIcon(c)+'<strong>'+e(c.name)+'</strong></span><span class="ci083a-amount sensitive">'+rp(a)+'</span><span aria-hidden="true">›</span></span>'+paceMeter083b(fill,limit!==null&&a>limit?'#b45362':limit!==null&&pct>=80?'#d8a46c':'#9acb72',limit>0?periodPace083b().fraction*100:null)+'<span class="ci083a-meta small"><span>'+(limit===null?'No budget set':'Budget '+rp(limit))+'</span><span class="sensitive">'+(limit===null?'':(a>limit?'Over ':'Left ')+rp(Math.abs(limit-a)))+'</span></span></button>';}).join('')||'<p class="small">No categories yet.</p>';
+ const activeRoots=roots.filter(visible).filter(c=>{
+  const budget=budgetAmount083(currentBudget083(c),income);
+  return !overBudget090||budget!==null&&categoryActual083(c,livePeriod)>budget;
+ }),planned=Object.values(categoryPlanTotals083(live,livePeriod,income)).reduce((a,b)=>a+b,0),scale=Math.max(1,...activeRoots.map(c=>categoryActual083(c,livePeriod)));
+ const rows=(items,kind)=>items.map(c=>{const b=currentBudget083(c),limit=budgetAmount083(b,income),a=categoryActual083(c,livePeriod),pct=limit>0?100*a/limit:limit===0&&a>0?100:0,fill=limit===null?100*a/scale:pct;return '<button type="button" class="ci083a-row" data-ci-kind="'+kind+'" data-ci-id="'+e(c.id)+'"><span class="ci083a-top"><span class="ci083a-label">'+qaCatIcon(c)+'<strong>'+e(c.name)+'</strong></span><span class="ci083a-amount sensitive">'+rp(a)+' <small>spent</small></span><span aria-hidden="true">›</span></span>'+paceMeter083b(fill,limit!==null&&a>limit?'#b45362':limit!==null&&pct>=80?'#d8a46c':'#9acb72',limit>0?periodPace083b().fraction*100:null)+'<span class="ci083a-meta small"><span>'+(limit===null?'No budget set':'Budget '+rp(limit))+'</span><span class="sensitive">'+(limit===null?'':(a>limit?'Over budget ':'Left to spend ')+rp(Math.abs(limit-a)))+'</span></span></button>';}).join('')||'<p class="small">No categories yet.</p>';
  if(!current){
-  el.innerHTML='<h2 class="card-title">'+e(t08('Expenses','Pengeluaran'))+'</h2>'+paceHeader083b()+'<div class="ci083a-summary"><div><span class="small">'+e(t08('Total regular expenses','Total pengeluaran rutin'))+'</span><strong class="sensitive">'+rp(liveSum(tx))+'</strong></div><div><span class="small">'+e(t08('Planned category budgets','Total anggaran kategori'))+'</span><strong class="sensitive">'+rp(planned)+'</strong></div></div><h3 class="ci083a-section">'+e(t08('Categories & budgets','Kategori & anggaran'))+'</h3><div class="ci083a-list">'+rows(activeRoots.sort((a,b)=>categoryActual083(b,livePeriod)-categoryActual083(a,livePeriod)),'category')+'</div><details class="ci083a-trend"><summary>'+e(t08('How budget bars work','Cara membaca grafik'))+'</summary><p class="small">'+e(t08('Expense total includes pocket-funded spending; budget bars exclude it and project expenses. Without a budget, bars compare spending across categories.','Total pengeluaran termasuk dana pocket; bar anggaran tidak termasuk pengeluaran pocket dan proyek. Tanpa anggaran, bar membandingkan pengeluaran antar kategori.'))+'</p></details>';
+  el.innerHTML='<h2 class="card-title">'+e(t08('Expenses','Pengeluaran'))+'</h2>'+paceHeader083b()+'<div class="ci083a-summary"><div><span class="small">'+e(t08('Total regular expenses','Total pengeluaran rutin'))+'</span><strong class="sensitive">'+rp(liveSum(tx))+'</strong></div><div><span class="small">'+e(t08('Planned category budgets','Total anggaran kategori'))+'</span><strong class="sensitive">'+rp(planned)+'</strong></div></div><h3 class="ci083a-section">'+e(t08('Categories & budgets','Kategori & anggaran'))+'</h3><label class="qa-tag"><input type="checkbox" id="overBudget090" '+(overBudget090?'checked':'')+'> Over budget only</label><div class="ci083a-list">'+rows(activeRoots.sort((a,b)=>categoryActual083(b,livePeriod)-categoryActual083(a,livePeriod)),'category')+'</div><details class="ci083a-trend"><summary>Monthly spending</summary>'+qaTrend(all,()=>true)+'</details><details class="ci083a-trend"><summary>'+e(t08('How budget bars work','Cara membaca grafik'))+'</summary><p class="small">'+e(t08('Expense total includes pocket-funded spending; budget bars exclude it and project expenses. Without a budget, bars compare spending across categories.','Total pengeluaran termasuk dana pocket; bar anggaran tidak termasuk pengeluaran pocket dan proyek. Tanpa anggaran, bar membandingkan pengeluaran antar kategori.'))+'</p></details>';
  }else{
   const b=currentBudget083(current),limit=budgetAmount083(b,income),a=categoryActual083(current,livePeriod),matched=tx.filter(t=>match(current,t)),funded=liveSum(matched.filter(t=>t.pocket)),children=!sub?cats.filter(c=>c.parent===selected.id&&visible(c)):[],pct=limit>0?100*a/limit:limit===0&&a>0?100:0;
-  el.innerHTML='<button type="button" class="outline ci083a-back" data-ci-back="'+(sub?'parent':'all')+'">← '+(sub?e(selected.name):'All categories')+'</button><div class="ci083a-detailhead"><div><h2 class="card-title">'+e(current.name)+'</h2><p class="small">'+e(qaMonthName(livePeriod))+'</p></div>'+(current.active===false?'':'<button type="button" class="outline" data-ci-budget="'+e(current.id)+'">'+(b?'Adjust budget':'Set budget')+'</button>')+'</div><div class="ci083a-summary"><div><span class="small">Spent</span><strong class="sensitive">'+rp(a)+'</strong></div><div><span class="small">Budget</span><strong class="sensitive">'+(limit===null?'—':rp(limit))+'</strong></div></div>'+(limit===null?'':''+paceMeter083b(pct,a>limit?'#b45362':pct>=80?'#d8a46c':'#9acb72',limit>0?periodPace083b().fraction*100:null)+'<p class="small sensitive">'+(a>limit?'Over budget ':'Remaining ')+rp(Math.abs(limit-a))+'</p>')+(children.length?'<h3 class="ci083a-section">Subcategories</h3>'+rows(children,'sub'):notesPanel084(current,t=>match(current,t),all,funded))+'<details class="ci083a-trend"><summary>6-period spending trend</summary>'+qaTrend(all,t=>match(current,t))+'</details>';
+  el.innerHTML='<button type="button" class="outline ci083a-back" data-ci-back="'+(sub?'parent':'all')+'">← '+(sub?e(selected.name):'All categories')+'</button><div class="ci083a-detailhead"><div><h2 class="card-title">'+e(current.name)+'</h2><p class="small">'+e(qaMonthName(livePeriod))+'</p></div>'+(current.active===false?'':'<button type="button" class="outline" data-ci-budget="'+e(current.id)+'">'+(b?'Adjust budget':'Set budget')+'</button>')+'</div><div class="ci083a-summary"><div><span class="small">Spent</span><strong class="sensitive">'+rp(a)+'</strong></div><div><span class="small">Budget</span><strong class="sensitive">'+(limit===null?'—':rp(limit))+'</strong></div></div>'+(limit===null?'':''+paceMeter083b(pct,a>limit?'#b45362':pct>=80?'#d8a46c':'#9acb72',limit>0?periodPace083b().fraction*100:null)+'<p class="small sensitive">'+(a>limit?'Over budget ':'Remaining ')+rp(Math.abs(limit-a))+'</p>')+(children.length?'<details open class="ci083a-trend"><summary>Subcategories</summary>'+rows(children.sort((a,b)=>categoryActual083(b,livePeriod)-categoryActual083(a,livePeriod)),'sub')+'</details>':notesPanel084(current,t=>match(current,t),all,funded)+'<details class="ci083a-trend"><summary>Transactions · '+matched.length+'</summary>'+liveTxRows(matched)+'</details>')+'<details class="ci083a-trend"><summary>Monthly spending</summary>'+qaTrend(all,t=>match(current,t)&&!t.pocket,current.id)+'</details>';
  }
+ const over=obEl('overBudget090');if(over)over.onchange=()=>{overBudget090=over.checked;qaTrends();obEl('overBudget090')?.focus();};
  el.querySelectorAll('[data-ci-kind]').forEach(x=>x.onclick=()=>x.dataset.ciKind==='category'?qaPickCategory(x.dataset.ciId):qaPickSub(x.dataset.ciId));
  el.querySelectorAll('[data-ci-back]').forEach(x=>x.onclick=()=>x.dataset.ciBack==='parent'?qaPickSub(''):qaInsightSet('category'));
  el.querySelectorAll('[data-ci-budget]').forEach(x=>x.onclick=()=>editBudget083(x.dataset.ciBudget));
@@ -1381,7 +1481,18 @@ function projectAdd083(){const id=pdId||trip083;if(id)liveTxOpen({type:'EXPENSE'
 function tripToggle083(){trip083=trip083===pdId?'':pdId;try{localStorage.setItem(key07+'trip083',trip083);}catch(_){}pdDraw();showToast(trip083?'Trip Mode active · Add opens project expense':'Personal mode active');}
 const addPrev083=openAdd;openAdd=function(project=''){const active=live?.master.projects.some(x=>x.id===trip083&&x.status!=='COMPLETED')?trip083:'';addPrev083(project||active||'');};
 // Project form: remove nonessential controls; preserve legacy funding if editing an existing record.
-const txFieldsPrev083=liveTxFields;liveTxFields=function(r){if(r.project&&!liveEdit&&r.currency!=='IDR'&&!r.rate){try{r.rate=localStorage.getItem(key07+'fx083:'+r.project+':'+r.currency)||'';}catch(_){}}txFieldsPrev083(r);if(r.project&&r.type==='EXPENSE'){const root=obEl('liveFields'),pk=root.querySelector('[data-ob="lv.pocket"]');if(pk&&!r.pocket)pk.closest('label').hidden=true;const details=root.querySelector('details');const hist=root.querySelector('[data-historical]');if(hist){const label=hist.closest('label');root.querySelector('.qa-accounts')?.after(label);label.title='Use only for costs not to be posted to a MONO wallet or card.';}const currency=root.querySelector('[data-ob="lv.currency"]'),rate=root.querySelector('[data-ob="lv.rate"]');const amount=root.querySelector('.qa-amount');if(currency?.tagName==='SELECT')amount.before(currency.closest('label'));if(rate)amount.after(rate.closest('label'));if(details)details.open=true;if(!liveEdit){root.querySelector('.qa-types')?.setAttribute('hidden','');root.querySelector('#qaExtraTypes')?.setAttribute('hidden','');const chips=root.querySelector('.qa-chips');if(chips){chips.hidden=true;if(chips.previousElementSibling?.classList.contains('qa-label'))chips.previousElementSibling.hidden=true;}}const prev=liveAction;liveAction=v=>{if(v.currency&&v.currency!=='IDR'&&Number(v.rate)>0)try{localStorage.setItem(key07+'fx083:'+r.project+':'+v.currency,String(v.rate));}catch(_){}prev(v);};}if(liveEdit&&ordinary083(live.transactions.find(x=>x.id===liveEdit))){const root=obEl('liveFields');const del=root.querySelector('[onclick="liveVoid()"]');if(del)del.disabled=false;for(const el of root.querySelectorAll('p.small'))if(el.textContent.includes('Sync before changing money')||el.textContent.includes('Sync dahulu untuk mengubah nominal'))el.textContent='Changes to this ordinary transaction are saved locally; linked transactions require online validation.';}};
+const txFieldsPrev083=liveTxFields;
+liveTxFields=function(r){
+ if(r.project&&!liveEdit&&r.currency!=='IDR'&&!r.rate)try{r.rate=localStorage.getItem(key07+'fx083:'+r.project+':'+r.currency)||'';}catch(_){}
+ txFieldsPrev083(r);
+ if(r.project&&r.type==='EXPENSE'){
+  const root=obEl('liveFields');
+  if(!liveEdit){root.querySelector('.qa-types')?.setAttribute('hidden','');root.querySelector('#qaExtraTypes')?.setAttribute('hidden','');}
+  const prev=liveAction;
+  liveAction=v=>{if(v.currency&&v.currency!=='IDR'&&Number(v.rate)>0)try{localStorage.setItem(key07+'fx083:'+r.project+':'+v.currency,String(v.rate));}catch(_){}prev(v);};
+ }
+};
+
 function projectExport083(){const id=pdId||trip083,p=live.master.projects.find(x=>x.id===id);if(!p)return;const tx=live.transactions.filter(t=>t.project===id&&t.type==='EXPENSE');const lines=live.projectLines083?.[id]||[];const sheets={Summary:[['Project','Budget IDR','Spent IDR','Remaining IDR'],[p.name,p.budget,liveSum(tx),p.budget-liveSum(tx)]],Categories:[['Category','Budget IDR','Spent IDR','Daily'],...lines.map(c=>[c.name,c.amount,liveSum(tx.filter(t=>t.category===c.id)),c.daily?'Yes':'No'])],Expenses:[['Date','Notes','Category','Currency','Original amount','Rate','IDR','Payment','Status'],...tx.map(t=>[t.date,t.name,live.categories.find(c=>c.id===t.category)?.name||'',t.currency,t.amount,t.rate,t.idr,t.historical?'Budget only':liveName(t.account),t.pending?'Pending':'Recorded'])]};const url=URL.createObjectURL(workbook08(sheets)),a=document.createElement('a');a.href=url;a.download='MONO-project-'+localToday07()+'.xlsx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
 function projectLineSig083(l){return l?JSON.stringify([String(l.name),Number(l.amount),!!l.daily]):'';}
 function projectPlan083(){const p=live.master.projects.find(x=>x.id===pdId),lines=live.projectLines083?.[pdId];if(!p||!lines){showToast('Sync once to load category budgets.');return;}const id=p.id;let draft=lines.map(x=>({...x}));function html(){return '<p class="small">Total project budget is the sum of category limits. Existing unallocated funds are preserved until you redistribute them. Check Daily for categories included in the allowance.</p><div id="projectPlanRows083">'+draft.map((l,i)=>'<div class="budget083" data-line083="'+i+'"><label class="ob-field"><span>Category</span><input data-name083 value="'+e(l.name)+'" '+(l.name==='Unallocated'?'readonly':'')+' maxlength="60"></label><div class="row"><label class="ob-field"><span>Budget IDR</span><input data-amount083 type="number" min="0" step="1" value="'+l.amount+'"></label><label><input type="checkbox" data-daily083 '+(l.daily?'checked':'')+'> Daily</label></div></div>').join('')+'</div><button type="button" class="outline" id="newProjectCat083">+ Category</button><p id="planTotal083" class="small"></p>';}
@@ -1412,7 +1523,11 @@ function paceMeter083b(fill,color,marker=null,target=null){
  const p=periodPace083b(),clamp=n=>Math.max(0,Math.min(100,Number(n)||0)),pos=n=>'left:clamp(2px,'+clamp(n)+'%,calc(100% - 2px))';
  return '<span class="progress pace083b-meter"><span style="width:'+clamp(fill)+'%;background:'+color+'"></span>'+(target!==null?'<i class="pace083b-target" style="'+pos(target)+'" title="Full-period target"></i>':'')+(p.active&&marker!==null?'<i class="pace083b-today" style="'+pos(marker)+'" title="Today: day '+p.elapsed+' of '+p.days+'" aria-label="Today benchmark"></i>':'')+'</span>';
 }
-function paceHeader083b(){const p=periodPace083b();return '<div class="pace083b-head"><div class="row"><strong>'+(p.active?'Today · '+e(qaDate(p.today)):p.elapsed===0?'Upcoming period':'Completed period')+'</strong><span>'+p.elapsed+' / '+p.days+' days · '+(p.fraction*100).toFixed(1)+'%</span></div>'+paceMeter083b(p.fraction*100,'#9acb72')+'<p class="small">'+(p.active?'Dashed marker on budget bars = pro-rata target through today. A guide, not a limit; fixed bills and advance savings may be paid early.':'Period time elapsed. Today marker applies only to the current financial period.')+'</p></div>';}
+function paceHeader083b(){
+ const p=periodPace083b(),label=p.active?Math.max(0,p.days-p.elapsed)+' days remaining':p.elapsed===0?'Upcoming period':'Period ended';
+ return '<div class="pace083b-head"><div class="row"><strong>'+e(label)+'</strong><span>'+p.elapsed+' / '+p.days+' days</span></div>'+paceMeter083b(p.fraction*100,'#9acb72')+'</div>';
+}
+
 let oiFilter083b='',oiKey083b='';
 const setInsightPrev083b=qaInsightSet;qaInsightSet=function(mode){oiFilter083b='';oiKey083b='';setInsightPrev083b(mode);};
 function otherInsights083b(){
@@ -1422,11 +1537,11 @@ function otherInsights083b(){
  if(qaInsightMode==='context'){
   const tag=live.tags.find(t=>t.id===qaContextSelected),cats=live.categories.filter(c=>c.scope==='PERSONAL'&&c.type==='EXPENSE'),roots=cats.filter(c=>!c.parent),catMatch=(c,t)=>t.category===c.id||cats.some(x=>x.parent===c.id&&x.id===t.category);
   if(!tag){html=head('Spending by context','Tags can overlap; totals are not additive')+qaBars(live.tags.filter(t=>t.active!==false||tx.some(x=>(x.tags||[]).includes(t.id))).map(t=>({id:t.id,name:t.name,amount:liveSum(tx.filter(x=>(x.tags||[]).includes(t.id)))})).sort((a,b)=>b.amount-a.amount),'context');}
-  else {const contextTx=tx.filter(t=>(t.tags||[]).includes(tag.id)),chosen=roots.find(c=>c.id===oiFilter083b);html='<button class="outline" data-back="context">← All contexts</button>'+head(tag.name,rp(liveSum(contextTx)))+qaBars(roots.map(c=>({id:c.id,name:c.name,amount:liveSum(contextTx.filter(t=>catMatch(c,t)))})).filter(x=>x.amount>0).sort((a,b)=>b.amount-a.amount),'contextcat',liveSum(contextTx));if(chosen)html+='<button type="button" class="outline" data-oi-clear>← All '+e(tag.name)+' categories</button>';html+='<details class="ci083a-trend"><summary>6-period spending trend</summary>'+qaTrend(all,t=>(t.tags||[]).includes(tag.id)&&(!chosen||catMatch(chosen,t)))+'</details>';}
+  else {const contextTx=tx.filter(t=>(t.tags||[]).includes(tag.id)),chosen=roots.find(c=>c.id===oiFilter083b);html='<button class="outline" data-back="context">← All contexts</button>'+head(tag.name,rp(liveSum(contextTx)))+qaBars(roots.map(c=>({id:c.id,name:c.name,amount:liveSum(contextTx.filter(t=>catMatch(c,t)))})).filter(x=>x.amount>0).sort((a,b)=>b.amount-a.amount),'contextcat',liveSum(contextTx));if(chosen)html+='<button type="button" class="outline" data-oi-clear>← All '+e(tag.name)+' categories</button>';html+='<details class="ci083a-trend"><summary>Monthly spending</summary>'+qaTrend(all,t=>(t.tags||[]).includes(tag.id)&&(!chosen||catMatch(chosen,t)))+'</details>';const shown=chosen?contextTx.filter(t=>catMatch(chosen,t)):contextTx;html+='<details class="ci083a-trend" open><summary>Transactions · '+shown.length+'</summary>'+liveTxRows(shown)+'</details>';}
  }else if(qaInsightMode==='budget'){
   const groupRows=k=>k==='SINKING'?periodTx.filter(t=>['POCKET_ADD','POCKET_RELEASE'].includes(t.type)):k==='WEALTH'?periodTx.filter(t=>t.type==='INVEST'):tx.filter(t=>t.group===k&&!t.pocket);
   const actual=k=>k==='SINKING'?liveSum(groupRows(k).filter(t=>t.type==='POCKET_ADD'))-liveSum(groupRows(k).filter(t=>t.type==='POCKET_RELEASE')):liveSum(groupRows(k));
-  html=head('Allocation · actual vs target','Income '+rp(income))+'<p class="small">Solid marker = full-period target; dashed = today’s pro-rata share of that target. Pocket-funded expenses excluded.</p><div class="qa-bars">'+Object.entries(obGroups).map(([k,v])=>{const a=actual(k),target=live.targets[k],pct=income?a/income*100:0,has=income>0&&target!==undefined&&target!==null&&target!==''&&Number.isFinite(Number(target)),scale=Math.max(100,pct,has?Number(target):0);return '<div class="qa-barline sensitive"><div class="row"><strong>'+e(v)+'</strong><span>'+rp(a)+'</span></div>'+paceMeter083b(100*pct/scale,has&&pct>target&&['NEEDS','LIFESTYLE','GIVING'].includes(k)?'#b45362':'#9acb72',has&&Number(target)>0?100*Number(target)*periodPace083b().fraction/scale:null,has?100*Number(target)/scale:null)+'<div class="row small"><span>Actual '+(income?pct.toFixed(1)+'%':'—')+'</span><span>Target '+(has?target+'%':'—')+'</span></div></div>';}).join('')+'</div><button class="outline" onclick="liveConfig(\'targets\')">Edit allocation targets</button>';
+  html=head('Allocation · actual vs target','Income '+rp(income))+'<p class="small">Pocket-funded expenses excluded.</p><div class="qa-bars">'+Object.entries(obGroups).map(([k,v])=>{const a=actual(k),target=live.targets[k],pct=income?a/income*100:0,has=income>0&&target!==undefined&&target!==null&&target!==''&&Number.isFinite(Number(target)),scale=Math.max(100,pct,has?Number(target):0);return '<div class="qa-barline sensitive"><div class="row"><strong>'+e(v)+'</strong><span>'+rp(a)+'</span></div>'+paceMeter083b(100*pct/scale,has&&pct>target&&['NEEDS','LIFESTYLE','GIVING'].includes(k)?'#b45362':'#9acb72',has&&Number(target)>0?100*Number(target)*periodPace083b().fraction/scale:null,has?100*Number(target)/scale:null)+'<div class="row small"><span>Actual '+(income?pct.toFixed(1)+'%':'—')+'</span><span>Target '+(has?target+'%':'—')+'</span></div></div>';}).join('')+'</div><button class="outline" onclick="liveConfig(\'targets\')">Edit allocation targets</button>';
  }else{
   const inc=periodTx.filter(t=>t.type==='INCOME'),proj=periodTx.filter(t=>t.project&&t.type==='EXPENSE'),sets={income:inc,regular:tx,project:proj,combined:[...tx,...proj]},labels={income:'Income',regular:'Regular expenses',project:'Project expenses',combined:'Combined expenses'};
   html=head('Cash flow','Actual recorded amounts')+qaBars(Object.keys(sets).map(k=>({id:k,name:labels[k],amount:liveSum(sets[k])})))+'<p class="small">Transfers and card repayments are not expenses. Investments and pocket allocations appear in Financial allocation.</p>';
@@ -1451,8 +1566,8 @@ const editBudgetPrev083c=editBudget083;editBudget083=function(id){editBudgetPrev
 
 // v0.8.3d — presentation only. Keep v0.8.3c RPCs and local queue unchanged.
 let moneyTab083d='expense';
-function incomeView083d(){const el=obEl('qaTrends'),all=live.transactions.filter(t=>t.type==='INCOME'&&!t.project),tx=all.filter(t=>t.period===livePeriod);if(incomeSelected083c&&incomeRows083c().some(g=>g.id===incomeSelected083c)){categoryInsight083a();obEl('incomeBack083c').textContent=t08('← All income sources','← Semua sumber pemasukan');const g=incomeRows083c().find(g=>g.id===incomeSelected083c);const ids=new Set([g.id,...live.categories.filter(c=>c.type==='INCOME'&&c.parent===g.id).map(c=>c.id)]);const predicate=g.id==='__uncategorized_income__'?t=>!live.categories.some(c=>c.id===t.category&&c.type==='INCOME'&&c.scope==='PERSONAL'):t=>ids.has(t.category);el.insertAdjacentHTML('beforeend','<details class="ci083a-trend"><summary>'+e(t08('6-period income trend','Tren pemasukan 6 periode'))+'</summary>'+qaTrend(all,predicate).replace('recorded spending','recorded income')+'</details>');return;}
- incomeSelected083c='';el.innerHTML='<h2 class="card-title">'+e(t08('Income','Uang masuk'))+'</h2><div class="income083d-summary"><span class="small">'+e(t08('Total income','Total pemasukan'))+'</span><strong class="sensitive">'+rp(liveSum(tx))+'</strong></div><h3 class="ci083a-section">'+e(t08('Income sources','Sumber pemasukan'))+'</h3>'+incomeBars083c()+'<details class="ci083a-trend"><summary>'+e(t08('6-period income trend','Tren pemasukan 6 periode'))+'</summary>'+qaTrend(all,()=>true).replace('recorded spending','recorded income')+'</details>';el.querySelectorAll('[data-income083c]').forEach(b=>b.onclick=()=>{incomeSelected083c=b.dataset.income083c;qaTrends();});}
+function incomeView083d(){const el=obEl('qaTrends'),all=live.transactions.filter(t=>t.type==='INCOME'&&!t.project),tx=all.filter(t=>t.period===livePeriod);if(incomeSelected083c&&incomeRows083c().some(g=>g.id===incomeSelected083c)){categoryInsight083a();obEl('incomeBack083c').textContent=t08('← All income sources','← Semua sumber pemasukan');const g=incomeRows083c().find(g=>g.id===incomeSelected083c);const ids=new Set([g.id,...live.categories.filter(c=>c.type==='INCOME'&&c.parent===g.id).map(c=>c.id)]);const predicate=g.id==='__uncategorized_income__'?t=>!live.categories.some(c=>c.id===t.category&&c.type==='INCOME'&&c.scope==='PERSONAL'):t=>ids.has(t.category);el.insertAdjacentHTML('beforeend','<details class="ci083a-trend"><summary>'+e(t08('Monthly income','Pemasukan bulanan'))+'</summary>'+qaTrend(all,predicate).replace('recorded spending','recorded income')+'</details>');return;}
+ incomeSelected083c='';el.innerHTML='<h2 class="card-title">'+e(t08('Income','Uang masuk'))+'</h2><div class="income083d-summary"><span class="small">'+e(t08('Total income','Total pemasukan'))+'</span><strong class="sensitive">'+rp(liveSum(tx))+'</strong></div><h3 class="ci083a-section">'+e(t08('Income sources','Sumber pemasukan'))+'</h3>'+incomeBars083c()+'<details class="ci083a-trend"><summary>'+e(t08('Monthly income','Pemasukan bulanan'))+'</summary>'+qaTrend(all,()=>true).replace('recorded spending','recorded income')+'</details>';el.querySelectorAll('[data-income083c]').forEach(b=>b.onclick=()=>{incomeSelected083c=b.dataset.income083c;qaTrends();});}
 function switchMoney083d(tab,focus=false){if(!['income','expense'].includes(tab))return;moneyTab083d=tab;qaCatSelected='';qaSubSelected='';incomeSelected083c='';prefs08.moneyTab083d=tab;try{writePref08();}catch(err){showToast(err.message);}qaTrends();if(focus)document.querySelector('[data-money083d="'+tab+'"]').focus();}
 const trendsBefore083d=qaTrends;
 qaTrends=function(){if(page!=='budget'||!live)return;trendsBefore083d();const el=obEl('qaTrends');if(!el)return;
@@ -1469,9 +1584,9 @@ function initPeriod083d(){const title=obEl('budget').querySelector('.page-title'
 function initFeedback083d(){const prefs=obEl('prefs08');const section=document.createElement('div');section.className='feedback083d';section.innerHTML='<h3>'+e(t08('Touch & feedback','Sentuhan & respons'))+'</h3><label class="feedback083d-row"><span>'+e(t08('Button animations','Animasi tombol'))+'</span><input type="checkbox" id="motion083d"></label><label class="feedback083d-row"><span>'+e(t08('Vibration (if supported)','Getaran (jika didukung)'))+'</span><input type="checkbox" id="vibration083d"></label><p class="small" id="feedbackHint083d"></p>';prefs.append(section);const motion=obEl('motion083d'),vib=obEl('vibration083d'),supported=typeof navigator.vibrate==='function';motion.checked=prefs08.motion083d!==false;vib.checked=supported&&prefs08.vibration083d===true;vib.disabled=!supported;obEl('feedbackHint083d').textContent=supported?t08('Optional light vibration on button taps.','Getaran ringan opsional saat menekan tombol.'):t08('This browser does not expose vibration for buttons. Visual feedback is still available.','Browser ini tidak mendukung getaran tombol. Respons visual tetap tersedia.');document.body.classList.toggle('noMotion083d',!motion.checked);motion.onchange=()=>{prefs08.motion083d=motion.checked;document.body.classList.toggle('noMotion083d',!motion.checked);try{writePref08();}catch(err){showToast(err.message);}};vib.onchange=()=>{prefs08.vibration083d=vib.checked;try{writePref08();}catch(err){showToast(err.message);}};document.addEventListener('click',ev=>{if(!ev.isTrusted||!supported||prefs08.vibration083d!==true)return;const b=ev.target.closest('button:not(:disabled),[role="tab"],.tx083');if(b){try{navigator.vibrate(8);}catch(_){}}},true);}
 // ===== v0.8.4: Insights navigation reset, Smart Notes suggestions, notes analytics (frontend only) =====
 let activityNote084=null,noteView084=null,noteDraw084=null;
-function resetInsights084(){qaInsightMode='category';qaCatSelected='';qaSubSelected='';qaContextSelected='';incomeSelected083c='';oiFilter083b='';oiKey083b='';}
+function resetInsights084(){overBudget090=false;qaInsightMode='category';qaCatSelected='';qaSubSelected='';qaContextSelected='';incomeSelected083c='';oiFilter083b='';oiKey083b='';}
 const goPrev084=go;
-go=function(id){const from=page;if(from==='budget'&&id!=='budget')resetInsights084();if(from==='activity'&&id!=='activity')activityNote084=null;goPrev084(id);};
+go=function(id){const from=page;if(from==='budget'&&id!=='budget')resetInsights084();if(from==='activity'&&id!=='activity')activityNote084=null;if(from==='wealth'&&id!=='wealth')investmentDetail090='';goPrev084(id);};
 
 // Notes normalisation: trim, collapse whitespace, case-insensitive. Stored history is never rewritten.
 const noteNorm084=s=>String(s==null?'':s).normalize('NFKC').replace(/\s+/g,' ').trim().toLowerCase();
@@ -1521,11 +1636,11 @@ function bindNotes084(o){
   index=index||noteIndex084(o.family);
   list=noteSuggest084(index,o.getCat(),v);
   box.hidden=!list.length;
-  const html=list.length?'<span class="small">'+e(t08('Notes','Catatan'))+'</span>'+list.map((g,i)=>'<button type="button" class="note084-chip" data-i="'+i+'">'+e(g.label)+'</button>').join(''):'';
+  const html=list.length?list.map((g,i)=>'<button type="button" class="note084-chip" data-i="'+i+'">'+e(g.label)+'</button>').join(''):'';
   if(html!==shown){shown=html;box.innerHTML=html;}
  };
  box.addEventListener('mousedown',ev=>ev.preventDefault());
- box.addEventListener('click',ev=>{const b=ev.target.closest('[data-i]'),g=b&&list[Number(b.dataset.i)];if(!g)return;input.value=g.label.slice(0,60);hold=true;box.hidden=true;shown='';box.innerHTML='';});
+ box.addEventListener('click',ev=>{const b=ev.target.closest('[data-i]'),g=b&&list[Number(b.dataset.i)];if(!g)return;input.value=g.label.slice(0,input.maxLength>0?input.maxLength:120);hold=true;box.hidden=true;shown='';box.innerHTML='';});
  input.addEventListener('input',()=>{touched=true;hold=false;draw();});
  noteDraw084=draw;draw();
 }
@@ -1533,8 +1648,8 @@ function bindNotes084(o){
 const noteFieldsPrev084=liveTxFields;
 liveTxFields=function(r){
  noteDraw084=null;noteFieldsPrev084(r);
- try{const host=obEl('liveFields'),kind=host.querySelector('[data-ob="lv.type"]')?.value,input=host.querySelector('[data-ob="lv.name"]'),det=host.querySelector('details.qa-details');
-  if(input&&det&&['EXPENSE','INCOME','BILL'].includes(kind))bindNotes084({family:kind==='INCOME'?'INCOME':'EXPENSE',input,getCat:()=>host.querySelector('[data-ob="lv.category"]')?.value||'',place:box=>det.parentNode.insertBefore(box,det)});
+ try{const host=obEl('liveFields'),kind=host.querySelector('[data-ob="lv.type"]')?.value,input=host.querySelector('[data-ob="lv.name"]'),label=input?.closest('label');
+  if(label&&['EXPENSE','INCOME','BILL'].includes(kind))bindNotes084({family:kind==='INCOME'?'INCOME':'EXPENSE',input,getCat:()=>host.querySelector('[data-ob="lv.category"]')?.value||'',place:box=>label.after(box)});
  }catch(err){console.error('Notes suggestions unavailable',err);}
 };
 const noteMetaPrev084=editMeta081;
@@ -1552,13 +1667,14 @@ function notesPanel084(current,matchFn,all,funded){
   if(t.status==='VOID'||!ps.includes(t.period)||!matchFn(t))continue;
   const k=noteKeyOf084(t,defaults),amt=Number(t.idr||0);
   if(!k){if(t.period===cur){plain.n++;plain.total+=amt;}continue;}
-  let g=byKey.get(k.key);if(!g){g={key:k.key,variants:new Map(),per:Object.fromEntries(ps.map(p=>[p,{n:0,total:0}]))};byKey.set(k.key,g);}
+  let g=byKey.get(k.key);if(!g){g={key:k.key,variants:new Map(),last:'',per:Object.fromEntries(ps.map(p=>[p,{n:0,total:0}]))};byKey.set(k.key,g);}
   const v=g.variants.get(k.label)||{n:0,last:''},d=String(t.date||'');v.n++;if(d>v.last)v.last=d;g.variants.set(k.label,v);
-  const s=g.per[t.period];s.n++;s.total+=amt;
+  if(t.period===cur&&d>g.last)g.last=d;const s=g.per[t.period];s.n++;s.total+=amt;
  }
- const groups=[...byKey.values()].filter(g=>g.per[cur].n>0).map(g=>({key:g.key,label:noteBestLabel084(g.variants),n:g.per[cur].n,total:g.per[cur].total,avg:Math.round(g.per[cur].total/g.per[cur].n),per:ps.map(p=>g.per[p]),prev:g.per[ps[4]]})).sort((a,b)=>b.total-a.total||b.n-a.n||a.key.localeCompare(b.key));
+ const groups=[...byKey.values()].filter(g=>g.per[cur].n>0).map(g=>({key:g.key,label:noteBestLabel084(g.variants),n:g.per[cur].n,total:g.per[cur].total,avg:Math.round(g.per[cur].total/g.per[cur].n),last:g.last})).sort((a,b)=>b.total-a.total||b.n-a.n||a.key.localeCompare(b.key));
  noteView084={cat:current,groups};
- const row=(g,i)=>{const max=Math.max(1,...g.per.map(x=>x.total));return '<button type="button" class="note084-row" data-note084="'+i+'"><span class="note084-top"><strong>'+e(g.label)+'</strong><span class="sensitive">'+rp(g.total)+'</span><span aria-hidden="true">›</span></span><span class="note084-meta small"><span>'+g.n+' '+e(t08(g.n===1?'transaction':'transactions','transaksi'))+' · '+e(t08('avg','rata-rata'))+' <span class="sensitive">'+rp(g.avg)+'</span></span><span>'+e(t08('Previous period','Periode lalu'))+': '+(g.prev.n?'<span class="sensitive">'+g.prev.n+'× · '+rp(g.prev.total)+'</span>':'—')+'</span></span><span class="note084-spark sensitive" role="img" aria-label="'+e(t08('Six-period history','Histori 6 periode'))+'">'+g.per.map((x,j)=>'<i class="'+(j===5?'on':'')+'" style="height:'+(x.total?Math.max(2,Math.round(22*x.total/max)):2)+'px" title="'+e(qaMonthName(ps[j],true)+' · '+x.n+'× · '+rp(x.total))+'"></i>').join('')+'</span></button>';};
+ const row=(g,i)=>'<button type="button" class="note084-row" data-note084="'+i+'"><span class="note084-top"><strong>'+e(g.label)+'</strong><span class="sensitive">'+rp(g.total)+'</span><span aria-hidden="true">›</span></span><span class="note084-meta small"><span>'+g.n+' '+e(t08(g.n===1?'transaction':'transactions','transaksi'))+' · '+e(t08('avg','rata-rata'))+' <span class="sensitive">'+rp(g.avg)+'</span></span><span>'+e(qaDate(g.last))+'</span></span></button>';
+
  const top=groups.slice(0,8),rest=groups.slice(8,38),hidden=Math.max(0,groups.length-38);
  return '<div class="note084"><h3 class="ci083a-section">'+e(t08('Notes','Catatan'))+' <span class="small">· '+groups.length+'</span></h3>'+(funded?'<p class="small">'+e(t08('Includes '+rp(funded)+' paid from pockets (excluded from budget use).','Termasuk '+rp(funded)+' dibayar dari pocket (tidak dihitung pada anggaran).'))+'</p>':'')
   +(groups.length?top.map(row).join('')+(rest.length?'<details class="ci083a-trend"><summary>'+e(t08('Show '+rest.length+' more','Lihat '+rest.length+' lainnya'))+'</summary>'+rest.map((g,i)=>row(g,i+8)).join('')+(hidden?'<p class="small">'+e(t08(hidden+' smaller groups not shown.',hidden+' kelompok kecil tidak ditampilkan.'))+'</p>':'')+'</details>':''):'<p class="small">'+e(t08('No notes recorded in this period. Add a note when logging a transaction to see patterns here.','Belum ada catatan pada periode ini. Tambahkan catatan saat mencatat transaksi untuk melihat pola.'))+'</p>')
@@ -1570,7 +1686,95 @@ function noteActivityPredicate084(){if(!activityNote084)return()=>true;const a=a
 function noteChip084(){if(!activityNote084)return '';const a=activityNote084;return '<div class="note084-chipbar"><span class="small">'+e(t08('Notes','Catatan'))+': <strong>'+e(a.label)+'</strong> · '+e(a.catName)+'</span><button type="button" class="outline" onclick="clearActivityNote084()">'+e(t08('Clear','Hapus filter'))+'</button></div>';}
 function clearActivityNote084(){activityNote084=null;render();}
 
-readPref08();moneyTab083d=prefs08.moneyTab083d==='income'?'income':'expense';initHome08();prefsPanel08();initReports081();initPeriod083d();initFeedback083d();initSettings082();initTxRecovery085();navRender();obLoad();
+
+function openSyncCenter090(){
+ if(page!=='settings')go('settings');
+ openSettings082('sync');
+}
+function syncPhase090(q){
+ if(syncing07&&syncIds090.has(q.qid))return 'Submitting';
+ try{
+  if(localStorage.getItem(recoveryHold086+q.qid)!==null)return 'Needs review';
+  if(localStorage.getItem(txAttemptKey085(q.qid))!==null)return 'Outcome uncertain';
+ }catch(_){return 'Outcome uncertain';}
+ return 'Pending';
+}
+function syncAge090(at){
+ if(!Number.isFinite(at))return 'Unknown';
+ const minutes=Math.max(0,Math.floor((Date.now()-at)/60000));
+ if(minutes<1)return 'Less than a minute';
+ if(minutes<60)return minutes+' min';
+ if(minutes<1440)return Math.floor(minutes/60)+' hr';
+ return Math.floor(minutes/1440)+' days';
+}
+function syncDetail090(p,label,note=''){
+ const original=base07?.transactions.find(t=>t.id===(p.replaces||p.id));
+ const tx={...original,...p,...p.next};
+ const account=live?.master.accounts.find(a=>a.id===tx.account)||live?.master.cards.find(c=>c.account===tx.account);
+ const amount=Number(tx.amount);
+ const formatted=tx.amount!=null&&Number.isFinite(amount)
+  ?(/^[A-Z]{3}$/.test(tx.currency)&&tx.currency!=='IDR'?new Intl.NumberFormat(undefined,{style:'currency',currency:tx.currency}).format(amount):rp(amount)):'';
+ return '<div class="sync090-detail"><div><strong>'+e(tx.name||p.row?.name||'Queued change')+
+  '</strong><div class="small">'+[tx.date,account?.name].filter(Boolean).map(e).join(' · ')+'</div></div>'+
+  '<span class="sensitive">'+e(formatted)+'</span><small>'+e(label)+(note?' · '+e(note):'')+'</small></div>';
+}
+function syncActivityNotice090(){
+ try{
+  if(txRecovery085()||rejected07||archivedCount090)return '<p class="small"><button type="button" class="outline" onclick="openSyncCenter090()">Review unresolved changes</button></p>';
+ }catch(_){return '<p class="small">Recovery storage is unavailable.</p>';}
+ return '';
+}
+function drawSyncCenter090(){
+ const panel=obEl('syncCenter090');
+ if(!panel||page!=='settings'||settingsPage082!=='sync')return;
+ const queued=queue07(),clock=Date.now();
+ let direct=null,archives=[],directAt=null,confirmedAt=0,storageError='';
+ try{
+  direct=txRecovery085();archives=recoveryArchives086();
+  const record=JSON.parse(localStorage.getItem(txRecoveryKey085+':at')||'null');
+  if(direct&&record?.id===direct.p.id)directAt=record.at;
+  confirmedAt=Number(localStorage.getItem(key07+'confirmedSync090')||0);
+ }catch(_){storageError='Recovery storage is unavailable. Keep this browser’s data.';}
+ const phases=queued.map(q=>syncPhase090(q));
+ const pending=phases.filter(s=>s==='Pending').length;
+ const uncertain=phases.filter(s=>s==='Outcome uncertain'||s==='Needs review').length+(direct&&!recoveryOwner086?1:0);
+ const active=phases.filter(s=>s==='Submitting').length;
+ const oldest=queued.length?Math.min(...queued.map(q=>q.at),directAt??clock):directAt;
+ const unresolved=queued.length||direct||archives.length||queueFault084||storageError;
+ const label=syncing07?'Synchronizing':recoveryOwner086?recoveryOwner086.phase:unresolved?'Changes need attention':ready07&&storage07?'All changes synced':'Waiting for connection or storage';
+ const body=panel.querySelector('[data-sync-body]');
+ body.innerHTML='<p role="status" class="sync090-title">'+e(label)+'</p><dl class="sync090-metrics">'+
+  [['Last successful sync',confirmedAt>0?new Date(confirmedAt).toLocaleString():'None verified on this device'],['Oldest pending',oldest==null?(direct?'Unknown':'—'):syncAge090(oldest)],['Pending',pending],['Rejected',archives.length],['Uncertain / needs review',uncertain],['Submitting',active+(recoveryOwner086?.phase==='Submitting'?1:0)]].map(([term,value])=>'<div><dt>'+e(term)+'</dt><dd>'+e(value)+'</dd></div>').join('')+'</dl>'+
+  ((storageError||error07)?'<p class="small">'+e(storageError||error07)+'</p>':'')+
+  (direct?syncDetail090(direct.p,recoveryOwner086?.phase||'Outcome uncertain'):'')+
+  queued.map((q,index)=>syncDetail090(q.p,phases[index],q.qid===rejected07?'Review server response':'')).join('')+
+  archives.map(([key,r],index)=>syncDetail090(r.p,'Rejected',r.receipt.message)+
+   '<div class="live-actions">'+(r.kind==='direct'?'<button class="outline" data-sync-review="'+index+'">Open draft</button>':'')+
+   '<button class="outline" data-sync-dismiss="'+index+'">Dismiss archived intent</button></div>').join('');
+ for(const button of body.querySelectorAll('[data-sync-review],[data-sync-dismiss]')){
+  button.onclick=()=>reviewRejected086(button.hasAttribute('data-sync-dismiss'),archives[Number(button.dataset.syncReview??button.dataset.syncDismiss)][0]);
+ }
+ panel.querySelector('[data-sync-action="check"]').hidden=!direct;
+ panel.querySelector('[data-sync-action="retry"]').hidden=!direct;
+ panel.querySelector('[data-sync-action="resolve"]').hidden=!rejected07;
+ panel.querySelector('[data-sync-action="now"]').disabled=syncing07||!!recoveryOwner086;
+}
+function initSyncCenter090(){
+ const section=document.createElement('section');
+ section.id='syncCenter090';section.className='card sync090';section.dataset.settingsPanel082='sync';section.hidden=true;
+ section.innerHTML='<h2 class="card-title">Synchronization</h2><div data-sync-body></div>'+
+  '<p class="small">Pending changes are stored by this browser. Check confirmation before closing the app if the record is important.</p>'+
+  '<div class="live-actions"><button class="primary" data-sync-action="now">Sync Now</button>'+
+  '<button class="outline" data-sync-action="check">Check outcome</button>'+
+  '<button class="outline" data-sync-action="retry">Retry original after checking</button>'+
+  '<button class="outline" data-sync-action="resolve">Resolve queued change</button>'+
+  '<button class="outline" data-sync-action="export">Export recovery data</button></div>';
+ const actions={now:manualSync07,check:()=>recoverTx085(null,false),retry:()=>recoverTx085(null,true),resolve:discard07,export:queueBackup082};
+ section.querySelectorAll('[data-sync-action]').forEach(button=>button.onclick=actions[button.dataset.syncAction]);
+ obEl('settings').append(section);
+}
+
+readPref08();moneyTab083d=prefs08.moneyTab083d==='income'?'income':'expense';initHome08();prefsPanel08();initReports081();initPeriod083d();initFeedback083d();initSettings082();initSyncCenter090();initTxRecovery085();navRender();obLoad();
 
 
 </script>

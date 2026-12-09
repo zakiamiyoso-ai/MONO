@@ -1,3 +1,11 @@
+# Unreleased · MONO v0.9.1
+
+- Use a visible annual spending chart and direct category transaction drill-down.
+- Improve mobile investment layouts and use actual account, category and tags in transaction metadata.
+- Add current liquidity and period savings breakdowns without changing accounting rules.
+- Keep rapid transaction entry in one dialog and refine navigation motion, touch feedback and cold-start placeholders.
+- See [v0.9.1 UAT, verification and upgrade instructions](V091_RELEASE.md).
+
 # Unreleased · MONO v0.9.0 RC1
 
 - Add opt-in Smart Sync, bounded coalescing and SHA-256-verified compact history updates.

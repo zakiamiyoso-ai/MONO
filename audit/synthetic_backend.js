@@ -1,5 +1,5 @@
 // Development-only JSON-lines bridge. All Sheets and properties are in memory.
-const { randomUUID } = require('node:crypto');
+const { randomUUID, createHash } = require('node:crypto');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { createInterface } = require('node:readline');
@@ -108,10 +108,11 @@ const context = vm.createContext({
     flush() { if (profile) profile.flushes++; },
   },
   PropertiesService: { getScriptProperties: () => ({ getProperty: key => properties[key] }) },
-  Utilities: { formatDate, getUuid: randomUUID },
+  Utilities: { formatDate, getUuid: randomUUID, DigestAlgorithm:{SHA_256:'sha256'}, Charset:{UTF_8:'utf8'}, computeDigest:(algorithm,value)=>[...createHash(algorithm).update(value,'utf8').digest()] },
 });
 for (const file of ['Code.gs.reference.txt', 'WebApp.gs.txt']) {
-  vm.runInContext(readFileSync(join(root, file), 'utf8'), context, { filename: file });
+  const source = file === 'WebApp.gs.txt' && process.argv[2] ? process.argv[2] : join(root, file);
+  vm.runInContext(readFileSync(source, 'utf8'), context, { filename: file });
 }
 const run = code => vm.runInContext(code, context);
 for (const [name, header] of Object.entries(run('MONO_SCHEMA'))) {
@@ -140,7 +141,7 @@ seed('Investment_Goals', ['goal', 'Asset', 'asset', '', '', true, '']);
 seed('Projects', ['trip', 'Synthetic trip', 'TRAVEL', '2026-11-25', '2026-12-10', 'IDR', 'JPY', '', 'ACTIVE', '']);
 seed('Project_Budgets', ['budget', 'trip', 'travel-food', 200000, true]);
 
-function profileSync({ history, batchSize }) {
+function profileSync({ history, batchSize, smart=false }) {
   if (!Number.isInteger(history) || history < 0 || history > 5000 || ![1, 6].includes(batchSize)) {
     throw new Error('Unsupported profile dimensions');
   }
@@ -168,16 +169,20 @@ function profileSync({ history, batchSize }) {
         return { qid: p.id, method: 'monoSaveLive', p };
       }),
     };
+    if(smart){
+      const rows=run('monoBoot083()').live.transactions;
+      context.payload.prefix={length:rows.length,hash:createHash('sha256').update(JSON.stringify(rows)).digest('hex')};
+    }
     profile = { rangeReads: 0, cellsRead: 0, rangeWrites: 0, cellsWritten: 0, flushes: 0, recalcs: 0 };
     context.monoLiveCalcCore082_ = (...args) => {
       profile.recalcs++;
       return original(...args);
     };
     const start = performance.now();
-    const result = run('monoSync082(payload)');
+    const result = run(smart?'monoSyncSmart090(payload)':'monoSync082(payload)');
     const elapsed = performance.now() - start;
     if (result.failed || result.acked.length !== batchSize ||
-        result.live.transactions.length !== history + batchSize) {
+        result.live.transactions.length + (result.prefix?.length||0) !== history + batchSize) {
       throw new Error('Profile batch did not fully commit');
     }
     return { ...profile, elapsedMs: elapsed, responseBytes: Buffer.byteLength(JSON.stringify(result)) };
@@ -188,7 +193,7 @@ function profileSync({ history, batchSize }) {
   }
 }
 
-const allowed = new Set(['monoBoot083', 'monoSaveLive', 'monoSync082', 'monoValuationLive', 'monoPeriodTests_']);
+const allowed = new Set(['monoBoot083', 'monoSaveLive', 'monoSync082', 'monoValuationLive', 'monoPeriodTests_', 'monoCheckTxRecovery085', 'monoRecoveryCapabilities086', 'monoSaveRecovery086', 'monoCheckQueueRecovery086', 'monoSyncRecovery086', 'monoSyncSmart090']);
 const readable = new Set(['Transactions', 'Ledger_Postings', 'Audit_Log', 'CC_Settlements']);
 const pipe = createInterface({ input: process.stdin, crlfDelay: Infinity });
 pipe.on('line', line => {
@@ -202,6 +207,13 @@ pipe.on('line', line => {
       response = profileSync(payload);
     } else if (method === 'rows' && readable.has(payload)) {
       response = sheets[payload].rows.slice(1);
+    } else if (method === 'stripTxRequest') {
+      for (const row of sheets.Transactions.rows.slice(1)) {
+        const notes = JSON.parse(row[16]);
+        delete notes.txRequest085;
+        row[16] = JSON.stringify(notes);
+      }
+      response = true;
     } else if (method === 'closePeriod') {
       seed('Financial_Periods', [payload, '', '', 'CLOSED', '', '']);
       response = true;
@@ -210,7 +222,9 @@ pipe.on('line', line => {
       const original = sheet.getRange;
       sheet.getRange = function (r, c, h, w) {
         const range = original.call(this, r, c, h, w);
-        range.setValues = () => {
+        const originalSet = range.setValues;
+        range.setValues = values => {
+          if (payload === 'ACK' && values[0][4] !== 'ACK') return originalSet(values);
           this.getRange = original;
           throw new Error('Synthetic journal write failure');
         };

@@ -1,5 +1,8 @@
 # MONO engineering backlog
 
+The [v0.9.0 integration candidate](V090_IMPLEMENTATION.md) records the six remaining audit defect fixes and the product changes on `feature/mono-v090`. The historical production reports below still need isolated DEV and iPhone validation. Immediate Sync and performance work remain subsequent phases.
+
+
 The reported production symptoms below are open. Source findings refer to the v0.8.4 release candidate at `d53e95e`. Its local baseline passed 25 frontend and 13 backend checks. The deployed revision and each symptom's root cause remain unverified. Priority follows the order in [AGENTS.md](AGENTS.md).
 
 ## 1. Mandiri card date edit leaves Pending, blocks deletion and stalls the UI
@@ -52,3 +55,12 @@ The reported production symptoms below are open. Source findings refer to the v0
 After the reported reliability issues, expand backward-compatibility checks for older queue, snapshot and preference payloads and verify the rollback path on synthetic data. Benchmark startup and replay with large synthetic histories before changing render or read paths. Address usability after reliability and performance work, and keep visual refinements within MONO's existing identity.
 
 No implementation is approved by this backlog. Each fix follows the reproduction, failing regression, financial verification, review and rollback gates in [AGENTS.md](AGENTS.md).
+
+## Stability engineering roadmap
+
+1. **Transaction recovery.** Phase 1 candidate addresses MONO-01, MONO-02 and MONO-07. Review the [implementation and rollback notes](TRANSACTION_RECOVERY.md).
+2. **Sync reliability and visibility.** MONO-04, MONO-06, MONO-08 and MONO-09. Reconcile tab and editor state and design the minimal Sync Center.
+3. **Financial integrity.** MONO-03 and MONO-05. Align opening-date validation and fix ambiguous contribution ordering.
+4. **Immediate synchronization.** Use the existing ordered queue, evaluate safe request coalescing and preserve manual-only and scheduled modes. Gate rollout on prerequisite tests.
+5. **Performance.** Evaluate incremental responses, confirmation separated from a full refresh, and reduced spreadsheet reads and rendering. Use synthetic estimates until real service metrics are available.
+6. **Apps Script DEV and iPhone validation.** Verify quotas, large histories, shared storage, and foreground and background recovery in an isolated synthetic environment under separate approval.

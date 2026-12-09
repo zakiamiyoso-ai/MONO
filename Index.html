@@ -18,6 +18,33 @@ dialog#mmDialog{border:1px solid var(--line);border-radius:24px;padding:22px;wid
 @media(prefers-reduced-motion:no-preference){body:not(.noMotion083d) button:not(:disabled),body:not(.noMotion083d) .tx083{transition:scale 120ms ease}body:not(.noMotion083d) button:not(:disabled):active,body:not(.noMotion083d) .tx083:active{scale:.975}}
 @media(prefers-reduced-motion:reduce){.money083d-tabs button,.ci083a-row,.tx083{animation:none!important;transition:none!important}}
 </style><style>.note084{margin-top:6px}.note084-row{display:grid;gap:6px;width:100%;text-align:left;padding:11px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;cursor:pointer;min-width:0;border-radius:0}.note084-row:last-child{border-bottom:0}.note084-top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}.note084-top strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.note084-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}.note084-spark{display:inline-flex;align-items:flex-end;gap:3px;height:22px}.note084-spark i{display:block;width:7px;min-height:2px;border-radius:2px;background:var(--line)}.note084-spark i.on{background:#9acb72}.note084-sug{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}.note084-sug[hidden]{display:none!important}.note084-chip{border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit;font-size:12px;font-weight:700;padding:8px 10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}.note084-chipbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;margin:0 0 10px;background:var(--bg);border:1px solid var(--line);border-radius:12px}.note084-chipbar button{font-size:11px;padding:6px 10px;flex:none}.note084-chipbar .small{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style><style>
+.sync090 {max-width: 740px}
+.sync090-title {font-size: 1.15rem; font-weight: 700; margin: 14px 0}
+.sync090-metrics {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0;margin:12px 0 20px}
+.sync090-metrics div {padding:10px 0;border-bottom:1px solid var(--line)}
+.sync090-metrics dt {font-size:.85rem;color:var(--muted)}
+.sync090-metrics dd {margin:.3rem 0 0;font-weight:700;overflow-wrap:anywhere}
+.sync090-detail {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sync090-detail small {grid-column:1/-1;color:var(--muted)}
+.sync090 button {min-height:44px}
+</style><style>
+#wallets {display:flex;flex-direction:column;gap:6px;overflow:visible}
+.wallet090 {min-height:48px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:9px;text-align:left;background:var(--bank-bg);color:var(--bank-fg);border:0;border-radius:10px;font:inherit;padding:7px 9px}
+.wallet090 span {overflow-wrap:anywhere}
+.wallet090 strong {text-align:right;white-space:normal}
+.tx083 .txMeta090 {display:flex;flex-wrap:wrap;gap:3px 8px}
+.txMeta090 span:first-child {font-weight:700;color:var(--ink)}
+.txPhase090 {display:inline-flex;margin-inline-end:6px;color:var(--forest);font-weight:700}
+.note084-sug button,.qa-account-brand {min-height:44px}
+@media(prefers-reduced-motion:no-preference){body:not(.noMotion083d) .view.active{animation:monoView090 150ms ease-out}@keyframes monoView090{from{opacity:.75;transform:translateY(3px)}to{opacity:1;transform:none}}}
+</style><style>
+.trend090 {display:flex;gap:8px;overflow-x:auto;padding:8px 1px;scrollbar-width:thin}
+.trend090-col {flex:0 0 54px;text-align:center;min-width:0}
+.trend090-plot {height:94px;position:relative;border-bottom:1px solid var(--line)}
+.trend090-plot>span {position:absolute;inset:auto 7px 0;background:#9acb72;border-radius:4px 4px 0 0}
+.trend090-plot>i {position:absolute;left:4px;right:4px;border-top:2px solid var(--ink)}
+.trend090 small {display:block;margin-top:5px;white-space:normal}
 </style></head><body class="onboarding-open"><section id="obGate" class="ob-gate"><div class="ob-frame"><div id="obPanel" class="ob-loading"><h2>Preparing your space…</h2><p>v0.8.4 · Starting interface</p></div><div id="obError" class="ob-error" role="alert" hidden></div></div></section><div class="shell"><aside class="sidebar"><div class="brand"><span class="brandmark">m.</span>mono.</div><button class="workspace" onclick="go('projects')"><span class="bubble"><i data-i="layers"></i></span><span><strong>Personal space</strong><span class="small">Your everyday finances</span></span><i data-i="chevron"></i></button><nav class="nav" id="sideNav"></nav><div class="sidefoot"><i data-i="sparkle"></i><strong style="display:block;margin-top:8px">Little steps, big things.</strong><p>Build the life you're saving for.</p></div></aside><main class="main"><header class="top"><div class="top-left"><button class="circle mobile-menu" onclick="document.querySelector('.menu-pop').classList.toggle('open')" aria-label="Open menu"><i data-i="grid"></i></button><div class="mobile-brand">mono.</div><span class="crumb">Your workspace <span style="margin:0 7px">/</span> <span id="crumb">Overview</span></span></div><div class="top-right"><button class="circle" onclick="togglePrivacy()" aria-label="Hide or show balances"><i data-i="eye"></i></button><button class="circle" onclick="toggleTheme()" aria-label="Toggle dark mode"><i data-i="moon"></i></button><button class="circle avatar" onclick="go('settings')" aria-label="Settings">M</button><button class="primary desktop-add" onclick="openAdd()"><i data-i="plus"></i> Add transaction</button></div><div class="menu-pop" id="menuPop"></div></header>
 <div role="status" aria-live="polite" style="margin:10px 0 16px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);font-size:12px;line-height:1.5"><strong>MONO v0.8.4 · SEAMLESS BETA</strong><br><span id="monoConnection">Checking database connection…</span> <button type="button" id="syncNow07" class="outline" onclick="manualSync07()">Sync now</button><button type="button" id="syncDiscard07" class="outline" onclick="discard07()" hidden>Discard rejected</button><p id="syncIssue07" hidden role="alert" class="small"></p><br><span id="trackStart07" class="small"></span></div>
 <section class="view active" id="home"><div class="hero"><div><div class="eyebrow">MONEY, MADE MINDFUL.</div><h1>Good morning!</h1><p>Make room for what matters.</p></div><svg class="art" viewBox="0 0 320 160" role="img" aria-label="Illustration of a growing savings plant and coins"><defs><linearGradient id="pot" x2="1" y2="1"><stop stop-color="#f9cc85"/><stop offset="1" stop-color="#ce9665"/></linearGradient><linearGradient id="coin" x2="1" y2="1"><stop stop-color="#fae6a0"/><stop offset="1" stop-color="#dfb45a"/></linearGradient></defs><ellipse cx="176" cy="145" rx="135" ry="11" fill="#527f5b" opacity=".13"/><circle cx="205" cy="64" r="54" fill="#eff6d9" opacity=".8"/><path d="M177 111Q167 65 190 28M177 112Q197 68 239 57M176 112Q155 70 122 62" fill="none" stroke="#457c57" stroke-width="5" stroke-linecap="round"/><path d="M188 48Q166 10 211 12Q215 36 188 48" fill="#659f67"/><path d="M199 85Q204 45 254 47Q247 84 199 85" fill="#87b878"/><path d="M156 83Q109 88 105 48Q142 43 156 83" fill="#78af7b"/><path d="M146 103h67l-10 41h-47z" fill="url(#pot)"/><rect x="141" y="98" width="77" height="11" rx="5" fill="#e8b67a"/><g fill="url(#coin)" stroke="#b99445" stroke-width="1.5"><ellipse cx="81" cy="136" rx="30" ry="7"/><rect x="51" y="125" width="60" height="11" rx="5"/><ellipse cx="81" cy="125" rx="30" ry="7"/><rect x="58" y="114" width="53" height="10" rx="5"/><ellipse cx="84" cy="114" rx="26" ry="7"/><circle cx="116" cy="104" r="23"/><circle cx="116" cy="104" r="17" fill="none"/></g><text x="116" y="111" text-anchor="middle" fill="#98712f" font-size="17" font-weight="800">$</text><path d="M261 108l6-12 5 12 12 5-12 5-5 12-6-12-12-5z" fill="#f6f3c5"/><path d="M78 47l4-9 4 9 9 4-9 4-4 9-4-9-9-4z" fill="#fff" opacity=".9"/></svg></div><div class="heading"><h2>Your overview</h2><button class="outline" onclick="livePeriodShift(-1)">‹</button><button class="outline" onclick="livePeriodShift(1)">›</button><button class="period" onclick="qaChoosePeriod()"><i data-i="calendar"></i> <span id="periodLabel">25–24</span> <i data-i="chevron"></i></button></div><div class="dashboard"><div class="stack"><div class="card balance"><div class="row"><span class="label">Available to spend</span><button class="circle" onclick="togglePrivacy()" aria-label="Hide balance"><i data-i="eye"></i></button></div><div class="money" id="available">Rp 0</div><div class="sub">After savings & upcoming commitments</div><div class="metrics"><div><div class="metric-label"><i data-i="down"></i> Income</div><strong class="sensitive" id="income">Rp 0</strong></div><div><div class="metric-label"><i data-i="up"></i> Expenses</div><strong class="sensitive" id="expense">Rp 0</strong></div></div></div><div><div class="row" style="margin-bottom:10px"><h2 class="card-title">My wallets</h2><button class="link" onclick="go('wealth')">See all →</button></div><div class="wallets" id="wallets"></div></div><div class="mini-grid"><div class="card mini"><div class="row"><span class="bubble"><i data-i="pig"></i></span><button class="link" onclick="go('budget')">↗</button></div><div class="small">Savings allocated</div><div class="money" id="savingPct">0%</div><div class="progress"><span id="savingBar" style="width:0%"></span></div><div class="small">Target set in Insights</div></div><div class="card mini"><div class="row"><span class="bubble purple"><i data-i="credit"></i></span><button class="link" onclick="go('credit')">↗</button></div><div class="small">Unpaid credit card</div><div class="money" id="ccTotal">Rp 0</div><div class="small" id="ccCount">0 transactions</div><div style="font-size:11px;color:#a37b43;font-weight:700">Review individual payments in Credit cards</div></div></div><div class="card activity"><div class="row"><h2 class="card-title">Recent activity</h2><button class="link" onclick="go('activity')">See all →</button></div><div id="recent"></div></div></div><div class="stack"><div class="card"><div class="row"><h2 class="card-title">Spending breakdown</h2><button class="link" onclick="go('budget')">Details →</button></div><div class="donut-wrap"><div class="donut" id="donut"><div><span class="small">Total spent</span><strong class="sensitive" id="donutTotal">Rp 0</strong></div></div><div class="legend" id="legend"></div></div></div><div class="card"><div class="row"><h2 class="card-title">Projects & travel</h2><button class="link" onclick="go('projects')">View all →</button></div><div id="mmHomeProjects"><p class="small">No projects yet.</p></div></div><div class="card"><div class="row"><h2 class="card-title">Upcoming bills</h2><button class="link" onclick="go('bills')">View all →</button></div><div id="homeBills"></div></div></div></div></section>
@@ -29,7 +56,7 @@ dialog#mmDialog{border:1px solid var(--line);border-radius:24px;padding:22px;wid
 <section class="view" id="credit"><div class="page-title"><div><div class="eyebrow">PAY IN FULL</div><h1>Credit card control</h1><p>Personal settlement target: day 24 of each period.</p></div><button class="primary" onclick="mmOpen('cards')">+ Add card</button></div><div class="card balance"><div class="label">Unpaid balance</div><div class="money" id="ccPageTotal"></div><div class="sub">Purchases are recorded once; repayments are not expenses.</div></div><div class="card sectiongap"><h2 class="card-title">Your credit cards</h2><div id="ccList"></div></div></section>
 <section class="view" id="bills"><div class="page-title"><div><div class="eyebrow">ON TOP OF THINGS</div><h1>Monthly bills</h1><p>Your upcoming commitments.</p></div><button class="primary" onclick="mmOpen('bills')">+ Add bill</button></div><div class="card"><h2 class="card-title">This period</h2><div id="billList"></div><div class="small" style="margin-top:14px">Bills are tracked by financial period.</div></div></section>
 <section class="view" id="settings"><div class="page-title"><div><div class="eyebrow">MAKE IT YOURS</div><h1>Settings</h1><p>Your private financial space.</p></div></div><div class="card sectiongap"><div class="row"><div><h2 class="card-title">Financial Starting Point</h2><p class="small">Adjust actual balances and tracking date, without resetting data.</p></div><button class="primary" onclick="starting07()">Adjust</button></div></div><div class="card"><div class="row"><strong>Appearance</strong><button class="outline" onclick="toggleTheme()">Toggle light / dark</button></div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><div class="row"><strong>Privacy mode</strong><button class="outline" onclick="togglePrivacy()">Hide / show</button></div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><div class="row"><strong>Financial period</strong><span>25 – 24</span></div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><div class="row"><strong>Setup status</strong><span>Saved to Google Sheets</span></div><p class="small" style="margin-top:20px">Data is stored in Google Sheets. Edit records from each page.</p><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><strong>Master data</strong><div class="live-actions"><button class="outline" onclick="obEl('qaCategories').scrollIntoView({block:'start'})">Manage categories</button><button class="outline" onclick="qaContextEdit()">+ Context / tag</button><button class="outline" onclick="liveConfig('targets')">Allocation targets</button></div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"></div><div class="card sectiongap" id="qaCategories"></div><div class="card sectiongap" id="qaContexts"></div></section>
-<div class="demo-note">MONO · v0.8.4 · Private finance</div></main></div><nav class="mobile-nav" id="mobileNav"></nav><div class="toast" id="toast" role="status"></div><dialog id="mmDialog"><div class="row"><h2 id="mmTitle">Add</h2><button class="outline" onclick="mmClose()">Close</button></div><div id="mmFields"></div><p id="mmError" class="ob-error" hidden role="alert"></p><button class="primary" id="mmSave" onclick="mmSave()">Save</button></dialog>
+<div class="demo-note">MONO · v0.9.0 RC1 · Private finance</div></main></div><nav class="mobile-nav" id="mobileNav"></nav><div class="toast" id="toast" role="status"></div><dialog id="mmDialog"><div class="row"><h2 id="mmTitle">Add</h2><button class="outline" onclick="mmClose()">Close</button></div><div id="mmFields"></div><p id="mmError" class="ob-error" hidden role="alert"></p><button class="primary" id="mmSave" onclick="mmSave()">Save</button></dialog>
 <dialog id="liveDialog"><div class="row"><h2 id="liveTitle">Log a transaction</h2><button class="outline" onclick="if(!liveBusy)document.getElementById('liveDialog').close()">Close</button></div><div id="liveFields"></div><p id="liveError" class="ob-error" hidden></p><button id="liveSave" class="primary" onclick="liveSubmit()">Save</button></dialog><script>
 (function () {
     function show(message) { var box = document.getElementById('obError'), panel = document.getElementById('obPanel'); if (!box || !panel || !document.body.classList.contains('onboarding-open'))
@@ -259,21 +286,25 @@ obAccept = function (r) { liveEpoch++; live = null; livePeriod = ''; livePrevAcc
 const origMmSave = mmSave;
 mmSave = function () { if (mmBusy)
     return; const row = {}; obEl('mmFields').querySelectorAll('[data-ob]').forEach(el => row[el.dataset.ob.slice(3)] = el.value); mmBusy = true; obEl('mmSave').disabled = true; obEl('mmError').hidden = true; obCall('monoAddMaster', { type: mmType, requestId: mmId, row }, () => { mmBusy = false; mmClose(); liveRefresh(); showToast('Saved to Google Sheets'); }, err => { mmBusy = false; obEl('mmSave').disabled = false; obEl('mmError').textContent = err.message || 'Save failed'; obEl('mmError').hidden = false; }); };
+let liveEditor086=0,staleEditor086=-1;
 function liveModal(title, fields, action, save = 'Save') { if (liveBusy)
-    return; liveAction = action; liveRequest = liveId(); obEl('liveTitle').textContent = title; obEl('liveFields').innerHTML = fields; obEl('liveError').hidden = true; obEl('liveSave').disabled = false; obEl('liveSave').textContent = save; obEl('liveDialog').showModal(); }
+    return; liveEditor086++; liveAction = action; liveRequest = liveId(); obEl('liveTitle').textContent = title; obEl('liveFields').innerHTML = fields; obEl('liveError').hidden = true; obEl('liveSave').disabled = false; obEl('liveSave').textContent = save; obEl('liveDialog').showModal(); }
 function liveField(label, key, value = '', type = 'text', opts = []) { return obField(label, 'lv.' + key, value, type, opts); }
 function liveForm() { const r = {}; obEl('liveFields').querySelectorAll('[data-ob]').forEach(el => r[el.dataset.ob.slice(3)] = el.value); r.historical = !!obEl('liveFields').querySelector('[data-historical]:checked'); r.tags = [...obEl('liveFields').querySelectorAll('[data-tag]:checked')].map(el => el.value); if (r.amount !== undefined)
     r.amount = r.amount.replace(/,/g, ''); return r; }
 function liveError(err) { liveBusy = false; obEl('liveSave').disabled = false; obEl('liveError').textContent = err.message || 'Could not save'; obEl('liveError').hidden = false; }
 function liveSubmit() { if (liveBusy || !liveAction)
-    return; liveBusy = true; obEl('liveSave').disabled = true; obEl('liveError').hidden = true; try {
+    return; if(staleEditor086===liveEditor086){liveError({message:'Reopen the confirmed transaction before editing.'});return;} liveBusy = true; obEl('liveSave').disabled = true; obEl('liveError').hidden = true; try {
     liveAction(liveForm());
 }
 catch (err) {
     liveError(err);
 } }
 function liveDone(d) { liveBusy = false; obEl('liveDialog').close(); liveEpoch++; liveAccept(d); showToast('Saved to Google Sheets'); }
-function liveSend(method, p) { obCall(method, p, liveDone, liveError); }
+function liveSend(method, p) {
+    if (method === 'monoSaveLive') { recoverTx085(p); return; }
+    obCall(method, p, liveDone, liveError);
+}
 function liveWalletOpts() { return [['', 'Choose wallet'], ...(live?.master.accounts || []).map(x => [x.id, x.name + ' · ' + rp(x.balance)])]; }
 function liveName(id) { return live?.master.accounts.find(a => a.id === id)?.name || live?.master.cards.find(a => a.account === id)?.name || live?.master.investments.find(a => a.accountId === id)?.name || 'Account'; }
 function liveCategoryOpts(type, project) { return [['', 'Choose category'], ...(live?.categories || []).filter(c => c.active!==false && c.type === (type === 'INCOME' ? 'INCOME' : 'EXPENSE') && String(c.project || '') === project && c.name !== 'Unallocated').map(c => [c.id, (c.parent ? (live.categories.find(p => p.id === c.parent)?.name + ' / ') : '') + c.name])]; }
@@ -294,12 +325,13 @@ function liveTxFields(r) {
     }
     const f = liveField, options = wallets.concat(isExp ? cc : []), more = !['EXPENSE', 'INCOME', 'TRANSFER','POCKET_ADD','INVEST'].includes(kind), categories = live.categories.filter(c => (c.active!==false || (liveEdit && (c.id===live.transactions.find(t=>t.id===liveEdit)?.category || c.id===live.categories.find(x=>x.id===live.transactions.find(t=>t.id===liveEdit)?.category)?.parent))) && c.type === (kind === 'INCOME' ? 'INCOME' : 'EXPENSE') && String(c.project || '') === p && c.name !== 'Unallocated'), chosen = categories.find(c => c.id === r.category), root = chosen?.parent || chosen?.id || r.root || '', roots = categories.filter(c => !c.parent), children = categories.filter(c => c.parent === root);
     let fields = '<input type="hidden" data-ob="lv.type" value="' + e(kind) + '"><div class="qa-types">' + types.slice(0, 5).map(([v, n]) => ("<button type=\"button\" class=\"" + (v === kind ? 'on' : '') + "\" data-kind=\"" + (v) + "\">" + (n) + "</button>")).join('') + '<button type="button" id="qaMoreType" class="' + (more ? 'on' : '') + '">More ▾</button></div><div id="qaExtraTypes" ' + (more ? '' : 'hidden') + ' class="qa-types qa-extra">' + types.slice(5).map(([v, n]) => ("<button type=\"button\" class=\"" + (v === kind ? 'on' : '') + "\" data-kind=\"" + (v) + "\">" + (n) + "</button>")).join('') + '</div>';
-    fields += '<div class="qa-amount">' + qaMoneyField('Amount (' + (isExp ? r.currency : 'IDR') + ')', r.amount) + '</div>';
+    fields += '<div class="qa-amount">' + qaMoneyField('Amount (' + (isExp ? r.currency : 'IDR') + ')', r.amount) + '</div>' + f('Date', 'date', r.date, 'date');
     if (isExp && p)
         fields += '<p class="qa-context">' + e(live.master.projects.find(x => x.id === p)?.name || 'Project') + ' · ' + e(r.currency) + '</p>';
     if (kind === 'BILL')
         fields += f('Bill', 'bill', r.bill, 'select', [['', 'Choose bill'], ...live.master.bills.map(x => [x.id, x.name])]);
     if(isCat){fields+='<input type="hidden" data-ob="lv.category" value="'+e(chosen?.id||'')+'"><div id="catPicker082" class="picker082">'+picker082(roots,categories,r,chosen,kind,p)+'</div>';}
+    fields += f('Notes (optional)', 'name', r.name);
     fields += '<div class="qa-label">' + (kind === 'TRANSFER' ? 'From account' : kind === 'INCOME' ? 'Received in' : 'Pay with / account') + '</div><input type="hidden" data-ob="lv.account" value="' + e(r.account || '') + '"><div class="qa-accounts">' + options.filter(x => x[0]).map(([id, label]) => { const a = live.master.accounts.find(x => x.id === id) || live.master.cards.find(x => x.account === id); return '<button type="button" data-account="'+e(id)+'" aria-pressed="'+(r.account===id?'true':'false')+'" class="qa-account-brand '+(r.account===id?'on':'')+'"'+qaBankStyle(a?.brand||'CC')+'>'+qaLogo(a?.brand||'CC')+'<span>'+e(a?.name||label)+'</span>'+(r.account===id?'<span class="qa-bank-check" aria-hidden="true">✓</span>':'')+'</button>'; }).join('') + '</div>';
     if (!options.some(x => x[0]))
         fields += '<p class="small">Add a wallet in Wealth first.</p>';
@@ -314,9 +346,10 @@ function liveTxFields(r) {
     if (isCat) {
         fields += '<div class="qa-label">Context <span class="small">optional</span></div><div class="qa-chips">' + live.tags.filter(t => t.active !== false || r.tags?.includes(t.id)).map(t => ("<label class=\"qa-tag\"><input type=\"checkbox\" data-tag value=\"" + (e(t.id)) + "\" " + (r.tags?.includes(t.id) ? 'checked' : '') + "><span>" + (e(t.name)) + "</span></label>")).join('') + '</div>';
     }
-    fields += '<details class="qa-details" ' + (r.details || liveEdit || r.historical || r.pocket || isExp && r.currency !== 'IDR' ? 'open' : '') + '><summary>' + e(r.date === obState.connection.today ? 'Today' : r.date) + ' · ' + e(isExp ? r.currency : 'IDR') + ' — More details</summary>' + f('Date', 'date', r.date, 'date') + f('Notes (optional)', 'name', r.name);
+    if(isExp)fields += f('Workspace', 'project', p, 'select', [['', 'Personal finance'], ...live.master.projects.filter(x => x.status !== 'COMPLETED' || x.id === p).map(x => [x.id, x.name])]);
+    const advanced=['EXPENSE','INCOME','TRANSFER','POCKET_ADD','POCKET_RELEASE'].includes(kind);
+    if(advanced)fields += '<details class="qa-details" '+(r.details||r.historical||r.pocket||r.currency!=='IDR'?'open':'')+'><summary>Advanced options</summary>';
     if (isExp) {
-        fields += f('Workspace', 'project', p, 'select', [['', 'Personal finance'], ...live.master.projects.filter(x => x.status !== 'COMPLETED' || x.id === p).map(x => [x.id, x.name])]);
         if (true)
             fields += '<label class="qa-tag"><input type="checkbox" data-historical ' + (r.historical ? 'checked' : '') + '> '+(p?'Track budget only (no wallet / CC change)':'Already reflected in starting balance (no wallet change)')+'</label>';
         fields += pocketField;
@@ -329,13 +362,13 @@ function liveTxFields(r) {
     }
     if(['TRANSFER','POCKET_ADD','POCKET_RELEASE'].includes(kind))fields += '<label class="qa-tag hist082"><input type="checkbox" data-historical '+(r.historical?'checked':'')+'> '+t08('Already reflected in starting balances (no balance change)','Sudah tercermin dalam saldo awal (tanpa perubahan saldo)')+'</label><p class="small">'+t08('Only for dates on or before Financial Starting Point.','Hanya untuk tanggal pada atau sebelum posisi keuangan awal.')+'</p>';
     if(kind==='INCOME') fields += '<label class="qa-tag"><input type="checkbox" data-historical '+(r.historical?'checked':'')+'> Already received in starting balance (no wallet change)</label>';
-    fields += '</details>';
+    if(advanced)fields += '</details>';
     if (liveEdit)
         fields += '<button type="button" class="outline" onclick="liveVoid()">Remove transaction</button>';
     obEl('liveFields').innerHTML = fields;
     const moneyInput = obEl('liveFields').querySelector('[data-ob="lv.amount"]');
     moneyInput.addEventListener('input', () => { const raw = moneyInput.value.replace(/[^0-9]/g, '').slice(0, 15); moneyInput.value = raw ? Number(raw).toLocaleString('en-US') : ''; });
-    const field = k => obEl('liveFields').querySelector(("[data-ob=\"lv." + (k) + "\"]")), state = () => ({ ...r, ...liveForm(), pickerLevel082:obEl('catPicker082')?.dataset.level082||'',pickerMisc082:obEl('catPicker082')?.dataset.misc082==='1', details: obEl('liveFields').querySelector('details').open }), redraw = v => liveTxFields(v);
+    const field = k => obEl('liveFields').querySelector(("[data-ob=\"lv." + (k) + "\"]")), state = () => ({ ...r, ...liveForm(), pickerLevel082:obEl('catPicker082')?.dataset.level082||'',pickerMisc082:obEl('catPicker082')?.dataset.misc082==='1', details: obEl('liveFields').querySelector('details.qa-details')?.open }), redraw = v => liveTxFields(v);
     obEl('qaMoreType').onclick = () => { const el = obEl('qaExtraTypes'); el.hidden = !el.hidden; };
     obEl('liveFields').querySelectorAll('[data-kind]').forEach(el => el.onclick = () => { if (el.dataset.kind === kind)
         return; const v = state(); v.type = el.dataset.kind; v.pickerLevel082='';v.pickerMisc082=false;v.project = ''; v.category = ''; v.root = ''; v.pocket = ''; v.to = ''; v.bill = ''; v.purchase = ''; v.currency = 'IDR'; v.rate = 1; v.historical = false; v.name = ''; v.account = wallets.some(x => x[0] === v.account) ? v.account : ''; redraw(v); });
@@ -382,7 +415,7 @@ function liveTxFields(r) {
         v.pocket = ''; if (!v.name)
         v.name = live.categories.find(c => c.id === v.category)?.name || live.master.bills.find(b => b.id === v.bill)?.name || (v.type === 'TRANSFER' ? liveName(v.account) + ' → ' + liveName(v.to) : v.type); liveSend('monoSaveLive', { ...v, id: liveRequest, replaces: liveEdit || '', currency: v.currency || 'IDR', rate: v.currency === 'IDR' || !v.currency ? 1 : v.rate }); };
 }
-function liveVoid() { const old = live.transactions.find(t => t.id === liveEdit); if (!old || liveBusy || !confirm('Remove this transaction? Balances will be recalculated.'))
+function liveVoid() { const old = live.transactions.find(t => t.id === liveEdit); if (!old || liveBusy || staleEditor086===liveEditor086 || !confirm('Remove this transaction? Balances will be recalculated.'))
     return; liveBusy = true; obEl('liveSave').disabled = true; liveSend('monoSaveLive', { ...old, id: liveRequest, replaces: old.id, void: true }); }
 function liveEditTx(i) { const t = live.transactions[i]; if (t)
     liveTxOpen(t); }
@@ -439,13 +472,14 @@ render = function () {
     const all = tx.slice().reverse().sort((a,b)=>b.date.localeCompare(a.date)||time082(b)-time082(a));
     const filter = obEl('txFilter').value;
     const noteMatch = noteActivityPredicate084(), shownTx = all.filter(t => filter === 'all' || filter === 'project' && t.project || filter === 'expense' && ['EXPENSE', 'BILL'].includes(t.type) && !t.project || filter === 'income' && t.type === 'INCOME').filter(noteMatch);
-    obEl('allTx').innerHTML = noteChip084() + (activityNote084 && !shownTx.length ? '<p class="small">' + e(t08('No matching transactions in this period.', 'Tidak ada transaksi yang cocok pada periode ini.')) + '</p>' : liveTxRows(shownTx));
+    if(page==='activity')obEl('allTx').innerHTML = noteChip084() + syncActivityNotice090() + (activityNote084 && !shownTx.length ? '<p class="small">' + e(t08('No matching transactions in this period.', 'Tidak ada transaksi yang cocok pada periode ini.')) + '</p>' : liveTxRows(shownTx));
     obEl('recent').innerHTML = recent082(live.transactions.slice().reverse().sort((a,b)=>time082(b)-time082(a)).slice(0,5));
     const edit = (type, i) => ("<button class=\"outline\" onclick=\"liveMasterEdit('" + (type) + "'," + (i) + ")\">Edit</button>");
     const row = (name, detail, val, actions = '') => ("<div class=\"asset-row\"><div style=\"min-width:0;flex:1;overflow-wrap:anywhere\"><strong>" + (e(name)) + "</strong><div class=\"small\">" + (e(detail)) + "</div></div><span class=\"money sensitive\">" + (rp(val)) + "</span>" + (actions) + "</div>");
     obEl('wealthWallets').innerHTML = m.accounts.map((x, i) => row(x.name, x.brand + ' · Reserved ' + rp(x.reserved), x.balance, edit('accounts', i))).join('') || '<p class="small">No wallets yet.</p>';
-    obEl('wallets').innerHTML = m.accounts.map(x => '<div class="wallet qa-wallet-brand"'+qaBankStyle(x.brand)+'><div class="bank">'+qaLogo(x.brand)+'</div><div class="qa-wallet-name">'+e(x.name)+'</div><div class="money sensitive">'+rp(x.balance)+'</div></div>').join('') || '<p class="small">No wallets yet.</p>';
-    obEl('obInvestments').innerHTML = m.investments.map((x, i) => row(x.name, x.platform + ' · ' + x.valuationDate, x.value, ("<button class=\"outline\" onclick=\"liveValuation(" + (i) + ")\">Value</button>") + edit('investments', i))).join('') || '<p class="small">No investments yet.</p>';
+    obEl('wallets').innerHTML = m.accounts.map((x,i) => '<button type="button" class="wallet090" '+qaBankStyle(x.brand)+' onclick="openWallet090('+i+')">'+qaLogo(x.brand)+'<span>'+e(x.name)+'</span><strong class="sensitive">'+rp(x.balance)+'</strong></button>').join('') || '<p class="small">No wallets yet.</p>';
+    obEl('obInvestments').innerHTML = m.investments.map((x, i) => row(x.name, x.platform + ' · ' + x.valuationDate, x.value, ('<button class="outline" data-invest090="'+e(x.id)+'">Details</button>') + ("<button class=\"outline\" onclick=\"liveValuation(" + (i) + ")\">Value</button>") + edit('investments', i))).join('') || '<p class="small">No investments yet.</p>';
+    obEl('obInvestments').querySelectorAll('[data-invest090]').forEach(button=>button.onclick=()=>openInvestment090(button.dataset.invest090));
     obEl('pocketCards').innerHTML = m.pockets.map((x, i) => ("<div class=\"card\"><span class=\"bubble\">" + (icon('pig')) + "</span><h2>" + (e(x.name)) + "</h2><div class=\"money sensitive\">" + (rp(x.balance)) + "</div><p class=\"small\">" + (rp(x.target)) + " target \u00B7 " + (e(x.date)) + " \u00B7 " + (rp(x.monthly)) + "/period</p><div class=\"progress\"><span style=\"width:" + (Math.max(0, Math.min(100, 100 * x.balance / x.target))) + "%\"></span></div><div class=\"live-actions\">" + (edit('pockets', i)) + "<button class=\"outline\" onclick=\"livePocket(" + (i) + ",'POCKET_ADD')\">Allocate</button><button class=\"outline\" onclick=\"livePocket(" + (i) + ",'POCKET_RELEASE')\">Release</button><button class=\"outline\" onclick=\"livePocket(" + (i) + ",'EXPENSE')\">Spend</button></div></div>")).join('') || '<p class="small">No pockets yet.</p>';
     obEl('ccList').innerHTML = m.cards.map((x, i) => ("<div class=\"card sectiongap\">" + (row(x.name, 'Due day ' + x.due + ' · target day 24', x.balance, edit('cards', i)).replace('<div class="asset-row">','<div class="asset-row">'+qaLogo(x.brand))) + (live.purchases.filter(p => p.card === x.id).map(p => row(p.name, (p.date || 'Opening') + ' · ' + (p.remaining ? 'Unpaid ' + rp(p.remaining) : 'Paid'), p.amount, p.remaining ? ("<button class=\"outline\" onclick=\"livePayCC(" + (live.purchases.indexOf(p)) + ")\">Pay</button>") : '')).join('')) + "</div>")).join('') || '<p class="small">No cards yet.</p>';
     obEl('billList').innerHTML = m.bills.map((b, i) => ({ b, i })).filter(({ b }) => qaBillActive(b, livePeriod)).map(({ b, i }) => row(b.name, qaBillDue(b, livePeriod) + ' · ' + (live.bills[b.id + '|' + livePeriod] ? 'Paid' : qaBillDue(b, livePeriod) < obState.connection.today ? 'Overdue' : 'Unpaid'), b.amount, edit('bills', i) + (live.bills[b.id + '|' + livePeriod] || livePeriod !== live.period.period_id ? '' : ("<button class=\"outline\" onclick=\"livePayBill(" + (i) + ")\">Pay</button>")))).join('') || '<p class="small">No bills yet.</p>';
@@ -497,10 +531,30 @@ obEl('liveDialog').addEventListener('cancel', ev => { if (liveBusy)
 function qaBillDue(b, period) { const [y, m] = period.split('-').map(Number), month = m - 1 - (Number(b.due) >= 25 ? 1 : 0), last = new Date(Date.UTC(y, month + 1, 0)).getUTCDate(); return new Date(Date.UTC(y, month, Math.min(last, Number(b.due)))).toISOString().slice(0, 10); }
 function qaBillActive(b, period) { const [y, m] = period.split('-').map(Number), start = new Date(Date.UTC(y, m - 2, 25)).toISOString().slice(0, 10), end = new Date(Date.UTC(y, m - 1, 24)).toISOString().slice(0, 10); return (!b.start || b.start <= end) && (!b.end || b.end >= start); }
 function qaPeriod(d) { const [y, m, n] = d.split('-').map(Number); return new Date(Date.UTC(y, m - 1 + (n >= 25 ? 1 : 0), 24)).toISOString().slice(0, 7); }
-function qaHistory() { const m = live.master, inv = m.investments; const node = obEl('obInvestments'); inv.forEach((x, i) => { const vals = (x.valuations || []), cap = x.capital === '' || x.capital == null ? null : Number(x.capital), gain = cap === null ? null : x.value - cap; const capRows = vals.filter(v => v.capital !== ''); const max = Math.max(1, ...vals.map(v => v.value), ...capRows.map(v => Number(v.capital))); const coords = (v, key) => [14 + 282 * vals.indexOf(v) / Math.max(1, vals.length - 1), 96 - 82 * Number(v[key]) / max]; const path = (rows, key) => rows.map((v, j) => (j ? 'L' : 'M') + coords(v, key).join(' ')).join(' '); const chart = vals.length > 1 ? ("<svg viewBox=\"0 0 310 110\" width=\"100%\" role=\"img\" aria-label=\"Investment value and capital history\"><path d=\"M14 14H296M14 55H296M14 96H296\" stroke=\"currentColor\" opacity=\".12\"/><path d=\"" + (path(vals, 'value')) + "\" stroke=\"#5b9b79\" fill=\"none\" stroke-width=\"2.5\"/><path d=\"" + (path(capRows, 'capital')) + "\" stroke=\"#b48b49\" fill=\"none\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/></svg><p class=\"small\">Green: market value \u00B7 Gold: recorded capital (where known)</p>") : ''; let hist = vals.map((v, j) => { const prev = vals[j - 1]; let growth = null; if (prev) {
-    const net = live.transactions.filter(t => t.type === 'INVEST' && t.to === x.accountId && (t.date > prev.date || t.date === prev.date && t.createdAt > prev.createdAt) && (t.date < v.date || t.date === v.date && t.createdAt <= v.createdAt)).reduce((s, t) => s + t.idr, 0);
-    growth = v.value - prev.value - net;
-} return ("<tr><td>" + (e(v.date)) + "</td><td>" + (rp(v.value)) + "</td><td>" + (growth === null ? '—' : rp(growth)) + "</td></tr>"); }).join(''); node.insertAdjacentHTML('beforeend', ("<details class=\"qa-details qa-invest\"><summary>" + (e(x.name)) + " \u00B7 Investment insights</summary><div class=\"qa-statgrid sensitive\"><div><span class=\"small\">Capital</span><strong>" + (cap === null ? 'Not entered' : rp(cap)) + "</strong></div><div><span class=\"small\">Gain / loss</span><strong>" + (gain === null ? '—' : rp(gain)) + " " + (cap > 0 ? '(' + ((gain / cap) * 100).toFixed(2) + '%)' : '') + "</strong></div></div>" + (chart) + "<p class=\"small\">Selected period contribution: " + (rp(liveSum(live.transactions.filter(t => t.type === 'INVEST' && t.to === x.accountId && t.period === livePeriod)))) + " \u00B7 " + (Number(x.target) > 0 ? 'Goal ' + Math.round(100 * x.value / Number(x.target)) + '%' : 'No goal set') + "</p><p class=\"small\">Last valuation: " + (e(x.valuationDate)) + " \u00B7 Update on day 24; market value may be stale. Growth excludes recorded contributions; withdrawals not supported.</p><div class=\"qa-table sensitive\"><table><thead><tr><th>Valuation</th><th>Value</th><th>Growth vs previous</th></tr></thead><tbody>" + (hist) + "</tbody></table></div></details>")); }); }
+let investmentDetail090='';
+function openInvestment090(id){
+ investmentDetail090=id;
+ render();
+ obEl('obInvestments').scrollIntoView({block:'start'});
+}
+function qaHistory(){
+ const host=obEl('obInvestments'),index=live.master.investments.findIndex(x=>x.id===investmentDetail090);
+ if(index<0)return;
+ const x=live.master.investments[index],capital=x.capital===''||x.capital==null?null:Number(x.capital);
+ const contributions=live.transactions.filter(t=>t.type==='INVEST'&&t.to===x.accountId).sort((a,b)=>b.date.localeCompare(a.date)||time082(b)-time082(a));
+ const valuations=(x.valuations||[]).slice().reverse();
+ host.innerHTML='<button type="button" class="outline" onclick="openInvestment090(\'\')">‹ All investments</button>'+
+  '<div class="row"><h3>'+e(x.name)+'</h3><button class="outline" onclick="liveValuation('+index+')">Update valuation</button></div>'+
+  '<dl class="sync090-metrics">'+[['Current value',rp(x.value)],['Invested capital',capital===null?'Unknown':rp(capital)],
+   ['Unrealized gain or loss',capital===null?'Unknown':rp(x.value-capital)],['Last valuation',x.valuationDate||'None']].map(([label,value])=>
+   '<div><dt>'+e(label)+'</dt><dd class="sensitive">'+e(value)+'</dd></div>').join('')+'</dl>'+
+  '<h4>Contributions</h4><p class="small sensitive">'+rp(liveSum(contributions))+' recorded across '+contributions.length+' transactions</p>'+
+  liveTxRows(contributions)+'<h4>Valuation history</h4>'+
+  (valuations.length?'<div class="qa-table sensitive"><table><thead><tr><th>Date</th><th>Market value</th><th>Capital</th></tr></thead><tbody>'+
+    valuations.map(v=>'<tr><td>'+e(v.date)+'</td><td>'+rp(v.value)+'</td><td>'+(v.capital===''?'—':rp(v.capital))+'</td></tr>').join('')+
+    '</tbody></table></div>':'<p class="small">No valuations recorded.</p>');
+}
+
 let qaTagFilter = '';
 function qaTagDetail() { const el = obEl('qaTagBreakdown'); if (!el)
     return; const t = live.tags.find(x => x.id === qaTagFilter); if (!t) {
@@ -531,7 +585,24 @@ function qaPickCategory(id) { qaCatSelected = id; qaSubSelected = ''; qaTrends()
 function qaPickSub(id) { qaSubSelected = id; qaTrends(); }
 function qaPickContext(id) { qaContextSelected = id; qaTrends(); }
 function qaBars(rows, click = '', max = null) { const scale = Math.max(1, max || 0, ...rows.map(r => r.amount)); return '<div class="qa-bars">' + (rows.length ? rows.map((r, i) => { const tag = click ? 'button' : 'div', event = click ? (" type=\"button\" data-drill=\"" + (e(r.id)) + "\" data-handler=\"" + (click) + "\"") : ''; return ("<" + (tag) + " class=\"qa-barline sensitive\"" + (event) + "><div class=\"row\"><strong>" + (e(r.name)) + "</strong><span>" + (rp(r.amount)) + (click ? ' ›' : '') + "</span></div><div class=\"progress\"><span style=\"background:" + (['#a4ce55', '#82c9ad', '#bca4e9', '#efbe88', '#8ab7d8'][i % 5]) + ";width:" + (Math.max(0, 100 * r.amount / scale)) + "%\"></span></div></" + (tag) + ">"); }).join('') : '<p class="small">No records in this period.</p>') + '</div>'; }
-function qaTrend(tx, fn) { const [y, m] = livePeriod.split('-').map(Number), ps = Array.from({ length: 6 }, (_, i) => new Date(Date.UTC(y, m - 6 + i, 24)).toISOString().slice(0, 7)), rs = ps.map(p => ({ name: qaMonthName(p, true), amount: liveSum(tx.filter(t => t.period === p && fn(t))) })), max = Math.max(1, ...rs.map(r => r.amount)); return '<div class="qa-trend-bars sensitive">' + rs.map(r => ("<div class=\"row\"><span class=\"small\">" + (e(r.name)) + "</span><div class=\"progress\"><span style=\"width:" + (100 * r.amount / max) + "%\"></span></div><strong style=\"font-size:12px\">" + (rp(r.amount)) + "</strong></div>")).join('') + '</div><p class="small">Six periods through the selected month; zero means no recorded spending.</p>'; }
+function qaTrend(tx,fn,budgetCategory=''){
+ const periods=new Set([livePeriod,...live.transactions.map(t=>t.period),...(live.categoryBudgets083||[]).map(b=>b.period)]);
+ const ordered=[...periods].filter(p=>/^\d{4}-\d{2}$/.test(p)).sort();
+ const totals=new Map(),income=new Map(),budgets=new Map();
+ for(const t of tx)if(fn(t))totals.set(t.period,(totals.get(t.period)||0)+t.idr);
+ for(const t of live.transactions)if(t.type==='INCOME'&&!t.project)income.set(t.period,(income.get(t.period)||0)+t.idr);
+ for(const b of live.categoryBudgets083||[])if(b.category===budgetCategory)budgets.set(b.period,b);
+ const rows=ordered.map(period=>({period,amount:totals.get(period)||0,
+  budget:budgetAmount083(budgets.get(period)||budgets.get('DEFAULT'),income.get(period)||0)}));
+ const scale=rows.reduce((max,r)=>Math.max(max,r.amount,r.budget||0),1);
+ return '<div class="trend090 sensitive" tabindex="0" aria-label="Monthly amounts by financial period">'+rows.map(r=>{
+  const label=qaMonthName(r.period,true)+' · '+rp(r.amount)+(r.budget===null?'':' · Budget '+rp(r.budget));
+  return '<div class="trend090-col" title="'+e(label)+'"><div class="trend090-plot" role="img" aria-label="'+e(label)+'">'+
+   '<span style="height:'+100*r.amount/scale+'%"></span>'+(r.budget===null?'':'<i style="bottom:'+100*r.budget/scale+'%"></i>')+
+   '</div><small>'+e(qaMonthName(r.period,true))+'</small></div>';
+ }).join('')+'</div>'+(budgetCategory?'<p class="small">Horizontal marks show category budgets where set.</p>':'');
+}
+
 qaTrends = function () {
     const el = obEl('qaTrends');
     if (!el || !live)
@@ -551,7 +622,7 @@ qaTrends = function () {
             const unspecified = liveSum(tx.filter(t => t.category === selected.id));
             if (unspecified)
                 children.push({ id: '', name: 'No subcategory', amount: unspecified });
-            html = '<button class="outline" data-back="category">← All categories</button>' + head(e(selected.name) + (sub ? ' / ' + e(sub.name) : ''), 'Selected period: ' + rp(liveSum(tx.filter(match)))) + (children.length ? '<h3>Subcategories</h3>' + qaBars(children, 'sub', liveSum(tx.filter(t => ids(selected).includes(t.category)))) : '') + '<div class="qa-drill"><h3>' + e(sub?.name || selected.name) + ' · 6-period trend</h3>' + qaTrend(all, match) + '</div>';
+            html = '<button class="outline" data-back="category">← All categories</button>' + head(e(selected.name) + (sub ? ' / ' + e(sub.name) : ''), 'Selected period: ' + rp(liveSum(tx.filter(match)))) + (children.length ? '<h3>Subcategories</h3>' + qaBars(children, 'sub', liveSum(tx.filter(t => ids(selected).includes(t.category)))) : '') + '<div class="qa-drill"><h3>' + e(sub?.name || selected.name) + ' · Monthly spending</h3>' + qaTrend(all, match) + '</div>';
         }
     }
     else if (qaInsightMode === 'context') {
@@ -561,7 +632,7 @@ qaTrends = function () {
         }
         else {
             const matched = tx.filter(t => t.tags.includes(selected.id));
-            html = '<button class="outline" data-back="context">← All contexts</button>' + head(e(selected.name), rp(liveSum(matched))) + qaBars(rootRows(matched).filter(x => x.amount > 0), '', liveSum(matched)) + '<div class="qa-drill"><h3>6-period trend</h3>' + qaTrend(all, t => t.tags.includes(selected.id)) + '</div>';
+            html = '<button class="outline" data-back="context">← All contexts</button>' + head(e(selected.name), rp(liveSum(matched))) + qaBars(rootRows(matched).filter(x => x.amount > 0), '', liveSum(matched)) + '<div class="qa-drill"><h3>Monthly spending</h3>' + qaTrend(all, t => t.tags.includes(selected.id)) + '</div>';
         }
     }
     else if (qaInsightMode === 'budget') {
@@ -649,8 +720,8 @@ function canonicalSig084(sig,idx,len){try{const a=JSON.parse(sig);if(!Array.isAr
 function snapshotValid084(x){const d=x?.live,m=d?.master;return !!(x?.setup?.completed&&x.setup.connection&&x.setup.draft&&m&&['accounts','cards','pockets','bills','investments','projects'].every(k=>Array.isArray(m[k]))&&['transactions','categories','tags'].every(k=>Array.isArray(d[k]))&&d.period?.period_id&&Array.isArray(d.closedPeriods));}
 function clock084(at){return new Date(at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}
 function fresh084(at,day,now=Date.now()){const mins=Number(prefs08.interval)||30;return Number.isFinite(at)&&at>0&&now>=at&&now-at<Math.min(30,mins)*60000&&day===localToday07();}
-function checkpoint084(setup,d,at,ids=[]){if(!storage07||!snapshotValid084({setup,live:d}))return false;try{const snap=copy07(d);snap.master.projects.forEach(p=>p.cover='');const a=new Set([...ackSet084,...ids]);const keep=[...a].filter(id=>localStorage.getItem(key07+'q:'+id)!==null);const raw=JSON.stringify({setup,live:snap,at:clock084(at),verifiedAt084:at,acked084:keep});localStorage.setItem(key07+'snapshot',raw);ackSet084=new Set(keep);return true;}catch(err){error07='Server replied, but local checkpoint failed. Previous snapshot and queue retained. Export the queue before changing browser data.';return false;}}
-function cleanupAck084(){let ok=true;for(const id of ackSet084){try{localStorage.removeItem(key07+'q:'+id);}catch(_){ok=false;}}if(!ok)error07='Server changes confirmed; local queue cleanup failed. Export queue and retry. Do not clear browser data.';return ok;}
+function checkpoint084(setup,d,at,ids=[]){if(!storage07||!snapshotValid084({setup,live:d}))return false;try{const snap=copy07(d);snap.master.projects.forEach(p=>p.cover='');const a=new Set([...ackSet084,...ids]);const keep=[...a].filter(id=>localStorage.getItem(key07+'q:'+id)!==null);const raw=JSON.stringify({setup,live:snap,at:clock084(at),verifiedAt084:at,acked084:keep});localStorage.setItem(key07+'snapshot',raw);check07(localStorage.getItem(key07+'snapshot')===raw,'Snapshot storage could not be verified.');ackSet084=new Set(keep);return true;}catch(err){error07='Server replied, but local checkpoint failed. Previous snapshot and queue retained. Export the queue before changing browser data.';return false;}}
+function cleanupAck084(){let ok=true;for(const id of ackSet084){try{localStorage.removeItem(key07+'q:'+id);localStorage.removeItem(txAttemptKey085(id));}catch(_){ok=false;}}if(!ok)error07='Server changes confirmed; local queue cleanup failed. Export queue and retry. Do not clear browser data.';return ok;}
 
 const copy07=x=>JSON.parse(JSON.stringify(x));
 function today07(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
@@ -671,7 +742,7 @@ function apply07(d,p){
  if(project)check07(pr&&pr.status!=='COMPLETED'&&kind==='EXPENSE','Choose an open project.');
  if(p.currency&&p.currency!=='IDR')check07(pr&&pr.type==='TRAVEL'&&kind==='EXPENSE','Foreign currency only for travel.');
  if(historical&&project&&kind==='EXPENSE'){check07(!p.account&&!p.pocket&&!p.bill&&!p.purchase,'Budget-only project record must not affect wallets or pockets.');}else if(historical&&['TRANSFER','POCKET_ADD','POCKET_RELEASE'].includes(kind)){check07(acc&&date<=d.starting,'Historical allocation must be on or before the Financial Starting Point.');}else if(historical&&kind==='INVEST'){const v=m.investments.find(x=>x.accountId===p.to);check07(acc&&v&&v.valuationDate&&date<=String(v.valuationDate)&&!p.pocket&&!project&&!p.bill&&!p.purchase&&!p.category,'Choose source wallet, investment and a date on or before its valuation; both positions must already include the purchase.');}else if(historical)check07(['EXPENSE','INCOME'].includes(kind)&&!p.account&&!p.pocket&&date<=d.starting,'Historical record must be on or before starting date.');
- else check07(acc&&date>=String(acc.date||'')||kind==='EXPENSE'&&card,'Choose a valid payment account and date.');
+ else {const payment=acc||(kind==='EXPENSE'?card:null);check07(payment&&date>=String(payment.date||''),'Choose a valid payment account and date on or after opening.');}
  if(p.pocket)check07(pocket&&pocket.accountId&&(acc?.id===pocket.accountId||card)&&(!pr||pr.pocket===pocket.id),'Choose the linked pocket wallet.');
  const tags=p.tags||[];check07(tags.every(id=>d.tags.some(t=>t.id===id&&t.active!==false)),'Choose active context.');
  if(kind==='EXPENSE'||kind==='BILL'){if(!historical){if(card){card.balance+=n;d.purchases.push({id:p.id,card:card.id,amount:n,name:p.name,date,project,remaining:n});}else{check07(acc,'Choose a wallet.');acc.balance-=n;}}if(pocket)pocket.balance-=n;if(kind==='BILL'){const b=m.bills.find(x=>x.id===p.bill);check07(b&&!d.bills[p.bill+'|'+period]&&qaBillActive(b,period)&&date>=String(b.start||'')&&(!b.end||date<=b.end),'Bill not active or already paid.');d.bills[p.bill+'|'+period]=p.id;}}
@@ -688,10 +759,263 @@ function rebuild07(){if(!base07)return;let d=copy07(base07);for(const q of queue
 liveAccept=function(d){base07=copy07(d);setup07=obState;ready07=true;storeBase07();rebuild07();};
 function bootDisplay07(result){setup07=result.setup;obState=result.setup;obState.completed=true;obState.connection.today=localToday07();obDraft=copy07(obState.draft);obApplyTheme();obEl('obGate').hidden=true;document.body.classList.remove('onboarding-open');liveAccept(result.live);}
 const rawCall07=obCall;
+// Phase 1 shares dispatch admission and destructive queue changes across tabs.
+// The lock is held only for local state transitions and RPC initiation.
+const txRecoveryKey085=key07+'txRecovery085',txLockName085=key07+'transaction-recovery';
+const txAttemptKey085=id=>key07+'attempt085:'+id;
+function txLock085(action,fail,required=true){
+ try{
+  const locks=navigator.locks;
+  if(!locks){
+   if(required)fail({message:'Safe transaction coordination is unavailable. Use a supported secure browser; the transaction is retained.'});
+   else action();
+   return;
+  }
+  locks.request(txLockName085,{ifAvailable:true},lock=>{
+   if(!lock){fail({message:'Another tab is updating transaction recovery. Try again.'});return;}
+   action();
+  }).catch(err=>fail({message:'Transaction coordination failed. Retry in this window or a supported secure browser. '+(err?.message||'')}));
+ }catch(err){fail({message:'Transaction coordination or storage is unavailable. Retry without clearing website data. '+(err?.message||'')});}
+}
+function txRecovery085(){
+ const raw=localStorage.getItem(txRecoveryKey085);
+ if(raw===null)return null;
+ const p=JSON.parse(raw);
+ if(!p||!/^m_[a-z0-9]{16,64}$/.test(p.id))throw new Error('Unreadable transaction recovery record. Preserve it for review.');
+ return {raw,p};
+}
+function txRecoveryControls085(){
+ const el=obEl('txRecoveryControls085');
+ if(!el)return;
+ const list=obEl('txRejectedList086');
+ try{
+  el.hidden=!txRecovery085();
+  const selected=list.value,records=recoveryArchives086();
+  archivedCount090=records.length;
+  list.replaceChildren(...records.map(([key,r])=>new Option(
+   (r.kind==='queued'?'Queue: ':'Draft: ')+(r.p?.name||r.p?.date||r.p?.id||r.item?.qid)+' · '+(r.receipt.message||'Rejected'),key)));
+  if(records.some(([key])=>key===selected))list.value=selected;
+  list.parentElement.hidden=!records.length;
+ }catch(_){el.hidden=false;}
+
+}
+function txRecoveryError085(message,canRetry=false){
+ liveBusy=false;
+ if(!obEl('liveDialog').open){showToast(message);return;}
+ liveError({message});
+ if(canRetry){
+  const retry=document.createElement('button');
+  retry.type='button';retry.className='outline';retry.textContent='Retry original';
+  retry.onclick=()=>{if(!recoveryOwner086&&!liveBusy)recoverTx085(null,true);};
+  obEl('liveError').append(' ',retry);
+ }
+}
+function txRpc085(method,p,ok,fail,progress){
+ onlineWrite07++;status07();
+ let waiting=true;
+ const finish=(callback,result)=>{
+  if(!waiting)return;
+  waiting=false;clearTimeout(timer);clearTimeout(slow);onlineWrite07--;callback(result);status07();
+ };
+ const timer=setTimeout(()=>finish(fail,{message:'No transaction response after 45 seconds.'}),45000);
+ const slow=progress?setTimeout(progress,8000):null;
+ try{rawCall07(method,p,result=>finish(ok,result),err=>finish(fail,err));}
+ catch(err){if(waiting)finish(fail,err);else throw err;}
+}
+function txViewMatches085(p,d){
+ if(p.void===true)return !d.transactions.some(t=>t.id===p.id||t.id===p.replaces);
+ const t=d.transactions.find(t=>t.id===p.id);
+ const tags=x=>JSON.stringify([...new Set((x.tags||[]).map(String))].sort());
+ return !!t&&t.period===period07(p.date)&&
+  ['date','type','account','to','project','category','pocket','bill','purchase','replaces'].every(k=>String(t[k]||'')===String(p[k]||''))&&
+  t.currency===(p.currency||'IDR')&&Number(t.amount)===Number(p.amount)&&
+  Number(t.rate)===(t.currency==='IDR'?1:Number(p.rate))&&t.historical===(p.historical===true)&&
+  (!p.name||t.name===String(p.name).trim())&&tags(t)===tags(p);
+}
+let recoveryOwner086=null, recoveryProtocol086=false;
+const recoveryArchive086=key07+'rejected086:';
+let archivedCount090=0;
+const recoveryHold086=key07+'review086:';
+function txPersist086(key,value){
+ const raw=JSON.stringify(value);
+ localStorage.setItem(key,raw);
+ check07(localStorage.getItem(key)===raw,'Recovery storage could not be verified. Keep the original intent and retry when storage is available.');
+}
+function recoveryArchives086(){
+ const records=[];
+ for(let i=0;i<localStorage.length;i++){
+  const key=localStorage.key(i);
+  if(key?.startsWith(recoveryArchive086))records.push([key,JSON.parse(localStorage.getItem(key))]);
+ }
+ return records;
+}
+function ensureRecovery086(start,fail){
+ if(recoveryProtocol086){start();return;}
+ txRpc085('monoRecoveryCapabilities086',null,r=>{
+  if(r?.recovery!==86){fail({message:'This server does not support transaction recovery. Refresh after updating the matched frontend and backend.'});return;}
+  recoveryProtocol086=true;start();
+ },err=>fail({message:'Could not verify server recovery support. Refresh or retry when online. '+(err?.message||'')}));
+}
+function recoverTx085(draft,retry=false){
+ if(recoveryOwner086)return;
+ const dialog=obEl('liveDialog'),editor=dialog.open?liveEditor086:null;
+ if(onlineWrite07||onlineRead084||syncing07||bootInFlight083||!ready07){
+  txRecoveryError085('Wait for the current operation before checking this transaction.');return;
+ }
+ const owner={editor,phase:'Checking outcome'};
+ recoveryOwner086=owner;liveBusy=true;
+ const sameEditor=()=>editor!==null&&dialog.open&&editor===liveEditor086;
+ const finish=()=>{
+  if(recoveryOwner086!==owner)return false;
+  recoveryOwner086=null;status07();
+  if(liveEditor086===editor||editor===null&&!dialog.open)liveBusy=false;
+  return true;
+ };
+ const feedback=(message,canRetry=false)=>{
+  if(!finish())return;
+  if(sameEditor())txRecoveryError085(message,canRetry);
+  else showToast(message);
+ };
+ const fail=err=>feedback(err?.message||'Transaction recovery is unavailable.');
+ const progress=message=>{
+  if(recoveryOwner086!==owner)return;
+  if(sameEditor()){
+   const el=obEl('liveError');el.textContent=message;el.hidden=false;
+  }else showToast(message);
+ };
+ const uncertain=err=>feedback('Transaction outcome uncertain. '+(err?.message||'Connection lost.')+
+  ' Use Check transaction outcome before changing or retrying it.');
+ if(!recoveryProtocol086)progress('Checking transaction recovery support…');
+ ensureRecovery086(()=>txLock085(()=>{
+  if(onlineWrite07||onlineRead084||syncing07||bootInFlight083||!ready07)throw new Error('Wait for the current operation before checking this transaction.');
+  let record=txRecovery085();
+  const previous=!!record;
+  if(!record){
+   if(!draft){finish();txRecoveryControls085();return;}
+   const q=queue07();
+   if(q.length||queueFault084)throw new Error('Connection or local changes are being reconciled. Finish sync first, then retry.');
+   if(storageScope07==='MONO_'+'STORAGE_SCOPE_07')throw new Error('Transaction recovery storage is unavailable.');
+   txPersist086(txRecoveryKey085,draft);
+   record=txRecovery085();
+   try{txPersist086(txRecoveryKey085+':at',{id:record.p.id,at:Date.now()});}catch(_){}
+   txRecoveryControls085();
+  }
+  const send=()=>{
+   owner.phase='Submitting';
+   progress('Transaction submitted. Waiting for confirmation…');
+   txRpc085('monoSaveRecovery086',{...record.p,recovery085:true},receipt=>complete(receipt,false),uncertain,
+    ()=>progress('Still waiting for confirmation. This transaction may already have posted.'));
+  };
+  const complete=(receipt,checked)=>{
+   if(recoveryOwner086!==owner)return;
+   txLock085(()=>{
+    if(txRecovery085()?.raw!==record.raw){
+     feedback('Transaction recovery changed in another tab. Refresh before editing.');return;
+    }
+    const p=record.p;
+    if(receipt?.id!==p.id){uncertain({message:'Unverified server response.'});return;}
+    if(receipt.state==='missing'){
+     if(checked&&retry){send();return;}
+     feedback('The request has no recorded outcome yet. It may still arrive. You can check again or retry the original request.',true);
+     return;
+    }
+    if(receipt.state==='conflict'){feedback(receipt.message||'Request identity conflict. Preserve this operation for review.');return;}
+    if(receipt.state==='confirmed'||receipt.state==='superseded'){
+     const d=receipt.live;
+     if(!snapshotValid084({setup:setup07,live:d})||receipt.state==='confirmed'&&!txViewMatches085(p,d)){
+      uncertain({message:'Could not verify the effective transaction.'});return;
+     }
+     const at=Date.now();
+     if(!checkpoint084(setup07,d,at)){uncertain({message:'Could not store the verified result on this device.'});return;}
+     base07=copy07(d);verifiedAt084=at;liveEpoch++;rebuild07();
+    }else if(receipt.state==='rejected'){
+     const key=recoveryArchive086+p.id;
+     const existing=JSON.parse(localStorage.getItem(key)||'null');
+     if(!existing){
+      const draftId=sameEditor()&&liveRequest===p.id?liveId():undefined;
+      txPersist086(key,{kind:'direct',p,receipt,draftId});
+     }
+     if(sameEditor()&&liveRequest===p.id)liveRequest=JSON.parse(localStorage.getItem(key)).draftId||liveId();
+    }else{uncertain({message:'Unverified server response.'});return;}
+    localStorage.removeItem(txRecoveryKey085);
+    try{localStorage.removeItem(txRecoveryKey085+':at');}catch(_){}
+    txRecoveryControls085();
+    if(receipt.state==='rejected'){
+     feedback(receipt.message||'Transaction rejected. Review the rejected draft before trying again.');
+     return;
+    }
+    const sameDraft=draft&&JSON.stringify(draft)===record.raw;
+    if(sameEditor()&&(!sameDraft||receipt.state==='superseded')){
+     const message=receipt.state==='superseded'?'The original request posted, but the effective transaction has changed. Reopen it to review.':
+      'The original request is confirmed. This draft was not submitted. Reopen the confirmed transaction before making another change.';
+     if(liveRequest===p.id||p.replaces&&liveEdit===p.replaces)staleEditor086=editor;
+     feedback(message);
+     return;
+    }
+    if(!finish())return;
+    if(sameEditor())dialog.close();
+    showToast(receipt.state==='confirmed'?'Saved to Google Sheets':'The original request posted. Review the current transaction.');
+   },uncertain);
+  };
+  if(previous)txRpc085('monoCheckTxRecovery085',{p:record.p},r=>complete(r,true),uncertain);
+  else send();
+ },fail),fail);
+}
+function reviewRejected086(dismiss,key=obEl('txRejectedList086').value){
+ if(liveBusy||recoveryOwner086)return;
+ txLock085(()=>{
+  if(!key.startsWith(recoveryArchive086))return;
+  const raw=localStorage.getItem(key);
+  if(raw===null){txRecoveryControls085();return;}
+  const rejected=JSON.parse(raw);
+  check07(rejected.receipt?.state==='rejected','The rejection could not be verified. Preserve the record.');
+  if(dismiss){
+   if(confirm('Dismiss this definitively rejected intent? No posted transaction will be changed.')){
+    localStorage.removeItem(key);txRecoveryControls085();status07();
+   }
+   return;
+  }
+  const p=rejected.p;
+  check07(rejected.kind==='direct','This queue rejection is retained as evidence. Review its details before creating any new transaction.');
+  check07(!txRecovery085(),'Check the unresolved transaction outcome first.');
+  check07(!p.replaces||live?.transactions.some(t=>t.id===p.replaces),'The original transaction changed. Review Activity before opening a new correction.');
+  check07(!rejected.draftId||!live?.transactions.some(t=>t.id===rejected.draftId),
+   'The corrected draft already posted. Review Activity.');
+  check07(!rejected.draftId||!localStorage.getItem(recoveryArchive086+rejected.draftId),
+   'The corrected draft also has a rejection. Open its newer rejection record.');
+  rejected.draftId=rejected.draftId||liveId();
+  txPersist086(key,rejected);
+  liveTxOpen({...p,id:p.replaces||''});
+  liveRequest=rejected.draftId;
+  liveError({message:rejected.receipt.message||'The original request was rejected. Review this draft before saving.'});
+ },err=>showToast(err.message));
+}
+function initTxRecovery085(){
+ const controls=document.createElement('span');
+ controls.id='txRecoveryControls085';
+ for(const [text,retry] of [['Check transaction outcome',false],['Retry original after checking',true]]){
+  const button=document.createElement('button');
+  button.type='button';button.className='outline';button.textContent=text;
+  button.onclick=()=>{if(!liveBusy)recoverTx085(null,retry);};
+  controls.append(button);
+ }
+ const rejected=document.createElement('span'),list=document.createElement('select');
+ list.id='txRejectedList086';list.setAttribute('aria-label','Rejected transaction intents');
+ rejected.append(list);
+ for(const [text,dismiss] of [['Open rejected draft',false],['Dismiss rejected intent',true]]){
+  const button=document.createElement('button');
+  button.type='button';button.className='outline';button.textContent=text;
+  button.onclick=()=>reviewRejected086(dismiss);
+  rejected.append(button);
+ }
+ obEl('syncNow07').after(controls,rejected);txRecoveryControls085();
+ window.addEventListener('storage',e=>{if(e.key===txRecoveryKey085||e.key?.startsWith(recoveryArchive086)||e.key===null){txRecoveryControls085();status07();}});
+}
+
 function sync07(force){if(syncing07||onlineWrite07||liveBusy||mmBusy||pdBusy||!ready07)return;const q=queue07();if(!q.length&&!force)return;if(rejected07){status07();return;}syncing07=true;error07='';status07();const ticket=++syncTicket07;const timeout=setTimeout(()=>{if(ticket!==syncTicket07)return;syncTicket07++;syncing07=false;error07='Sync timed out. Queue retained; retry safely.';status07();},60000);rawCall07('monoBatch07',{items:q.slice(0,25).map(x=>x.p)},r=>{if(ticket!==syncTicket07)return;clearTimeout(timeout);syncing07=false;lastSync07=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});base07=copy07(r.live);if(r.today)obState.connection.today=r.today;storeBase07();for(const id of r.acked||[])localStorage.removeItem(key07+'q:'+id);rejected07=r.failed?.id||'';error07=r.failed?'Not synced: '+r.failed.message:'';rebuild07();},err=>{if(ticket!==syncTicket07)return;clearTimeout(timeout);syncing07=false;error07='Sync failed. Local transactions retained. '+(err.message||'Retry when connected.');status07();});}
 function discard07(){if(!rejected07||syncing07||!confirm('Discard only the rejected local transaction? Other pending records are retained.'))return;localStorage.removeItem(key07+'q:'+rejected07);rejected07='';error07='';rebuild07();sync07(true);}
 // Avoid changing master data while there are unsynced transactions or an in-flight refresh.
-obCall=function(method,args,ok,fail){const mut=/^mono(Add|Edit|Save|Config|Context|Category|Cover|Valuation|Starting|Reset|Budget|ProjectPlan)/.test(method);const q=queue07();if(bootInFlight083||syncing07||onlineWrite07||onlineRead084||(mut&&(!ready07||q.length||queueFault084))||(method==='monoReadLive'&&(q.length||queueFault084))){fail({message:'Connection or local changes are being reconciled. Finish sync first, then retry.'});return;}if(mut)onlineWrite07++;else onlineRead084++;let settled=false;const release=()=>{if(settled)return false;settled=true;if(mut)onlineWrite07--;else onlineRead084--;return true;};try{rawCall07(method,args,r=>{if(release())ok(r);},err=>{if(release())fail(err);});}catch(err){if(release())fail(err);else throw err;}};
+obCall=function(method,args,ok,fail){const mut=/^mono(Add|Edit|Save|Config|Context|Category|Cover|Valuation|Starting|Reset|Budget|ProjectPlan)/.test(method);const q=queue07();if(mut){try{if(txRecovery085())throw new Error('Check the unresolved transaction outcome before making another change.');}catch(err){fail(err);return;}}if(bootInFlight083||syncing07||onlineWrite07||onlineRead084||(mut&&(!ready07||q.length||queueFault084))||(method==='monoReadLive'&&(q.length||queueFault084))){fail({message:'Connection or local changes are being reconciled. Finish sync first, then retry.'});return;}if(mut)onlineWrite07++;else onlineRead084++;let settled=false;const release=()=>{if(settled)return false;settled=true;if(mut)onlineWrite07--;else onlineRead084--;return true;};try{rawCall07(method,args,r=>{if(release())ok(r);},err=>{if(release())fail(err);});}catch(err){if(release())fail(err);else throw err;}};
 const sendOriginal07=liveSend;
 liveSend=function(method,p){if(method!=='monoSaveLive'||p.replaces||p.void||!storage07){sendOriginal07(method,p);return;}if(rejected07){liveError({message:'Review rejected pending transaction in sync status first.'});return;}try{apply07(copy07(live),p);localStorage.setItem(key07+'q:'+p.id,JSON.stringify({at:Date.now(),p}));if(p.type==='EXPENSE'&&!p.project&&live.master.accounts.some(a=>a.id===p.account)){try{localStorage.setItem(key07+'lastWallet',p.account);}catch(_){}}}catch(err){liveError({message:err.message||'Local save failed; no transaction was confirmed.'});return;}
  liveBusy=false;obEl('liveDialog').close();rebuild07();showToast('Saved locally · pending sync');if(addAnother07){addAnother07=false;liveTxOpen({type:p.type,project:p.project||'',account:p.account||''});}};
@@ -708,7 +1032,39 @@ obLoad=function(){window.monoBootStarted061=true;storage07=testStorage07();const
  const ticket=++bootTicket061;clearTimeout(bootTimer061);bootTimer061=setTimeout(()=>{if(ticket!==bootTicket061)return;if(base07){error07='Connection timed out. Cached view; pending records retained.';ready07=true;status07();}else bootFail061(ticket,{message:'Connection timed out. Retry.'});},60000);
  rawCall07('monoBoot082',null,r=>{if(ticket!==bootTicket061)return;clearTimeout(bootTimer061);lastSync07=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});bootDisplay07(r);if(queue07().length)due08();},err=>{if(ticket!==bootTicket061)return;clearTimeout(bootTimer061);if(base07){error07=err.message||'Offline. Local queue retained.';ready07=true;status07();}else bootFail061(ticket,err);});};
 checkMonoConnection=()=>manualSync07();
-window.addEventListener('storage',ev=>{if(ev.key&&ev.key.indexOf(key07+'q:')===0&&base07&&!syncing07)rebuild07();});
+function adoptCheckpoint090(){
+ if(!base07||syncing07||onlineWrite07||onlineRead084||bootInFlight083)return;
+ const snapshot=cached07(),at=Number(snapshot?.verifiedAt084);
+ if(!snapshotValid084(snapshot)||!Number.isFinite(at)||at<verifiedAt084)return;
+ const ids=Array.isArray(snapshot.acked084)?snapshot.acked084.filter(id=>typeof id==='string'):[];
+ if(at===verifiedAt084&&!ids.some(id=>!ackSet084.has(id)))return;
+ base07=copy07(snapshot.live);setup07=snapshot.setup;verifiedAt084=at;
+ ackSet084=new Set(ids);
+ if(rejected07&&!queue07().some(item=>item.qid===rejected07))rejected07='';
+}
+window.addEventListener('storage',ev=>{
+ if(ev.key===key07+'prefs08'){
+  clearTimeout(smartTimer090);smartTimer090=null;readPref08();
+  const control=obEl('interval08');if(control)control.value=prefs08.smartSync090===true?'smart':String(prefs08.interval);
+  if(ready07){render();status07();due08();}
+  return;
+ }
+ if(ev.key===key07+'confirmedSync090'){lastSync07=Number(ev.newValue)>0?clock084(Number(ev.newValue)):'';status07();return;}
+ if(ev.key===null||ev.key===key07+'snapshot'||ev.key?.startsWith(key07+'q:')){
+  if(base07&&!syncing07){adoptCheckpoint090();rebuild07();scheduleSmart090();}
+ }
+});
+function confirmedSyncLabel090(){
+ try{const at=Number(localStorage.getItem(key07+'confirmedSync090'));return at>0?clock084(at):'';}catch(_){return '';}
+}
+function refreshRemove090(){
+ if(!obEl('liveDialog').open||!liveEdit)return;
+ const tx=live?.transactions.find(t=>t.id===liveEdit),remove=obEl('liveFields').querySelector('[onclick="liveVoid()"]');
+ if(remove)remove.disabled=!tx||!!tx.pending&&!ordinary083(tx);
+ const hint=obEl('liveFields').querySelector('[data-pending-edit]');
+ if(hint)hint.hidden=!tx?.pending;
+}
+
 // v0.7.1 Category Manager — uses existing modal and sync guard.
 let cmKind071='EXPENSE',cmFilter071='',cmShowArchived071=false;
 const cmGroups071=[['NEEDS','Essential needs'],['LIFESTYLE','Lifestyle'],['GIVING','Social & giving'],['UNCLASSIFIED','Other']];
@@ -736,11 +1092,11 @@ qaCategoryList=function(){if(page==='settings')cmRender071();};
 const cmOldConfig071=liveConfig;liveConfig=function(type){if(type==='category'){cmEdit071();return;}cmOldConfig071(type);};
 // MONO v0.8.3 — preserve the v0.7 queue namespace and database.
 const t08=(en,id)=>prefs08.lang==='id'?id:en;
-const defaultPrefs08={quickActions:['transfer','bills','pockets','projects'],lang:'en',interval:30,order:['overview','quick','wallets','savings','activity','spending','projects','bills','pockets','wealth'],hidden:['pockets','wealth'],compact:[]};
+const defaultPrefs08={quickActions:['transfer','bills','pockets','projects'],lang:'en',interval:30,smartSync090:false,order:['overview','quick','wallets','savings','activity','spending','projects','bills','pockets','wealth'],hidden:['pockets','wealth'],compact:[]};
 let prefs08=copy07(defaultPrefs08),lastAt08=0,undo08='',syncDrain08=false;
 function readPref08(){try{const p=JSON.parse(localStorage.getItem(key07+'prefs08')||'null');if(p)prefs08={...defaultPrefs08,...p};lastAt08=Number(localStorage.getItem(key07+'lastAt08')||0);}catch(_){} }
 function writePref08(){try{localStorage.setItem(key07+'prefs08',JSON.stringify(prefs08));}catch(_){showToast('Preferences could not be persisted on this device.');}}
-queue07=function(){queueFault084='';if(storageScope07==='MONO_'+'STORAGE_SCOPE_07')return [];const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(key07+'q:'))continue;const keyId=k.slice((key07+'q:').length);if(ackSet084.has(keyId))continue;try{const x=JSON.parse(localStorage.getItem(k)),qid=x?.qid||x?.p?.id,method=x?.method||'monoSaveLive';if(!x?.p||typeof x.p!=='object'||typeof qid!=='string'||qid!==keyId||!Number.isFinite(x.at))throw Error('Invalid queue record');out.push({...x,p:{...x.p,...(method==='monoSaveLive'&&!x.p.recordedAt?{recordedAt:new Date(x.at).toISOString()}: {})},qid,method});}catch(_){queueFault084='Unreadable local queue record. Export pending queue; do not clear browser data.';}}}catch(_){queueFault084='Local queue storage is unavailable. Export pending queue if possible; do not clear browser data.';}if(queueFault084)error07=queueFault084;return out.sort((a,b)=>a.at-b.at||a.qid.localeCompare(b.qid));};
+queue07=function(){queueFault084='';if(storageScope07==='MONO_'+'STORAGE_SCOPE_07')return [];const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(key07+'q:'))continue;const keyId=k.slice((key07+'q:').length);if(ackSet084.has(keyId))continue;try{const x=JSON.parse(localStorage.getItem(k)),qid=x?.qid||x?.p?.id,method=x?.method||'monoSaveLive';if(!x?.p||typeof x.p!=='object'||typeof qid!=='string'||qid!==keyId||method==='monoSaveLive'&&qid!==x.p.id||!Number.isFinite(x.at))throw Error('Invalid queue record');out.push({...x,p:{...x.p,...(method==='monoSaveLive'&&!x.p.recordedAt?{recordedAt:new Date(x.at).toISOString()}: {})},qid,method});}catch(_){queueFault084='Unreadable local queue record. Export pending queue; do not clear browser data.';}}}catch(_){queueFault084='Local queue storage is unavailable. Export pending queue if possible; do not clear browser data.';}if(queueFault084)error07=queueFault084;return out.sort((a,b)=>a.at-b.at||a.qid.localeCompare(b.qid));};
 const text08=(v,label,max=60)=>{const s=String(v??'').trim();check07(s&&s.length<=max&&!/^[=+\-@]/.test(s)&&!/[\x00-\x1f]/.test(s),'Invalid '+label+'.');return s;};
 function num08(v,label,min=0,max=1e14,optional=false){if(optional&&(v===''||v==null))return '';check07(v!==''&&v!=null&&Number.isSafeInteger(Number(v))&&Number(v)>=min&&Number(v)<=max,'Invalid '+label+'.');return Number(v);}
 function date08(v,optional=false){if(optional&&!v)return '';check07(/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v,'Choose a valid date.');return v;}
@@ -777,8 +1133,8 @@ function apply08(d,q){const p=q.p,m=d.master,r=p.row||{},today=p.created||localT
  if(q.method==='monoConfigLive'&&p.type==='targets'){const keys=['NEEDS','LIFESTYLE','SINKING','WEALTH','GIVING'],v=keys.map(k=>num08(p.targets[k],'target',0,100));check07(v.reduce((a,b)=>a+b,0)===100,'Targets must total 100%.');d.targets=Object.fromEntries(keys.map((k,i)=>[k,v[i]]));return d;}
  throw new Error('This operation requires an online check.');
 }
-function enqueue08(method,p){check07(storage07,'Local storage unavailable.');check07(!rejected07&&!replayFault084,'Review failed sync first.');check07(!onlineWrite07&&!onlineRead084,'Wait for the current online operation to finish.');const q=queue07();check07(!queueFault084,queueFault084);const item={qid:method==='monoSaveLive'?p.id:liveId(),method,p,at:Math.max(Date.now(),(q.at(-1)?.at||0)+1)};if(method==='monoSaveLive'&&!p.recordedAt)p.recordedAt=new Date(item.at).toISOString();const next=apply08(copy07(live),item);localStorage.setItem(key07+'q:'+item.qid,JSON.stringify(item));if(method==='monoSaveLive'){undo08=item.qid;if(p.type==='EXPENSE'&&!p.project&&live.master.accounts.some(a=>a.id===p.account)){try{localStorage.setItem(key07+'lastWallet',p.account);}catch(_){}}}acceptOriginal07(next);status07();return item;}
-rebuild07=function(){if(!base07)return;let d=copy07(base07);replayFault084='';replayId084='';const q=queue07();if(!queueFault084)for(const item of q){if(item.qid===rejected07)break;try{d=apply08(copy07(d),item);}catch(err){replayFault084='Pending change needs review: '+err.message;replayId084=item.qid;error07=replayFault084;break;}}acceptOriginal07(d);status07();};
+function enqueue08(method,p){check07(storage07,'Local storage unavailable.');check07(!rejected07&&!replayFault084,'Review failed sync first.');check07(!onlineWrite07&&!onlineRead084,'Wait for the current online operation to finish.');const q=queue07();check07(!queueFault084,queueFault084);check07(!txRecovery085(),'Check the unresolved transaction outcome before making another change.');if(method==='monoSaveLive'&&p.historical!==true){const card=live.master.cards.find(c=>c.account===p.account);check07(!card||card.date,'Sync to verify the credit card opening date before saving.');}const item={qid:method==='monoSaveLive'?p.id:liveId(),method,p,at:Math.max(Date.now(),(q.at(-1)?.at||0)+1)};check07(!q.some(x=>x.qid===item.qid),'This transaction is already saved locally. Review its existing queue entry.');if(method==='monoEditOrdinary083'&&setup07?.recovery086===true)item.p={...p,recovery086:true};if(method==='monoSaveLive'&&!p.recordedAt)p.recordedAt=new Date(item.at).toISOString();const next=apply08(copy07(live),item);txPersist086(key07+'q:'+item.qid,item);if(method==='monoSaveLive'){undo08=item.qid;if(p.type==='EXPENSE'&&!p.project&&live.master.accounts.some(a=>a.id===p.account)){try{localStorage.setItem(key07+'lastWallet',p.account);}catch(_){}}}acceptOriginal07(next);status07();scheduleSmart090();return item;}
+rebuild07=function(){if(!base07)return;let d=copy07(base07);replayFault084='';replayId084='';const q=queue07();if(!queueFault084)for(const item of q){if(item.qid===rejected07)break;try{d=apply08(copy07(d),item);}catch(err){replayFault084='Pending change needs review: '+err.message;replayId084=item.qid;error07=replayFault084;break;}}acceptOriginal07(d);refreshRemove090();status07();};
 function masterSig08(type,x,m){const wallet=x.account===''||x.account==null?'':m.accounts[x.account]?.id||'';return JSON.stringify(type==='accounts'?[x.name]:type==='cards'?[x.name,Number(x.statement),Number(x.due)]:type==='bills'?[x.name,Number(x.amount),Number(x.due),wallet,x.category||'']:type==='pockets'?[x.name,Number(x.target||0),Number(x.monthly||0),x.date||'',Number(x.cycle||0),x.accountId||'']:type==='investments'?[x.name,x.platform,x.target===''?'':Number(x.target)]:[]);}
 
 const supported08=(method,p)=>method==='monoSaveLive'&&!p.replaces&&!p.void||method==='monoAddMaster'||method==='monoCategory071'||method==='monoContext06'||method==='monoEditLiveMaster'&&!p.archive||method==='monoConfigLive'&&p.type==='targets';
@@ -787,19 +1143,71 @@ liveSend=function(method,p){if(!storage07||!supported08(method,p)){oldSend08(met
 mmSave=function(){if(!storage07){oldMm08();return;}if(mmBusy)return;const row={};obEl('mmFields').querySelectorAll('[data-ob]').forEach(el=>row[el.dataset.ob.slice(3)]=el.value);try{enqueue08('monoAddMaster',{type:mmType,requestId:mmId,row,created:localToday07()});mmClose();showToast(t08('Saved locally · pending sync','Tersimpan di perangkat · menunggu sinkronisasi'));}catch(err){obEl('mmError').textContent=err.message;obEl('mmError').hidden=false;}};
 // New local projects can log transactions before sync; detailed budget editing remains online.
 const openProject08=pdOpen;pdOpen=function(i){const x=mm?.projects[i];if(x&&queue07().some(q=>q.method==='monoAddMaster'&&q.p.requestId===x.id)){liveTxOpen({type:'EXPENSE',project:x.id});showToast('New project · log expenses now; sync before editing its budget.');return;}openProject08(i);};
-function syncStamp08(){lastAt08=Date.now();lastSync07=new Date(lastAt08).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});try{localStorage.setItem(key07+'lastAt08',String(lastAt08));}catch(_){}}
+function syncStamp08(){lastAt08=Date.now();lastSync07=new Date(lastAt08).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});try{localStorage.setItem(key07+'lastAt08',String(lastAt08));localStorage.setItem(key07+'confirmedSync090',String(lastAt08));}catch(_){}}
 function due08(){if(prefs08.interval>0&&queue07().length&&Date.now()-(lastAt08||queue07()[0].at)>=prefs08.interval*60000)sync07(false);}
 sync07=function(force){if(syncing07||onlineWrite07||liveBusy||mmBusy||pdBusy||!ready07||!storage07)return;const q=queue07();if(!q.length&&!force)return;if(rejected07)return;syncing07=true;error07='';status07();const ticket=++syncTicket07,timeout=setTimeout(()=>{if(ticket!==syncTicket07)return;syncTicket07++;syncing07=false;error07='Sync timed out. Local queue retained; retry safely.';status07();},150000);rawCall07('monoSync08',{items:q.slice(0,25).map(x=>({qid:x.qid,method:x.method,p:x.p}))},r=>{if(ticket!==syncTicket07)return;clearTimeout(timeout);syncing07=false;syncStamp08();base07=copy07(r.live);setup07=r.setup||setup07;if(r.today)obState.connection.today=r.today;storeBase07();try{for(const id of r.acked||[])localStorage.removeItem(key07+'q:'+id);}catch(e){error07='Local acknowledgement could not be saved; retry safely.';}rejected07=r.failed?.id||'';if(r.failed)error07='Not synced: '+r.failed.message;rebuild07();if(!rejected07&&!error07&&queue07().length&&r.acked.length)setTimeout(()=>sync07(false),30);},err=>{if(ticket!==syncTicket07)return;clearTimeout(timeout);syncing07=false;error07='Sync failed. Local changes retained. '+(err.message||'Retry when connected.');status07();});};
 manualSync07=function(){if(!storage07){obLoad();return;}rejected07='';error07='';sync07(true);};
 function undoLast08(){const q=queue07(),last=q.at(-1);if(syncing07||!last||last.qid!==undo08||last.method!=='monoSaveLive'){showToast('Undo is available only for the latest unsynced transaction.');return;}localStorage.removeItem(key07+'q:'+last.qid);undo08='';rebuild07();showToast(t08('Transaction undone','Transaksi dibatalkan'));}
-discard07=function(){if(!rejected07||syncing07||!confirm('Discard this rejected change only? Later dependent changes may also need review.'))return;localStorage.removeItem(key07+'q:'+rejected07);rejected07='';error07='';rebuild07();};
-const oldStatus08=status07;status07=function(){oldStatus08();const n=queue07().length,t=obEl('monoConnection');if(t&&storage07){const next=Math.max(0,Math.ceil(((lastAt08||queue07()[0]?.at||Date.now())+prefs08.interval*60000-Date.now())/60000));t.textContent=syncing07?t08('Syncing…','Menyinkronkan…'):error07?t08('Sync needs attention','Sinkronisasi perlu diperiksa'):n?`${n} ${t08('changes saved locally','perubahan tersimpan lokal')}${prefs08.interval?' · '+t08('next sync','sync berikutnya')+' '+next+' min':''}`:t08('All changes synced','Semua perubahan tersimpan')+(lastSync07?' · '+lastSync07:'');}const u=obEl('undo08');if(u)u.hidden=syncing07||!undo08||queue07().at(-1)?.qid!==undo08;const warn=obEl('syncWarn08');if(warn)warn.hidden=!error07;};
+function firstBlockedAfterRecovery086(view,tail,pending){
+ let projected=copy07(view);
+ for(const item of tail){
+  const target=pending.p.id,p=item.p,next=p.next||{};
+  const references=[p.id,p.replaces,p.purchase,next.id,next.replaces,next.purchase];
+  if(references.includes(target))return item.qid;
+  try{projected=apply08(copy07(projected),item);}catch(_){return item.qid;}
+ }
+ return '';
+}
+function resolveQueuedIntent086(pending,undo,fail){
+ if(syncing07||onlineWrite07||onlineRead084||bootInFlight083||txRecovery085()){
+  fail({message:'Wait for the current transaction outcome.'});return;
+ }
+ const held=localStorage.getItem(recoveryHold086+pending.qid)!==null;
+ ensureRecovery086(()=>txRpc085('monoCheckQueueRecovery086',{item:pending,cancel:true,held},r=>{
+  if(r?.id!==pending.qid||r.state!=='rejected'||!snapshotValid084({setup:setup07,live:r.live})){
+   fail({message:r?.message||'The transaction may have posted.'});return;
+  }
+  txLock085(()=>{
+   const queue=queue07(),index=queue.findIndex(q=>q.qid===pending.qid),current=queue[index];
+   check07(!queueFault084&&current&&JSON.stringify(current)===JSON.stringify(pending),
+    'The pending record changed. Review it before cancelling.');
+   const blocked=firstBlockedAfterRecovery086(r.live,queue.slice(index+1),pending);
+   const receipt={id:r.id,state:r.state,message:r.message};
+   txPersist086(recoveryArchive086+pending.qid,{kind:'queued',p:pending.p,item:pending,receipt,blocked});
+   if(blocked)txPersist086(recoveryHold086+blocked,{rejected:pending.qid});
+   const at=Date.now();
+   check07(checkpoint084(setup07,r.live,at),'Could not store the authoritative snapshot. The pending record is retained.');
+   localStorage.removeItem(key07+'q:'+pending.qid);
+   localStorage.removeItem(txAttemptKey085(pending.qid));
+   localStorage.removeItem(recoveryHold086+pending.qid);
+   if(rejected07===pending.qid)rejected07='';
+   if(undo08===pending.qid)undo08='';
+   base07=copy07(r.live);verifiedAt084=at;
+   error07='';rebuild07();txRecoveryControls085();
+   if(blocked)showToast('Rejection recorded. A later change needs dependency review before it can sync.');
+   else if(undo)showToast('Change undone');
+   else showToast('Rejected intent retained for review. Independent changes can sync.');
+  },fail);
+ },fail),fail);
+}
+discard07=function(){
+ if(!rejected07||syncing07||onlineWrite07||!confirm('Resolve this rejected change? Its original intent will be retained. Dependent changes may still need review.'))return;
+ const warn=err=>{error07='Cancellation was not confirmed. Pending change retained. '+(err?.message||'Check the outcome before retrying.');status07();};
+ txLock085(()=>{
+  const pending=queue07().find(q=>q.qid===rejected07);
+  if(!pending||queueFault084)throw new Error('The rejected entry is unavailable.');
+  resolveQueuedIntent086(pending,false,warn);
+ },warn);
+};
+
+const oldStatus08=status07;status07=function(){oldStatus08();const n=queue07().length,t=obEl('monoConnection');if(t&&storage07){const next=Math.max(0,Math.ceil(((lastAt08||queue07()[0]?.at||Date.now())+prefs08.interval*60000-Date.now())/60000));t.textContent=syncing07?t08('Syncing…','Menyinkronkan…'):error07?t08('Sync needs attention','Sinkronisasi perlu diperiksa'):n?`${n} ${t08('changes saved locally','perubahan tersimpan lokal')}${prefs08.smartSync090===true?' · Smart Sync':prefs08.interval?' · '+t08('next sync','sync berikutnya')+' '+next+' min':''}`:t08('All changes synced','Semua perubahan tersimpan')+(lastSync07?' · '+lastSync07:'');}const u=obEl('undo08');if(u)u.hidden=syncing07||!undo08||queue07().at(-1)?.qid!==undo08;const warn=obEl('syncWarn08');if(warn)warn.hidden=!error07;};
 setInterval(()=>due08(),15000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(obState)obState.connection.today=localToday07();due08();}});window.addEventListener('online',()=>due08());
 // Home customization: stable existing DOM nodes, no extra server request.
 const widgetDefs08={overview:['Financial overview','Ringkasan keuangan'],quick:['Quick actions','Akses cepat'],wallets:['My wallets','Rekeningku'],savings:['Savings & credit cards','Tabungan & kartu kredit'],activity:['Recent activity','Aktivitas terakhir'],spending:['Spending breakdown','Rincian pengeluaran'],projects:['Projects & travel','Proyek & liburan'],bills:['Upcoming bills','Tagihan mendatang'],pockets:['Pocket savings','Kantong tabungan'],wealth:['Net wealth','Kekayaan bersih']};
 let widgetNodes08={};
-function initHome08(){const home=obEl('home'),dashboard=home.querySelector('.dashboard'),stacks=dashboard.querySelectorAll('.stack');const a=[...stacks[0].children],b=[...stacks[1].children];widgetNodes08={overview:a[0],wallets:a[1],savings:a[2],activity:a[3],spending:b[0],projects:b[1],bills:b[2]};for(const id of ['quick','pockets','wealth']){const el=document.createElement('div');el.className='card';dashboard.append(el);widgetNodes08[id]=el;}Object.entries(widgetNodes08).forEach(([id,el])=>{el.dataset.widget08=id;});dashboard.classList.add('dash08');const heading=home.querySelector('.heading');const btn=document.createElement('button');btn.className='outline';btn.id='custom08';btn.onclick=customize08;heading.after(btn);const sync=obEl('monoConnection').closest('[role="status"]');sync.id='syncFooter08';home.append(sync);sync.querySelector('strong').textContent='mono. · v0.8.4';sync.insertAdjacentHTML('beforeend','<button type="button" class="outline" id="undo08" onclick="undoLast08()" hidden>Undo last local transaction</button>');const warning=document.createElement('button');warning.id='syncWarn08';warning.className='outline';warning.hidden=true;warning.textContent='Sync needs attention';warning.onclick=()=>{go('home');obEl('syncFooter08').scrollIntoView({block:'center'});};document.querySelector('.shell').append(warning);}
-function drawHome08(){if(!live||!widgetNodes08.overview)return;const m=live.master;for(const [id,el] of Object.entries(widgetNodes08)){el.hidden=prefs08.hidden.includes(id);el.style.order=Math.max(0,prefs08.order.indexOf(id));el.classList.toggle('compact08',prefs08.compact.includes(id));}obEl('custom08').textContent=t08('Customize home','Atur beranda');if(!widgetNodes08.quick.hidden)widgetNodes08.quick.innerHTML='<div class="quick08">'+[['arrow','Transfer','Transfer',"liveTxOpen({type:'TRANSFER'})"],['list','Pay bill','Bayar tagihan',"go('bills')"],['pig','Save','Isi kantong',"go('pockets')"],['plane','Projects','Proyek',"go('projects')"]].map(([i,en,id,act])=>'<button class="outline" onclick="'+act+'">'+icon(i)+'<span>'+t08(en,id)+'</span></button>').join('')+'</div>';if(!widgetNodes08.pockets.hidden)widgetNodes08.pockets.innerHTML='<h2 class="card-title">'+t08('Pocket savings','Kantong tabungan')+'</h2><div class="money sensitive">'+rp(liveSum(m.pockets,'balance'))+'</div>'+m.pockets.slice(0,5).map((p,i)=>'<div class="row"><span>'+e(p.name)+'</span><button class="outline" onclick="livePocket('+i+',\'POCKET_ADD\')">'+t08('Add','Isi')+'</button></div>').join('')+'<button class="outline" onclick="go(\'pockets\')">'+t08('View all','Lihat semua')+'</button>';if(!widgetNodes08.wealth.hidden)widgetNodes08.wealth.innerHTML='<h2 class="card-title">'+t08('Net wealth','Kekayaan bersih')+'</h2><div class="money sensitive">'+rp(liveSum(m.accounts,'balance')+liveSum(m.investments,'value')-liveSum(m.cards,'balance'))+'</div><button class="outline" onclick="go(\'wealth\')">'+t08('View wealth','Lihat aset')+'</button>';}
+function initHome08(){const home=obEl('home'),dashboard=home.querySelector('.dashboard'),stacks=dashboard.querySelectorAll('.stack');const a=[...stacks[0].children],b=[...stacks[1].children];widgetNodes08={overview:a[0],wallets:a[1],savings:a[2],activity:a[3],spending:b[0],projects:b[1],bills:b[2]};for(const id of ['quick','pockets','wealth']){const el=document.createElement('div');el.className='card';dashboard.append(el);widgetNodes08[id]=el;}Object.entries(widgetNodes08).forEach(([id,el])=>{el.dataset.widget08=id;});dashboard.classList.add('dash08');const heading=home.querySelector('.heading');const btn=document.createElement('button');btn.className='outline';btn.id='custom08';btn.onclick=customize08;heading.after(btn);const sync=obEl('monoConnection').closest('[role="status"]');sync.id='syncFooter08';home.append(sync);sync.querySelector('strong').textContent='mono. · v0.9.0 RC1';sync.insertAdjacentHTML('beforeend','<button type="button" class="outline" id="undo08" onclick="undoLast08()" hidden>Undo last local transaction</button>');const warning=document.createElement('button');warning.id='syncWarn08';warning.className='outline';warning.hidden=true;warning.textContent='Sync needs attention';warning.onclick=()=>{go('home');obEl('syncFooter08').scrollIntoView({block:'center'});};document.querySelector('.shell').append(warning);}
+function drawHome08(){if(!live||!widgetNodes08.overview)return;const m=live.master;for(const [id,el] of Object.entries(widgetNodes08)){el.hidden=id==='quick'||prefs08.hidden.includes(id);el.style.order=Math.max(0,prefs08.order.indexOf(id));el.classList.toggle('compact08',prefs08.compact.includes(id));}obEl('custom08').textContent=t08('Customize home','Atur beranda');if(!widgetNodes08.quick.hidden)widgetNodes08.quick.innerHTML='<div class="quick08">'+[['arrow','Transfer','Transfer',"liveTxOpen({type:'TRANSFER'})"],['list','Pay bill','Bayar tagihan',"go('bills')"],['pig','Save','Isi kantong',"go('pockets')"],['plane','Projects','Proyek',"go('projects')"]].map(([i,en,id,act])=>'<button class="outline" onclick="'+act+'">'+icon(i)+'<span>'+t08(en,id)+'</span></button>').join('')+'</div>';if(!widgetNodes08.pockets.hidden)widgetNodes08.pockets.innerHTML='<h2 class="card-title">'+t08('Pocket savings','Kantong tabungan')+'</h2><div class="money sensitive">'+rp(liveSum(m.pockets,'balance'))+'</div>'+m.pockets.slice(0,5).map((p,i)=>'<div class="row"><span>'+e(p.name)+'</span><button class="outline" onclick="livePocket('+i+',\'POCKET_ADD\')">'+t08('Add','Isi')+'</button></div>').join('')+'<button class="outline" onclick="go(\'pockets\')">'+t08('View all','Lihat semua')+'</button>';if(!widgetNodes08.wealth.hidden)widgetNodes08.wealth.innerHTML='<h2 class="card-title">'+t08('Net wealth','Kekayaan bersih')+'</h2><div class="money sensitive">'+rp(liveSum(m.accounts,'balance')+liveSum(m.investments,'value')-liveSum(m.cards,'balance'))+'</div><button class="outline" onclick="go(\'wealth\')">'+t08('View wealth','Lihat aset')+'</button>';}
+function openWallet090(i){go('wealth');const wallet=obEl('wealthWallets').children[i];wallet?.scrollIntoView({block:'center'});if(wallet){wallet.tabIndex=-1;wallet.focus({preventScroll:true});}}
 function customize08(){const rows=prefs08.order.map(id=>'<div class="row widgetedit08" data-widgetedit="'+id+'"><label><input type="checkbox" data-show08 '+(!prefs08.hidden.includes(id)?'checked':'')+'> '+e(t08(...widgetDefs08[id]))+'</label><label class="small"><input type="checkbox" data-compact08 '+(prefs08.compact.includes(id)?'checked':'')+'> '+t08('Compact','Ringkas')+'</label><button type="button" class="outline" data-up08>↑</button><button type="button" class="outline" data-down08>↓</button></div>').join('');liveModal(t08('Customize home','Atur beranda'),'<p class="small">'+t08('Choose widgets and change their order.','Pilih widget dan atur urutannya.')+'</p><div id="widgetEdit08">'+rows+'</div>',()=>{const all=[...obEl('widgetEdit08').children];prefs08.order=all.map(x=>x.dataset.widgetedit);prefs08.hidden=all.filter(x=>!x.querySelector('[data-show08]').checked).map(x=>x.dataset.widgetedit);prefs08.compact=all.filter(x=>x.querySelector('[data-compact08]').checked).map(x=>x.dataset.widgetedit);writePref08();liveBusy=false;obEl('liveDialog').close();drawHome08();},t08('Save layout','Simpan tampilan'));const box=obEl('widgetEdit08');box.onclick=ev=>{const row=ev.target.closest('[data-widgetedit]');if(!row)return;if(ev.target.hasAttribute('data-up08')&&row.previousElementSibling)box.insertBefore(row,row.previousElementSibling);if(ev.target.hasAttribute('data-down08')&&row.nextElementSibling)box.insertBefore(row.nextElementSibling,row);};}
 // Day headings and inherited category icons.
 const oldTxRows08=liveTxRows;
@@ -818,7 +1226,11 @@ function localize08(root=document){const nodes=root.querySelectorAll('.page-titl
 const origModal08=liveModal;liveModal=function(...args){origModal08(...args);localize08(obEl('liveDialog'));};
 const oldFields08=liveTxFields;liveTxFields=function(r){oldFields08(r);localize08(obEl('liveDialog'));};
 const oldMmOpen08=mmOpen;mmOpen=function(type){oldMmOpen08(type);localize08(obEl('mmDialog'));};
-function prefsPanel08(){const root=obEl('settings');if(obEl('prefs08'))return;const el=document.createElement('div');el.className='card sectiongap';el.id='prefs08';el.innerHTML='<h2 class="card-title">Personalization &amp; sync</h2><label class="ob-field"><span>Language / Bahasa</span><select id="lang08"><option value="en">English</option><option value="id">Indonesia · santai</option></select></label><label class="ob-field"><span>Automatic sync interval</span><select id="interval08"><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option><option value="0">Manual only</option></select></label><p class="small">Settings saved on this device. iOS may suspend sync when MONO is closed.</p><div class="row"><button class="outline" onclick="customize08()">Customize home</button><button class="outline" onclick="exportCenter08()">Export Excel</button></div>';root.querySelector('.page-title').after(el);obEl('lang08').value=prefs08.lang;obEl('interval08').value=String(prefs08.interval);obEl('lang08').onchange=()=>{const old=prefs08.lang;prefs08.lang=obEl('lang08').value;try{writePref08();}catch(e){prefs08.lang=old;obEl('lang08').value=old;showToast(e.message);return;}navRender();render();};obEl('interval08').onchange=()=>{const old=prefs08.interval;prefs08.interval=Number(obEl('interval08').value);try{writePref08();}catch(e){prefs08.interval=old;obEl('interval08').value=String(old);showToast(e.message);return;}status07();due08();};}
+function prefsPanel08(){const root=obEl('settings');if(obEl('prefs08'))return;const el=document.createElement('div');el.className='card sectiongap';el.id='prefs08';el.innerHTML='<h2 class="card-title">Personalization &amp; sync</h2><label class="ob-field"><span>Language / Bahasa</span><select id="lang08"><option value="en">English</option><option value="id">Indonesia · santai</option></select></label><label class="ob-field"><span>Synchronization mode</span><select id="interval08"><option value="smart">Smart Sync (preview)</option><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option><option value="0">Manual only</option></select></label><p class="small">Settings saved on this device. iOS may suspend sync when MONO is closed.</p><div class="row"><button class="outline" onclick="customize08()">Customize home</button><button class="outline" onclick="exportCenter08()">Export Excel</button></div>';root.querySelector('.page-title').after(el);obEl('lang08').value=prefs08.lang;obEl('interval08').value=prefs08.smartSync090===true?'smart':String(prefs08.interval);obEl('lang08').onchange=()=>{const old=prefs08.lang;prefs08.lang=obEl('lang08').value;try{writePref08();}catch(e){prefs08.lang=old;obEl('lang08').value=old;showToast(e.message);return;}navRender();render();};obEl('interval08').onchange=()=>{const old=prefs08.interval,wasSmart=prefs08.smartSync090;
+ prefs08.smartSync090=obEl('interval08').value==='smart';
+ if(!prefs08.smartSync090)prefs08.interval=Number(obEl('interval08').value);
+ try{writePref08();}catch(e){prefs08.interval=old;prefs08.smartSync090=wasSmart;obEl('interval08').value=wasSmart?'smart':String(old);showToast(e.message);return;}
+ clearTimeout(smartTimer090);smartTimer090=null;status07();due08();};}
 const oldRender08=render;render=function(){oldRender08();if(!live)return;drawHome08();pocketDraw08();localize08();};
 // On-demand Excel workbook (OOXML ZIP, no CDN or third-party API).
 const xml08=s=>String(s??'').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
@@ -846,7 +1258,7 @@ liveSend=function(method,p){if(method==='monoSaveLive'&&p.replaces&&!p.void){con
 // Pending transactions can use the same editor; financial corrections remain online.
 liveEditTx=function(i){const t=live.transactions[i];if(t)liveTxOpen(t);};
 const fieldsPrev081=liveTxFields;
-liveTxFields=function(r){fieldsPrev081(r);if(liveEdit){const t=live.transactions.find(x=>x.id===liveEdit);const box=obEl('liveFields');const btn=document.createElement('button');btn.type='button';btn.className='outline';btn.textContent=t08('Edit notes / category / context only','Edit catatan / kategori / konteks saja');btn.onclick=()=>{if(t){obEl('liveDialog').close();editMeta081(t.id);}};box.prepend(btn);if(t?.pending){const del=box.querySelector('[onclick="liveVoid()"]');if(del)del.disabled=true;const p=document.createElement('p');p.className='small';p.textContent=t08('Ordinary date and detail corrections can be saved locally. Linked transactions require online validation after sync.','Koreksi tanggal dan detail transaksi biasa dapat disimpan lokal. Transaksi terkait memerlukan validasi online setelah sync.');box.prepend(p);}}};
+liveTxFields=function(r){fieldsPrev081(r);if(liveEdit){const t=live.transactions.find(x=>x.id===liveEdit);const box=obEl('liveFields');const btn=document.createElement('button');btn.type='button';btn.className='outline';btn.textContent=t08('Edit notes / category / context only','Edit catatan / kategori / konteks saja');btn.onclick=()=>{if(t){obEl('liveDialog').close();editMeta081(t.id);}};box.prepend(btn);if(t?.pending){const del=box.querySelector('[onclick="liveVoid()"]');if(del)del.disabled=!ordinary083(t);const p=document.createElement('p');p.className='small';p.dataset.pendingEdit='';p.textContent=t08('Ordinary date and detail corrections can be saved locally. Linked transactions require online validation after sync.','Koreksi tanggal dan detail transaksi biasa dapat disimpan lokal. Transaksi terkait memerlukan validasi online setelah sync.');box.prepend(p);}}};
 function editMeta081(id){const t=live?.transactions.find(x=>x.id===id);if(!t)return;const cat=live.categories.filter(c=>c.id===t.category||c.active!==false&&c.type===(t.type==='INCOME'?'INCOME':'EXPENSE')&&String(c.project||'')===String(t.project||''));const useCat=['EXPENSE','INCOME','BILL'].includes(t.type);liveModal(t08('Edit transaction details','Edit detail transaksi'),liveField(t08('Notes','Catatan'),'name',t.name)+(useCat?liveField('Category','category',t.category,'select',cat.map(c=>[c.id,(c.parent?(live.categories.find(x=>x.id===c.parent)?.name||'')+' / ':'')+c.name])):'')+'<p class="small">'+t08('Context','Konteks')+'</p>'+live.tags.filter(c=>c.active!==false||(t.tags||[]).includes(c.id)).map(c=>'<label class="qa-tag"><input type="checkbox" data-tag value="'+e(c.id)+'" '+((t.tags||[]).includes(c.id)?'checked':'')+'>'+e(c.name)+'</label>').join('')+'<p class="small">'+t08('Balances and transaction ID will not change.','Saldo dan ID transaksi tidak berubah.')+'</p>',p=>queueEdit081('monoEditTxMeta081',metadataPayload081(t,{...p,category:useCat?p.category:t.category})));}
 // Metadata edits preserve the original ID even when a card purchase has already been paid.
 undoLast08=function(){const q=queue07(),last=q.at(-1);if(syncing07||!last||last.qid!==undo08||!['monoSaveLive','monoEditTxMeta081','monoEditPocket081'].includes(last.method)){showToast('Undo is available only for the latest unsynced change.');return;}localStorage.removeItem(key07+'q:'+last.qid);undo08='';rebuild07();showToast(t08('Change undone','Perubahan dibatalkan'));};
@@ -873,43 +1285,125 @@ function customizeCats082(){const roots=live.categories.filter(c=>!c.parent&&c.s
 // Sync: small batches, late callback acceptance, backoff, explicit recovery export.
 let retry082=0,retryAt082=0,activeBatch082=0,acked082=0,runCount082=0;
 function backoff082(){retry082++;retryAt082=Date.now()+Math.min(300000,15000*Math.pow(2,Math.min(retry082-1,5)));}
-const oldDue082=due08;due08=function(){if(bootInFlight083||onlineRead084||syncing07||onlineWrite07||liveBusy||mmBusy||pdBusy||!ready07)return;if(manualRequested084){manualSync07();return;}const q=queue07();if(queueFault084||rejected07)return;if(retryAt082){if(prefs08.interval>0&&Date.now()>=retryAt082&&q.length)sync07(false);return;}oldDue082();};
+const oldDue082=due08;due08=function(){if(bootInFlight083||onlineRead084||syncing07||onlineWrite07||liveBusy||mmBusy||pdBusy||!ready07)return;if(manualRequested084){manualSync07();return;}const q=queue07();if(queueFault084||rejected07)return;if(prefs08.smartSync090===true){scheduleSmart090();return;}if(retryAt082){if(prefs08.interval>0&&Date.now()>=retryAt082&&q.length)sync07(false);return;}oldDue082();};
 function checkpoint082(){if(!storage07||!base07||!setup07)return false;try{const d=copy07(base07);d.master.projects.forEach(p=>p.cover='');localStorage.setItem(key07+'snapshot',JSON.stringify({setup:setup07,live:d,at:lastSync07}));return true;}catch(e){error07='Server responded, but local checkpoint failed. Queue retained. Export queue before clearing data.';return false;}}
+let queueAdmission085=false,syncIds090=new Set();
 sync07=function(force){
+ if(queueAdmission085)return;
+ queueAdmission085=true;
+ txLock085(()=>{queueAdmission085=false;syncBatch085(force);},err=>{
+  queueAdmission085=false;error07=err.message||'Could not start sync. Local changes retained.';status07();
+ },false);
+};
+let smartTimer090=null, smartAdmission090=false;
+function scheduleSmart090(delay=1500){
+ if(smartTimer090!==null||smartAdmission090||prefs08.smartSync090!==true||
+    document.visibilityState!=='visible'||navigator.onLine===false||queueFault084||rejected07||
+    !ready07||!storage07||!queue07().length)return;
+ smartTimer090=setTimeout(()=>{
+  smartTimer090=null;
+  if(prefs08.smartSync090!==true||document.visibilityState!=='visible'||navigator.onLine===false||
+     syncing07||onlineWrite07||onlineRead084||liveBusy||mmBusy||pdBusy||bootInFlight083)return;
+  try{
+   if(!navigator.locks?.request)throw new Error('Safe browser coordination is unavailable. Use Sync Now.');
+   smartAdmission090=true;
+   const settle=()=>{smartAdmission090=false;};
+   navigator.locks.request(txLockName085+':smart',{ifAvailable:true},lock=>{
+    if(!lock)return;
+    return new Promise(done=>{
+     txLock085(()=>{if(!syncBatch085(false,done))done();},err=>{error07=err.message;status07();done();});
+    });
+   }).then(settle,err=>{settle();error07='Smart Sync unavailable. '+(err?.message||'Use Sync Now.');status07();});
+  }catch(err){smartAdmission090=false;error07=err.message;status07();}
+ },Math.max(delay,retryAt082-Date.now()));
+}
+async function smartPrefix090(rows){
+ if(!rows.length||!globalThis.crypto?.subtle)return null;
+ const data=new TextEncoder().encode(JSON.stringify(rows));
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('');
+ return {length:rows.length,hash};
+}
+function syncBatch085(force,smartDone){
  if(bootInFlight083||onlineRead084||syncing07||onlineWrite07||liveBusy||mmBusy||pdBusy||!ready07||!storage07){if(force&&storage07)manualRequested084=true;return;}
  if(!force&&retryAt082>Date.now())return;
  const q=queue07();if(queueFault084){status07();return;}if(!q.length&&!force)return;if(rejected07)return;
- manualRequested084=false;syncing07=true;error07='';const batch=q.slice(0,retry082?1:6);activeBatch082=batch.length;runCount082++;status07();const ticket=++syncTicket07;
+ let batch=q.slice(0,retry082?1:6);
+ try{
+  check07(!txRecovery085(),'Check the unresolved transaction outcome before syncing.');
+  const held=batch.findIndex(item=>localStorage.getItem(recoveryHold086+item.qid)!==null);
+  if(held===0){
+   rejected07=batch[0].qid;
+   throw new Error('A queued change depends on a rejected operation. Review it before syncing.');
+  }
+  if(held>0)batch=batch.slice(0,held);
+  for(const item of batch){
+   const key=txAttemptKey085(item.qid);
+   if(localStorage.getItem(key)!=='1')localStorage.setItem(key,'1');
+   check07(localStorage.getItem(key)==='1','Could not preserve sync attempt. Local changes retained.');
+  }
+ }catch(err){error07=err.message||'Could not preserve sync attempt. Local changes retained.';status07();return;}
+ manualRequested084=false;syncing07=true;error07='';syncIds090=new Set(batch.map(q=>q.qid));activeBatch082=batch.length;runCount082++;status07();const ticket=++syncTicket07;
  let soft=setTimeout(()=>{if(ticket!==syncTicket07)return;error07='Server still processing. Waiting for confirmation; do not close or retry yet.';status07();},45000);
- let hard=setTimeout(()=>{if(ticket!==syncTicket07)return;syncTicket07++;clearTimeout(soft);syncing07=false;backoff082();error07='No confirmation after 6½ minutes. Local queue retained; retry safely.';status07();},390000);
- const clear=()=>{clearTimeout(soft);clearTimeout(hard);};
+ let hard=setTimeout(()=>{if(ticket!==syncTicket07)return;syncTicket07++;clearTimeout(soft);syncing07=false;backoff082();error07='No confirmation after 6½ minutes. Local queue retained; retry safely.';status07();smartDone?.();},390000);
+ const clear=()=>{clearTimeout(soft);clearTimeout(hard);smartDone?.();};
  const failure=err=>{if(ticket!==syncTicket07)return;clear();syncing07=false;backoff082();error07='Sync failed. Local changes retained. '+(err?.message||'Retry when connected.');status07();};
+ const prefixRows=smartDone?base07.transactions:null;
+ let prefix=null;
  const success=r=>{if(ticket!==syncTicket07)return;clear();syncing07=false;error07='';
+  if(r?.prefix){
+   if(!prefix||base07.transactions!==prefixRows||r.prefix.length!==prefix.length||r.prefix.hash!==prefix.hash||
+      !Array.isArray(r.live?.transactions)){
+    backoff082();error07='Could not verify the Smart Sync update. Queue retained; use Sync Now.';status07();return;
+   }
+   r={...r,live:{...r.live,transactions:[...prefixRows,...r.live.transactions]}};
+  }
   if(r?.busy){backoff082();error07='Another sync is running. Changes retained; retry scheduled.';status07();return;}
   const setup=r?.setup||setup07,ids=r?.acked;
   if(!snapshotValid084({setup,live:r?.live})||!Array.isArray(ids)||ids.length>batch.length||!ids.every((id,i)=>id===batch[i].qid)||(r.failed&&r.failed.id!==batch[ids.length]?.qid)){backoff082();error07='Incomplete or inconsistent sync response. Queue retained.';status07();return;}
+  if(smartDone&&batch.every(q=>q.method==='monoSaveLive'&&!q.p.replaces&&!q.p.void)&&
+     !batch.slice(0,ids.length).every(q=>txViewMatches085(q.p,r.live))){
+   backoff082();error07='Could not verify an effective saved transaction. Queue retained; check with Sync Now.';status07();return;
+  }
   const at=Date.now();if(!checkpoint084(setup,r.live,at,ids)){backoff082();status07();return;}
   base07=copy07(r.live);setup07=setup;verifiedAt084=at;if(r.today)obState.connection.today=r.today;
-  const cleaned=cleanupAck084();syncStamp08();acked082+=ids.length;rejected07=r.failed?.id||'';
+  const cleaned=cleanupAck084();if(ids.length||!batch.length&&!r.failed)syncStamp08();acked082+=ids.length;rejected07=r.failed?.id||'';
   if(r.failed)error07='Not synced: '+r.failed.message;else if(cleaned){retry082=0;retryAt082=0;}
   if(!cleaned)backoff082();rebuild07();
-  if(!rejected07&&!queueFault084&&!error07&&queue07().length&&ids.length)setTimeout(()=>sync07(false),150);
+  if(!rejected07&&!queueFault084&&!error07&&queue07().length&&ids.length)setTimeout(()=>{if(smartDone)scheduleSmart090(150);else sync07(false);},150);
   else if(!rejected07&&!queueFault084&&!error07&&queue07().length){backoff082();error07='No changes acknowledged. Queue retained; retry scheduled.';status07();}
  };
- try{rawCall07('monoSync082',{items:batch.map(x=>({qid:x.qid,method:x.method,p:x.p}))},success,failure);}catch(err){failure(err);}
+ const items=batch.map(x=>({qid:x.qid,method:x.method,p:x.p}));
+ const send=(method,p)=>{if(ticket!==syncTicket07)return;try{rawCall07(method,p,success,failure);}catch(err){failure(err);}};
+ if(smartDone){
+  smartPrefix090(prefixRows).catch(()=>null).then(value=>{
+   if(ticket!==syncTicket07)return;
+   if(prefs08.smartSync090!==true||document.visibilityState!=='visible'||navigator.onLine===false){
+    clear();syncing07=false;status07();return;
+   }
+   prefix=value;send('monoSyncSmart090',{items,prefix});
+  });
+ }else send(batch.some(x=>x.p.recovery086===true)?'monoSyncRecovery086':'monoSync082',{items});
+ return true;
 };
 manualSync07=function(){if(!storage07){const q=queue07();if(queueFault084||q.length){error07=queueFault084||'Local storage is read-only or full. Pending changes retained; export queue.';status07();return;}obLoad(true);return;}if(syncing07)return;queue07();if(queueFault084){status07();return;}if(bootInFlight083||onlineWrite07||onlineRead084||liveBusy||mmBusy||pdBusy){manualRequested084=true;showToast('Sync requested · waiting for the current operation');return;}rejected07='';error07='';retryAt082=0;sync07(true);};
-function queueBackup082(){try{const records=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k?.startsWith(key07+'q:'))records.push({key:k.slice(key07.length),raw:localStorage.getItem(k)});}const body=JSON.stringify({format:'MONO_QUEUE_082',exportedAt:new Date().toISOString(),records},null,2),url=URL.createObjectURL(new Blob([body],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='MONO-pending-queue-'+localToday07()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}catch(e){showToast('Queue export failed: '+e.message);}}
+function queueBackup082(){try{const records=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k?.startsWith(key07+'q:'))records.push({key:k.slice(key07.length),raw:localStorage.getItem(k)});}const body=JSON.stringify({format:'MONO_QUEUE_082',exportedAt:new Date().toISOString(),records,directRecovery:localStorage.getItem(txRecoveryKey085),rejections:recoveryArchives086().map(([,r])=>r),holds:records.flatMap(r=>{const raw=localStorage.getItem(recoveryHold086+r.key.slice(2));return raw===null?[]:[{key:r.key,raw}];}),attempted:records.filter(r=>localStorage.getItem(txAttemptKey085(r.key.slice(2)))!==null).map(r=>r.key)},null,2),url=URL.createObjectURL(new Blob([body],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='MONO-pending-queue-'+localToday07()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}catch(e){showToast('Queue export failed: '+e.message);}}
 function diagnostics082(){const rows=queue07();liveModal(t08('Sync diagnostics','Diagnostik sinkronisasi'),'<p class="small">'+e(error07||'No error')+'</p><p>'+rows.length+' pending · '+acked082+' acknowledged this session</p><p class="small">'+(retryAt082?e('Retry after '+new Date(retryAt082).toLocaleTimeString()):'')+'</p><button type="button" class="outline" onclick="queueBackup082()">Export pending queue (.json)</button> <button type="button" class="outline" onclick="document.getElementById(&quot;liveDialog&quot;).close();manualSync07()">Sync now</button><div>'+rows.map(q=>'<div class="row"><span class="small">'+e(q.method)+' · '+e(q.p.name||q.p.row?.name||q.p.type||q.p.id||'')+'</span><small>'+e(q.qid===rejected07?'Rejected':'Pending')+'</small></div>').join('')+'</div><p class="small">Keep this file private. Recovery export is not an automatic import or full database backup.</p>',()=>{liveBusy=false;obEl('liveDialog').close();},'Close');}
-const oldStatus082=status07;status07=function(){oldStatus082();const t=obEl('monoConnection'),q=queue07();if(t&&syncing07)t.textContent='Syncing '+activeBatch082+' changes · '+q.length+' pending';else if(t&&(queueFault084||!storage07&&q.length))t.textContent='Local queue needs recovery';else if(t&&rejected07)t.textContent='Sync needs attention · '+q.length+' pending';else if(t&&manualRequested084)t.textContent='Sync requested · waiting for connection';else if(t&&bootInFlight083)t.textContent='Checking for updates'+(q.length?' · '+q.length+' pending':'');else if(t&&retryAt082&&q.length)t.textContent='Sync retry scheduled · '+q.length+' pending';};
+const oldStatus082=status07;status07=function(){oldStatus082();const t=obEl('monoConnection'),q=queue07();if(t&&syncing07)t.textContent='Syncing '+activeBatch082+' changes · '+q.length+' pending';else if(t&&(queueFault084||!storage07&&q.length))t.textContent='Local queue needs recovery';else if(t&&rejected07)t.textContent='Sync needs attention · '+q.length+' pending';else if(t&&manualRequested084)t.textContent='Sync requested · waiting for connection';else if(t&&bootInFlight083)t.textContent=(base07?'Showing saved view · checking for updates':'Checking for updates')+(q.length?' · '+q.length+' pending':'');else if(t&&retryAt082&&q.length)t.textContent='Sync retry scheduled · '+q.length+' pending';
+ if(t&&!syncing07){
+  try{if(txRecovery085()||recoveryOwner086)t.textContent=recoveryOwner086?'Checking transaction outcome…':'Transaction outcome uncertain';
+   else if(archivedCount090&&!q.length)t.textContent='Rejected intents need review';
+  }catch(_){t.textContent='Recovery storage unavailable';}
+ }
+ drawSyncCenter090();
+};
 // Settings directory and submenu panels. Existing cards keep their IDs/event handlers.
 let settingsPage082='',settingsReady082=false,settingsScroll082=0;
 function openSettings082(id){if(page!=='settings')go('settings');if(!settingsPage082)settingsScroll082=window.scrollY;settingsPage082=id;settingsShow082();window.scrollTo(0,0);}
 function settingsBack082(){settingsPage082='';settingsShow082();window.scrollTo(0,settingsScroll082);}
-function settingsShow082(){if(!settingsReady082)return;obEl('settingsIndex082').hidden=!!settingsPage082;for(const node of document.querySelectorAll('#settings [data-settings-panel082]'))node.hidden=node.dataset.settingsPanel082!==settingsPage082;obEl('settingsBack082').hidden=!settingsPage082;if(settingsPage082==='categories'&&live)cmRender071();if(settingsPage082==='context'&&live)contextsPrev082();}
+function settingsShow082(){if(!settingsReady082)return;obEl('settingsIndex082').hidden=!!settingsPage082;for(const node of document.querySelectorAll('#settings [data-settings-panel082]'))node.hidden=node.dataset.settingsPanel082!==settingsPage082;obEl('settingsBack082').hidden=!settingsPage082;if(settingsPage082==='sync')drawSyncCenter090();if(settingsPage082==='categories'&&live)cmRender071();if(settingsPage082==='context'&&live)contextsPrev082();}
 const contextsPrev082=qaContexts;qaContexts=function(){if(page==='settings'&&settingsPage082==='context')contextsPrev082();};qaCategoryList=function(){if(page==='settings'&&settingsPage082==='categories')cmRender071();};
 const cmPrev082=cmRender071;cmRender071=function(){cmPrev082();const root=obEl('qaCategories');if(!root||!live)return;const head=root.querySelector('.row');if(head){const b=document.createElement('button');b.className='outline';b.textContent=t08('Quick Add layout','Atur catat cepat');b.onclick=customizeCats082;head.append(b);}};
-function initSettings082(){const root=obEl('settings'),title=root.querySelector('.page-title'),starting=Array.from(root.children).find(x=>x.querySelector('[onclick="starting07()"]')),prefs=obEl('prefs08'),appearance=Array.from(root.children).find(x=>x.querySelector('[onclick="toggleTheme()"]'));const panel=(el,id)=>{el.dataset.settingsPanel082=id;el.hidden=true;};panel(starting,'starting');panel(prefs,'preferences');panel(appearance,'appearance');panel(obEl('qaCategories'),'categories');panel(obEl('qaContexts'),'context');const back=document.createElement('button');back.id='settingsBack082';back.className='outline';back.style.marginBottom='12px';back.textContent='‹ Settings';back.onclick=settingsBack082;title.after(back);const index=document.createElement('div');index.id='settingsIndex082';back.after(index);const groups=[['Financial management','Keuangan',[['wealth','Wealth & wallets','Aset & rekening','wallet'],['credit','Credit cards','Kartu kredit','credit'],['pockets','Pocket savings','Kantong tabungan','pig'],['bills','Monthly bills','Tagihan rutin','calendar'],['projects','Projects & travel','Proyek & liburan','plane'],['targets','Budget targets','Target anggaran','chart']]],['Master data','Data utama',[['categories','Manage categories','Kelola kategori','grid'],['context','Manage context','Kelola konteks','list']]],['Personalization','Personalisasi',[['home','Customize home','Atur beranda','home'],['quick','Quick actions','Akses cepat','bolt'],['appearance','Appearance & privacy','Tampilan & privasi','settings'],['preferences','Language & sync interval','Bahasa & interval sync','settings']]],['Data & system','Data & sistem',[['starting','Financial Starting Point','Posisi keuangan awal','calendar'],['sync','Synchronization','Sinkronisasi','arrow'],['reports081','Export & Reports','Ekspor & laporan','list']]]];const build=()=>{index.innerHTML=groups.map(([en,id,items])=>'<p class="eyebrow" style="margin:20px 0 7px">'+e(t08(en,id))+'</p><div class="card settingsList082">'+items.map(([key,en,id,ic])=>'<button type="button" data-setting082="'+key+'">'+icon(ic)+'<span>'+e(t08(en,id))+'</span><span aria-hidden="true">›</span></button>').join('')+'</div>').join('');};index.onclick=ev=>{const key=ev.target.closest('[data-setting082]')?.dataset.setting082;if(!key)return;if(['wealth','credit','pockets','bills','projects','reports081'].includes(key))go(key);else if(key==='targets')liveConfig('targets');else if(key==='home')customize08();else if(key==='quick')quickCustomize081();else if(key==='sync')diagnostics082();else openSettings082(key);};const oldAppearanceButtons=appearance.querySelector('.live-actions');if(oldAppearanceButtons)oldAppearanceButtons.hidden=true;build();obEl('lang08').addEventListener('change',build);settingsReady082=true;settingsShow082();const diag=document.createElement('button');diag.className='outline';diag.textContent='Sync details';diag.onclick=diagnostics082;obEl('syncNow07').after(diag);}
+function initSettings082(){const root=obEl('settings'),title=root.querySelector('.page-title'),starting=Array.from(root.children).find(x=>x.querySelector('[onclick="starting07()"]')),prefs=obEl('prefs08'),appearance=Array.from(root.children).find(x=>x.querySelector('[onclick="toggleTheme()"]'));const panel=(el,id)=>{el.dataset.settingsPanel082=id;el.hidden=true;};panel(starting,'starting');panel(prefs,'preferences');panel(appearance,'appearance');panel(obEl('qaCategories'),'categories');panel(obEl('qaContexts'),'context');const back=document.createElement('button');back.id='settingsBack082';back.className='outline';back.style.marginBottom='12px';back.textContent='‹ Settings';back.onclick=settingsBack082;title.after(back);const index=document.createElement('div');index.id='settingsIndex082';back.after(index);const groups=[['Financial management','Keuangan',[['wealth','Wealth & wallets','Aset & rekening','wallet'],['credit','Credit cards','Kartu kredit','credit'],['pockets','Pocket savings','Kantong tabungan','pig'],['bills','Monthly bills','Tagihan rutin','calendar'],['projects','Projects & travel','Proyek & liburan','plane'],['targets','Budget targets','Target anggaran','chart']]],['Master data','Data utama',[['categories','Manage categories','Kelola kategori','grid'],['context','Manage context','Kelola konteks','list']]],['Personalization','Personalisasi',[['home','Customize home','Atur beranda','home'],['quick','Quick actions','Akses cepat','bolt'],['appearance','Appearance & privacy','Tampilan & privasi','settings'],['preferences','Language & sync interval','Bahasa & interval sync','settings']]],['Data & system','Data & sistem',[['starting','Financial Starting Point','Posisi keuangan awal','calendar'],['sync','Synchronization','Sinkronisasi','arrow'],['reports081','Export & Reports','Ekspor & laporan','list']]]];const build=()=>{index.innerHTML=groups.map(([en,id,items])=>'<p class="eyebrow" style="margin:20px 0 7px">'+e(t08(en,id))+'</p><div class="card settingsList082">'+items.map(([key,en,id,ic])=>'<button type="button" data-setting082="'+key+'">'+icon(ic)+'<span>'+e(t08(en,id))+'</span><span aria-hidden="true">›</span></button>').join('')+'</div>').join('');};index.onclick=ev=>{const key=ev.target.closest('[data-setting082]')?.dataset.setting082;if(!key)return;if(['wealth','credit','pockets','bills','projects','reports081'].includes(key))go(key);else if(key==='targets')liveConfig('targets');else if(key==='home')customize08();else if(key==='quick')quickCustomize081();else if(key==='sync')openSyncCenter090();else openSettings082(key);};const oldAppearanceButtons=appearance.querySelector('.live-actions');if(oldAppearanceButtons)oldAppearanceButtons.hidden=true;build();obEl('lang08').addEventListener('change',build);settingsReady082=true;settingsShow082();const diag=document.createElement('button');diag.className='outline';diag.textContent='Sync details';diag.onclick=openSyncCenter090;obEl('syncNow07').after(diag);}
 const navPrev082=navRender;navRender=function(){navPrev082();const b=obEl('mobileNav').querySelector('button:last-child');if(b){b.innerHTML=icon('settings')+t08('Settings','Pengaturan');b.classList.toggle('active',!['home','activity','budget'].includes(page));b.onclick=()=>go('settings');}};
 const goPrev082=go;go=function(id){if(id==='settings'){settingsPage082='';}goPrev082(id);if(id==='settings')settingsShow082();};
 const quickPrev082=quickDefs081;quickDefs081=function(){return [...quickPrev082(),['save','pig','Save','Menabung',()=>liveTxOpen({type:'POCKET_ADD'})],['invest','chart','Invest','Investasi',()=>liveTxOpen({type:'INVEST'})]];};
@@ -929,7 +1423,7 @@ obLoad=function(force=false){
  if(bootInFlight083||syncing07||onlineWrite07||onlineRead084||liveBusy||mmBusy||pdBusy)return;
  window.monoBootStarted061=true;clearTimeout(bootRetryTimer083);storage07=testStorage07();readPref08();
  if(!base07){const begin=performance.now(),old=cached07();bootMetrics084.cache=old?'invalid':'missing';
-  if(snapshotValid084(old)){try{verifiedAt084=Number(old.verifiedAt084)||0;ackSet084=new Set(Array.isArray(old.acked084)?old.acked084.filter(x=>typeof x==='string'):[]);cleanupAck084();setup07=old.setup;obState=old.setup;obState.connection.today=localToday07();obDraft=copy07(obState.draft);obApplyTheme();base07=copy07(old.live);lastSync07=old.at||'';ready07=true;obEl('obGate').hidden=true;document.body.classList.remove('onboarding-open');rebuild07();bootMetrics084.cache='rendered';}catch(err){base07=null;ready07=false;ackSet084.clear();verifiedAt084=0;error07='Cached view could not be opened: '+err.message;}}
+  if(snapshotValid084(old)){try{verifiedAt084=Number(old.verifiedAt084)||0;ackSet084=new Set(Array.isArray(old.acked084)?old.acked084.filter(x=>typeof x==='string'):[]);cleanupAck084();setup07=old.setup;obState=old.setup;obState.connection.today=localToday07();obDraft=copy07(obState.draft);obApplyTheme();base07=copy07(old.live);lastSync07=confirmedSyncLabel090();ready07=true;obEl('obGate').hidden=true;document.body.classList.remove('onboarding-open');rebuild07();bootMetrics084.cache='rendered';}catch(err){base07=null;ready07=false;ackSet084.clear();verifiedAt084=0;error07='Cached view could not be opened: '+err.message;}}
   bootMetrics084.cacheMs=Math.round(performance.now()-begin);
  }
  if(base07){const q=queue07();if(queueFault084){status07();return;}if(q.length){if(!storage07){error07='Local storage is read-only or full. Pending changes are retained; export the queue before recovery.';status07();return;}if(force)manualSync07();else due08();status07();return;}
@@ -942,15 +1436,43 @@ obLoad=function(force=false){
  if(!base07){obEl('obGate').hidden=false;document.body.classList.add('onboarding-open');obEl('obPanel').innerHTML='<div class="ob-loading"><h2>Opening MONO…</h2><p>Connecting to private data.</p>'+startupRecovery083()+'</div>';}
  bootInFlight083=true;bootMetrics084.bootRequests++;const started=performance.now(),ticket=++bootTicket061;status07();clearTimeout(bootTimer061);
  bootTimer061=setTimeout(()=>{if(ticket!==bootTicket061)return;++bootTicket061;bootError083(bootTicket061,{message:'Startup timed out. Cached data and queue retained.'});},65000);
- try{rawCall07('monoBoot083',null,r=>{if(ticket!==bootTicket061)return;clearTimeout(bootTimer061);bootInFlight083=false;bootRetry083=0;bootMetrics084.bootMs=Math.round(performance.now()-started);if(!snapshotValid084(r)){bootError083(ticket,{message:'Incomplete startup response'});return;}error07='';lastSync07=clock084(Date.now());bootDisplay07(r);due08();},err=>bootError083(ticket,err));}catch(err){bootError083(ticket,err);}
+ try{rawCall07('monoBoot083',null,r=>{if(ticket!==bootTicket061)return;clearTimeout(bootTimer061);bootInFlight083=false;bootRetry083=0;bootMetrics084.bootMs=Math.round(performance.now()-started);if(!snapshotValid084(r)){bootError083(ticket,{message:'Incomplete startup response'});return;}error07='';lastSync07=confirmedSyncLabel090();bootDisplay07(r);due08();},err=>bootError083(ticket,err));}catch(err){bootError083(ticket,err);}
 };
 window.addEventListener('online',()=>{if(!ready07||error07&&!syncing07)obLoad();});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ready07&&!syncing07&&!onlineWrite07&&!onlineRead084&&!bootInFlight083&&!liveBusy&&!mmBusy&&!pdBusy&&!queue07().length&&!queueFault084)obLoad();});
 const diagPrev083=diagnostics082;diagnostics082=function(){diagPrev083();const d=storageDiag083(),items=queue07();obEl('liveFields').insertAdjacentHTML('afterbegin','<p class="small">Storage: '+(d.ok?'writable':'unavailable')+' · snapshot '+(d.has?'present':'absent')+' · '+Math.round(d.bytes/1024)+' KB · '+d.n+' stored queue items. Preferences are device/browser scoped.</p><p class="small">Cache: '+e(bootMetrics084.cache)+' · render '+bootMetrics084.cacheMs+' ms · boot requests '+bootMetrics084.bootRequests+' · last boot '+(bootMetrics084.bootMs===null?'not requested / not completed':bootMetrics084.bootMs+' ms')+' · last confirmed '+e(verifiedAt084?new Date(verifiedAt084).toLocaleString():'unknown')+'</p>'+(queueFault084?'<p role="alert" class="ob-error">'+e(queueFault084)+'</p>':'')+'<details open><summary>Pending change details</summary>'+items.map(q=>{const t=base07?.transactions.find(x=>x.id===q.p.id),next=q.p.next;return '<p class="small">'+e(q.method==='monoEditOrdinary083'?'Transaction correction':q.method)+' · '+e(next?.name||q.p.name||t?.name||q.p.row?.name||q.p.id||'')+' · '+e(next?.date?(t?.date?t.date+' → ':'')+next.date:q.p.date||'')+' · '+e(q.qid===rejected07?'Rejected':q.qid===replayId084?'Needs review':'Queued')+'</p>';}).join('')+'</details>');};
 // Compact transaction row, without inline Edit button. Keyboard and tap both open the existing editor.
-function txRow083(t,withDate=true){const c=live.categories.find(x=>x.id===t.category),parent=c&&live.categories.find(x=>x.id===c.parent),idx=live.transactions.findIndex(x=>x.id===t.id),movement=!['EXPENSE','BILL','INCOME'].includes(t.type),badge=c?'<span class="bubble">'+qaCatIcon(parent||c)+'</span>':'<span class="bubble">'+icon(t.type==='TRANSFER'?'arrow':t.type==='CC_PAYMENT'?'credit':t.type==='INCOME'?'down':t.project?'plane':'list')+'</span>',source=t.historical?(t.project?'Budget only':'Historical record'):liveName(t.account),detail=[source,c?.name||({CC_PAYMENT:'Card payment',POCKET_ADD:'Savings',POCKET_RELEASE:'Withdrawal',INVEST:'Investment',TRANSFER:'Transfer'})[t.type]||t.type].filter(Boolean).join(' · ');return '<button type="button" class="tx083" onclick="liveEditTx('+idx+')" aria-label="Edit '+e(t.name)+'">'+badge+'<span class="tx083-text"><strong>'+e(t.name)+'</strong><small>'+e(detail)+'</small>'+(withDate||t.pending||t.currency!=='IDR'?'<small>'+e([withDate?qaDate(t.date):'',t.currency!=='IDR'?t.currency+' '+Number(t.amount).toLocaleString('en-US'):'',t.pending?'Pending':''].filter(Boolean).join(' · '))+'</small>':'')+'</span><span class="tx083-amount '+(movement?'neutral':t.type==='INCOME'?'in':'out')+' sensitive">'+rp(t.idr)+'</span></button>';}
-recent082=function(rows){return rows.length?rows.map(t=>txRow083(t)).join(''):'<p class="small">No transactions yet.</p>';};
-liveTxRows=function(rows){if(!rows.length)return '<p class="small">No transactions yet.</p>';const groups=new Map();for(const t of rows){if(!groups.has(t.date))groups.set(t.date,[]);groups.get(t.date).push(t);}return [...groups].map(([date,ts])=>'<div class="day08">'+e(new Intl.DateTimeFormat(prefs08.lang==='id'?'id-ID':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T00:00:00Z')))+'</div>'+ts.map(t=>txRow083(t,false)).join('')).join('');};
+const rowIndex090=new WeakMap();
+function txRow083(t,withDate=true){
+ let index=rowIndex090.get(live);
+ if(!index){
+  index={categories:new Map(live.categories.map(c=>[c.id,c])),rows:new Map(live.transactions.map((x,i)=>[x.id,i]))};
+  rowIndex090.set(live,index);
+ }
+ const c=index.categories.get(t.category),parent=c&&index.categories.get(c.parent);
+ const idx=index.rows.get(t.id),movement=!['EXPENSE','BILL','INCOME'].includes(t.type);
+ const badge=c?qaCatIcon(parent||c):icon(t.type==='TRANSFER'?'arrow':t.type==='CC_PAYMENT'?'credit':t.type==='INCOME'?'down':t.project?'plane':'list');
+ const source=t.historical?(t.project?'Budget only':'Historical record'):liveName(t.account);
+ const category=c?.name||({CC_PAYMENT:'Card payment',POCKET_ADD:'Savings',POCKET_RELEASE:'Withdrawal',INVEST:'Investment',TRANSFER:'Transfer'})[t.type]||t.type;
+ let phase=t.pending?'Pending':'';
+ try{
+  const direct=activityRecovery090;
+  if(direct&&(direct.id===t.id||direct.replaces===t.id))phase=recoveryOwner086?.phase||'Outcome uncertain';
+  else if(t.pending&&syncing07&&syncIds090.has(t.id))phase='Submitting';
+  else if(t.pending&&localStorage.getItem(txAttemptKey085(t.id))!==null)phase='Outcome uncertain';
+ }catch(_){}
+ const context=[withDate?qaDate(t.date):'',t.currency!=='IDR'?t.currency+' '+Number(t.amount).toLocaleString('en-US'):''].filter(Boolean).join(' · ');
+ return '<button type="button" class="tx083" onclick="liveEditTx('+idx+')" aria-label="Edit '+e(t.name)+'">'+
+  '<span class="bubble">'+badge+'</span><span class="tx083-text"><strong>'+e(t.name)+'</strong>'+
+  '<small class="txMeta090"><span>'+e(source)+'</span><span>'+e(category)+'</span></small>'+
+  (phase||context?'<small>'+e(context)+(phase?'<span class="txPhase090">'+e(phase)+'</span>':'')+'</small>':'')+
+  '</span><span class="tx083-amount '+(movement?'neutral':t.type==='INCOME'?'in':'out')+' sensitive">'+rp(t.idr)+'</span></button>';
+}
+let activityRecovery090=null;
+function refreshActivityRecovery090(){try{activityRecovery090=txRecovery085()?.p||null;}catch(_){activityRecovery090=null;}}
+
+recent082=function(rows){refreshActivityRecovery090();return rows.length?rows.map(t=>txRow083(t)).join(''):'<p class="small">No transactions yet.</p>';};
+liveTxRows=function(rows){refreshActivityRecovery090();if(!rows.length)return '<p class="small">No transactions yet.</p>';const groups=new Map();for(const t of rows){if(!groups.has(t.date))groups.set(t.date,[]);groups.get(t.date).push(t);}return [...groups].map(([date,ts])=>'<div class="day08">'+e(new Intl.DateTimeFormat(prefs08.lang==='id'?'id-ID':'en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(date+'T00:00:00Z')))+'</div>'+ts.map(t=>txRow083(t,false)).join('')).join('');};
 // Ordinary edits: stable ID, reversible local projection, exact server recalculation and conflict check.
 function ordinary083(t){return !!t&&['EXPENSE','INCOME','TRANSFER'].includes(t.type)&&!t.card&&!t.pocket&&!t.bill&&!t.purchase;}
 function ordSig083(t){return JSON.stringify([t.type,String(t.date),String(t.account||''),String(t.to||''),String(t.project||''),String(t.category||''),String(t.currency||'IDR'),Number(t.amount),Number(t.rate||1),!!t.historical,String(t.name||'').trim(),[...new Set((t.tags||[]).map(String))].sort()]);}
@@ -963,7 +1485,21 @@ apply08=function(d,q){const p=q.p,m=d.master;
  if(q.method==='monoSaveLive'&&Array.isArray(d.closedPeriods))check07(!d.closedPeriods.includes(period07(date08(p.date))),'Period is closed.');const out=applyPrev083(d,q);if(q.method==='monoAddMaster'&&p.type==='projects'){out.projectLines083=out.projectLines083||{};if(!out.projectLines083[p.requestId])out.projectLines083[p.requestId]=out.categories.filter(x=>x.project===p.requestId).map(x=>({id:x.id,name:x.name,amount:x.name==='Unallocated'?Number(p.row.budget||0):0,daily:false}));}return out;
 };
 const sendPrev083=liveSend;liveSend=function(method,p){if(storage07&&method==='monoSaveLive'&&p.replaces){const t=live.transactions.find(x=>x.id===p.replaces);if(ordinary083(t)&&(!p.void&&!sameFinancial081(t,p)||p.void)&&p.type===t.type&&!!p.historical===!!t.historical&&String(p.project||'')===String(t.project||'')&&!p.pocket&&!p.bill&&!p.purchase&&!live.master.cards.some(c=>c.account===p.account)&&Array.isArray(live.closedPeriods)){const next={...p,id:t.id,recordedAt:t.recordedAt||t.createdAt};delete next.replaces;queueEdit081('monoEditOrdinary083',{id:t.id,expected:ordSig083(t),next,void:!!p.void});return;}}if(['monoBudget083','monoEditOrdinary083'].includes(method)&&storage07){queueEdit081(method,p);return;}sendPrev083(method,p);};
-const oldUndo083=undoLast08;undoLast08=function(){if(syncing07||retryAt082||bootInFlight083||queueFault084){showToast('Sync confirmation required before undo.');return;}const q=queue07(),last=q.at(-1);if(last&&['monoBudget083','monoEditOrdinary083','monoProjectPlan083'].includes(last.method)&&last.qid===undo08&&!syncing07&&!retryAt082&&!bootInFlight083){localStorage.removeItem(key07+'q:'+last.qid);undo08='';rebuild07();showToast('Change undone');return;}oldUndo083();};
+const oldUndo083=undoLast08;
+undoLast08=function(){
+ txLock085(()=>{
+  const last=queue07().at(-1);
+  if(last&&localStorage.getItem(txAttemptKey085(last.qid))!==null){
+   showToast('This change may have been submitted. Check its sync outcome before cancelling.');return;
+  }
+  if(last?.method==='monoSaveLive'&&last.qid===undo08&&!syncing07&&!retryAt082&&!bootInFlight083&&!queueFault084){
+   resolveQueuedIntent086(last,true,err=>showToast('Cancellation was not confirmed. Pending change retained. '+(err?.message||'')));
+   return;
+  }
+  undoUnsent085(last);
+ },err=>showToast('Cancellation was not confirmed. Pending change retained. '+(err?.message||'')));
+};
+function undoUnsent085(last){if(syncing07||retryAt082||bootInFlight083||queueFault084){showToast('Sync confirmation required before undo.');return;}if(last&&['monoBudget083','monoEditOrdinary083','monoProjectPlan083'].includes(last.method)&&last.qid===undo08&&!syncing07&&!retryAt082&&!bootInFlight083){localStorage.removeItem(key07+'q:'+last.qid);undo08='';rebuild07();showToast('Change undone');return;}oldUndo083();};
 // Category budgets: root and optional child limits; no double-counting parent/child budget totals.
 function currentBudget083(c){return budgetRow083(live,c.id,livePeriod)||budgetRow083(live,c.id,'DEFAULT');}
 function categoryActual083(c,period){const ids=new Set([c.id,...live.categories.filter(x=>x.parent===c.id).map(x=>x.id)]);return liveSum(live.transactions.filter(t=>t.period===period&&!t.project&&['EXPENSE','BILL'].includes(t.type)&&ids.has(t.category)&&!t.pocket));}
@@ -979,16 +1515,21 @@ const reportPrev083=reports08;reports08=function(d,start,end,pending){const resu
 
 // v0.8.3d UI-only: category spending, budget and transactions in one drill-down.
 const trendsPrev083=qaTrends;
+let overBudget090=false;
 function categoryInsight083a(){
  const el=obEl('qaTrends'),all=live.transactions.filter(t=>!t.project&&['EXPENSE','BILL'].includes(t.type)),tx=all.filter(t=>t.period===livePeriod),income=liveSum(live.transactions.filter(t=>t.period===livePeriod&&t.type==='INCOME'&&!t.project)),cats=live.categories.filter(c=>c.scope==='PERSONAL'&&c.type==='EXPENSE'),roots=cats.filter(c=>!c.parent),ids=c=>new Set([c.id,...cats.filter(x=>x.parent===c.id).map(x=>x.id)]),match=(c,t)=>ids(c).has(t.category),visible=c=>c.active!==false||tx.some(t=>match(c,t)),selected=roots.find(c=>c.id===qaCatSelected),sub=selected&&cats.find(c=>c.id===qaSubSelected&&c.parent===selected.id),current=sub||selected;
- const activeRoots=roots.filter(visible),planned=Object.values(categoryPlanTotals083(live,livePeriod,income)).reduce((a,b)=>a+b,0),scale=Math.max(1,...activeRoots.map(c=>categoryActual083(c,livePeriod)));
- const rows=(items,kind)=>items.map(c=>{const b=currentBudget083(c),limit=budgetAmount083(b,income),a=categoryActual083(c,livePeriod),pct=limit>0?100*a/limit:limit===0&&a>0?100:0,fill=limit===null?100*a/scale:pct;return '<button type="button" class="ci083a-row" data-ci-kind="'+kind+'" data-ci-id="'+e(c.id)+'"><span class="ci083a-top"><span class="ci083a-label">'+qaCatIcon(c)+'<strong>'+e(c.name)+'</strong></span><span class="ci083a-amount sensitive">'+rp(a)+'</span><span aria-hidden="true">›</span></span>'+paceMeter083b(fill,limit!==null&&a>limit?'#b45362':limit!==null&&pct>=80?'#d8a46c':'#9acb72',limit>0?periodPace083b().fraction*100:null)+'<span class="ci083a-meta small"><span>'+(limit===null?'No budget set':'Budget '+rp(limit))+'</span><span class="sensitive">'+(limit===null?'':(a>limit?'Over ':'Left ')+rp(Math.abs(limit-a)))+'</span></span></button>';}).join('')||'<p class="small">No categories yet.</p>';
+ const activeRoots=roots.filter(visible).filter(c=>{
+  const budget=budgetAmount083(currentBudget083(c),income);
+  return !overBudget090||budget!==null&&categoryActual083(c,livePeriod)>budget;
+ }),planned=Object.values(categoryPlanTotals083(live,livePeriod,income)).reduce((a,b)=>a+b,0),scale=Math.max(1,...activeRoots.map(c=>categoryActual083(c,livePeriod)));
+ const rows=(items,kind)=>items.map(c=>{const b=currentBudget083(c),limit=budgetAmount083(b,income),a=categoryActual083(c,livePeriod),pct=limit>0?100*a/limit:limit===0&&a>0?100:0,fill=limit===null?100*a/scale:pct;return '<button type="button" class="ci083a-row" data-ci-kind="'+kind+'" data-ci-id="'+e(c.id)+'"><span class="ci083a-top"><span class="ci083a-label">'+qaCatIcon(c)+'<strong>'+e(c.name)+'</strong></span><span class="ci083a-amount sensitive">'+rp(a)+' <small>spent</small></span><span aria-hidden="true">›</span></span>'+paceMeter083b(fill,limit!==null&&a>limit?'#b45362':limit!==null&&pct>=80?'#d8a46c':'#9acb72',limit>0?periodPace083b().fraction*100:null)+'<span class="ci083a-meta small"><span>'+(limit===null?'No budget set':'Budget '+rp(limit))+'</span><span class="sensitive">'+(limit===null?'':(a>limit?'Over budget ':'Left to spend ')+rp(Math.abs(limit-a)))+'</span></span></button>';}).join('')||'<p class="small">No categories yet.</p>';
  if(!current){
-  el.innerHTML='<h2 class="card-title">'+e(t08('Expenses','Pengeluaran'))+'</h2>'+paceHeader083b()+'<div class="ci083a-summary"><div><span class="small">'+e(t08('Total regular expenses','Total pengeluaran rutin'))+'</span><strong class="sensitive">'+rp(liveSum(tx))+'</strong></div><div><span class="small">'+e(t08('Planned category budgets','Total anggaran kategori'))+'</span><strong class="sensitive">'+rp(planned)+'</strong></div></div><h3 class="ci083a-section">'+e(t08('Categories & budgets','Kategori & anggaran'))+'</h3><div class="ci083a-list">'+rows(activeRoots.sort((a,b)=>categoryActual083(b,livePeriod)-categoryActual083(a,livePeriod)),'category')+'</div><details class="ci083a-trend"><summary>'+e(t08('How budget bars work','Cara membaca grafik'))+'</summary><p class="small">'+e(t08('Expense total includes pocket-funded spending; budget bars exclude it and project expenses. Without a budget, bars compare spending across categories.','Total pengeluaran termasuk dana pocket; bar anggaran tidak termasuk pengeluaran pocket dan proyek. Tanpa anggaran, bar membandingkan pengeluaran antar kategori.'))+'</p></details>';
+  el.innerHTML='<h2 class="card-title">'+e(t08('Expenses','Pengeluaran'))+'</h2>'+paceHeader083b()+'<div class="ci083a-summary"><div><span class="small">'+e(t08('Total regular expenses','Total pengeluaran rutin'))+'</span><strong class="sensitive">'+rp(liveSum(tx))+'</strong></div><div><span class="small">'+e(t08('Planned category budgets','Total anggaran kategori'))+'</span><strong class="sensitive">'+rp(planned)+'</strong></div></div><h3 class="ci083a-section">'+e(t08('Categories & budgets','Kategori & anggaran'))+'</h3><label class="qa-tag"><input type="checkbox" id="overBudget090" '+(overBudget090?'checked':'')+'> Over budget only</label><div class="ci083a-list">'+rows(activeRoots.sort((a,b)=>categoryActual083(b,livePeriod)-categoryActual083(a,livePeriod)),'category')+'</div><details class="ci083a-trend"><summary>Monthly spending</summary>'+qaTrend(all,()=>true)+'</details><details class="ci083a-trend"><summary>'+e(t08('How budget bars work','Cara membaca grafik'))+'</summary><p class="small">'+e(t08('Expense total includes pocket-funded spending; budget bars exclude it and project expenses. Without a budget, bars compare spending across categories.','Total pengeluaran termasuk dana pocket; bar anggaran tidak termasuk pengeluaran pocket dan proyek. Tanpa anggaran, bar membandingkan pengeluaran antar kategori.'))+'</p></details>';
  }else{
   const b=currentBudget083(current),limit=budgetAmount083(b,income),a=categoryActual083(current,livePeriod),matched=tx.filter(t=>match(current,t)),funded=liveSum(matched.filter(t=>t.pocket)),children=!sub?cats.filter(c=>c.parent===selected.id&&visible(c)):[],pct=limit>0?100*a/limit:limit===0&&a>0?100:0;
-  el.innerHTML='<button type="button" class="outline ci083a-back" data-ci-back="'+(sub?'parent':'all')+'">← '+(sub?e(selected.name):'All categories')+'</button><div class="ci083a-detailhead"><div><h2 class="card-title">'+e(current.name)+'</h2><p class="small">'+e(qaMonthName(livePeriod))+'</p></div>'+(current.active===false?'':'<button type="button" class="outline" data-ci-budget="'+e(current.id)+'">'+(b?'Adjust budget':'Set budget')+'</button>')+'</div><div class="ci083a-summary"><div><span class="small">Spent</span><strong class="sensitive">'+rp(a)+'</strong></div><div><span class="small">Budget</span><strong class="sensitive">'+(limit===null?'—':rp(limit))+'</strong></div></div>'+(limit===null?'':''+paceMeter083b(pct,a>limit?'#b45362':pct>=80?'#d8a46c':'#9acb72',limit>0?periodPace083b().fraction*100:null)+'<p class="small sensitive">'+(a>limit?'Over budget ':'Remaining ')+rp(Math.abs(limit-a))+'</p>')+(children.length?'<h3 class="ci083a-section">Subcategories</h3>'+rows(children,'sub'):notesPanel084(current,t=>match(current,t),all,funded))+'<details class="ci083a-trend"><summary>6-period spending trend</summary>'+qaTrend(all,t=>match(current,t))+'</details>';
+  el.innerHTML='<button type="button" class="outline ci083a-back" data-ci-back="'+(sub?'parent':'all')+'">← '+(sub?e(selected.name):'All categories')+'</button><div class="ci083a-detailhead"><div><h2 class="card-title">'+e(current.name)+'</h2><p class="small">'+e(qaMonthName(livePeriod))+'</p></div>'+(current.active===false?'':'<button type="button" class="outline" data-ci-budget="'+e(current.id)+'">'+(b?'Adjust budget':'Set budget')+'</button>')+'</div><div class="ci083a-summary"><div><span class="small">Spent</span><strong class="sensitive">'+rp(a)+'</strong></div><div><span class="small">Budget</span><strong class="sensitive">'+(limit===null?'—':rp(limit))+'</strong></div></div>'+(limit===null?'':''+paceMeter083b(pct,a>limit?'#b45362':pct>=80?'#d8a46c':'#9acb72',limit>0?periodPace083b().fraction*100:null)+'<p class="small sensitive">'+(a>limit?'Over budget ':'Remaining ')+rp(Math.abs(limit-a))+'</p>')+(children.length?'<details open class="ci083a-trend"><summary>Subcategories</summary>'+rows(children.sort((a,b)=>categoryActual083(b,livePeriod)-categoryActual083(a,livePeriod)),'sub')+'</details>':notesPanel084(current,t=>match(current,t),all,funded)+'<details class="ci083a-trend"><summary>Transactions · '+matched.length+'</summary>'+liveTxRows(matched)+'</details>')+'<details class="ci083a-trend"><summary>Monthly spending</summary>'+qaTrend(all,t=>match(current,t)&&!t.pocket,current.id)+'</details>';
  }
+ const over=obEl('overBudget090');if(over)over.onchange=()=>{overBudget090=over.checked;qaTrends();obEl('overBudget090')?.focus();};
  el.querySelectorAll('[data-ci-kind]').forEach(x=>x.onclick=()=>x.dataset.ciKind==='category'?qaPickCategory(x.dataset.ciId):qaPickSub(x.dataset.ciId));
  el.querySelectorAll('[data-ci-back]').forEach(x=>x.onclick=()=>x.dataset.ciBack==='parent'?qaPickSub(''):qaInsightSet('category'));
  el.querySelectorAll('[data-ci-budget]').forEach(x=>x.onclick=()=>editBudget083(x.dataset.ciBudget));
@@ -1008,7 +1549,18 @@ function projectAdd083(){const id=pdId||trip083;if(id)liveTxOpen({type:'EXPENSE'
 function tripToggle083(){trip083=trip083===pdId?'':pdId;try{localStorage.setItem(key07+'trip083',trip083);}catch(_){}pdDraw();showToast(trip083?'Trip Mode active · Add opens project expense':'Personal mode active');}
 const addPrev083=openAdd;openAdd=function(project=''){const active=live?.master.projects.some(x=>x.id===trip083&&x.status!=='COMPLETED')?trip083:'';addPrev083(project||active||'');};
 // Project form: remove nonessential controls; preserve legacy funding if editing an existing record.
-const txFieldsPrev083=liveTxFields;liveTxFields=function(r){if(r.project&&!liveEdit&&r.currency!=='IDR'&&!r.rate){try{r.rate=localStorage.getItem(key07+'fx083:'+r.project+':'+r.currency)||'';}catch(_){}}txFieldsPrev083(r);if(r.project&&r.type==='EXPENSE'){const root=obEl('liveFields'),pk=root.querySelector('[data-ob="lv.pocket"]');if(pk&&!r.pocket)pk.closest('label').hidden=true;const details=root.querySelector('details');const hist=root.querySelector('[data-historical]');if(hist){const label=hist.closest('label');root.querySelector('.qa-accounts')?.after(label);label.title='Use only for costs not to be posted to a MONO wallet or card.';}const currency=root.querySelector('[data-ob="lv.currency"]'),rate=root.querySelector('[data-ob="lv.rate"]');const amount=root.querySelector('.qa-amount');if(currency?.tagName==='SELECT')amount.before(currency.closest('label'));if(rate)amount.after(rate.closest('label'));if(details)details.open=true;if(!liveEdit){root.querySelector('.qa-types')?.setAttribute('hidden','');root.querySelector('#qaExtraTypes')?.setAttribute('hidden','');const chips=root.querySelector('.qa-chips');if(chips){chips.hidden=true;if(chips.previousElementSibling?.classList.contains('qa-label'))chips.previousElementSibling.hidden=true;}}const prev=liveAction;liveAction=v=>{if(v.currency&&v.currency!=='IDR'&&Number(v.rate)>0)try{localStorage.setItem(key07+'fx083:'+r.project+':'+v.currency,String(v.rate));}catch(_){}prev(v);};}if(liveEdit&&ordinary083(live.transactions.find(x=>x.id===liveEdit))){const root=obEl('liveFields');const del=root.querySelector('[onclick="liveVoid()"]');if(del)del.disabled=false;for(const el of root.querySelectorAll('p.small'))if(el.textContent.includes('Sync before changing money')||el.textContent.includes('Sync dahulu untuk mengubah nominal'))el.textContent='Changes to this ordinary transaction are saved locally; linked transactions require online validation.';}};
+const txFieldsPrev083=liveTxFields;
+liveTxFields=function(r){
+ if(r.project&&!liveEdit&&r.currency!=='IDR'&&!r.rate)try{r.rate=localStorage.getItem(key07+'fx083:'+r.project+':'+r.currency)||'';}catch(_){}
+ txFieldsPrev083(r);
+ if(r.project&&r.type==='EXPENSE'){
+  const root=obEl('liveFields');
+  if(!liveEdit){root.querySelector('.qa-types')?.setAttribute('hidden','');root.querySelector('#qaExtraTypes')?.setAttribute('hidden','');}
+  const prev=liveAction;
+  liveAction=v=>{if(v.currency&&v.currency!=='IDR'&&Number(v.rate)>0)try{localStorage.setItem(key07+'fx083:'+r.project+':'+v.currency,String(v.rate));}catch(_){}prev(v);};
+ }
+};
+
 function projectExport083(){const id=pdId||trip083,p=live.master.projects.find(x=>x.id===id);if(!p)return;const tx=live.transactions.filter(t=>t.project===id&&t.type==='EXPENSE');const lines=live.projectLines083?.[id]||[];const sheets={Summary:[['Project','Budget IDR','Spent IDR','Remaining IDR'],[p.name,p.budget,liveSum(tx),p.budget-liveSum(tx)]],Categories:[['Category','Budget IDR','Spent IDR','Daily'],...lines.map(c=>[c.name,c.amount,liveSum(tx.filter(t=>t.category===c.id)),c.daily?'Yes':'No'])],Expenses:[['Date','Notes','Category','Currency','Original amount','Rate','IDR','Payment','Status'],...tx.map(t=>[t.date,t.name,live.categories.find(c=>c.id===t.category)?.name||'',t.currency,t.amount,t.rate,t.idr,t.historical?'Budget only':liveName(t.account),t.pending?'Pending':'Recorded'])]};const url=URL.createObjectURL(workbook08(sheets)),a=document.createElement('a');a.href=url;a.download='MONO-project-'+localToday07()+'.xlsx';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
 function projectLineSig083(l){return l?JSON.stringify([String(l.name),Number(l.amount),!!l.daily]):'';}
 function projectPlan083(){const p=live.master.projects.find(x=>x.id===pdId),lines=live.projectLines083?.[pdId];if(!p||!lines){showToast('Sync once to load category budgets.');return;}const id=p.id;let draft=lines.map(x=>({...x}));function html(){return '<p class="small">Total project budget is the sum of category limits. Existing unallocated funds are preserved until you redistribute them. Check Daily for categories included in the allowance.</p><div id="projectPlanRows083">'+draft.map((l,i)=>'<div class="budget083" data-line083="'+i+'"><label class="ob-field"><span>Category</span><input data-name083 value="'+e(l.name)+'" '+(l.name==='Unallocated'?'readonly':'')+' maxlength="60"></label><div class="row"><label class="ob-field"><span>Budget IDR</span><input data-amount083 type="number" min="0" step="1" value="'+l.amount+'"></label><label><input type="checkbox" data-daily083 '+(l.daily?'checked':'')+'> Daily</label></div></div>').join('')+'</div><button type="button" class="outline" id="newProjectCat083">+ Category</button><p id="planTotal083" class="small"></p>';}
@@ -1039,7 +1591,11 @@ function paceMeter083b(fill,color,marker=null,target=null){
  const p=periodPace083b(),clamp=n=>Math.max(0,Math.min(100,Number(n)||0)),pos=n=>'left:clamp(2px,'+clamp(n)+'%,calc(100% - 2px))';
  return '<span class="progress pace083b-meter"><span style="width:'+clamp(fill)+'%;background:'+color+'"></span>'+(target!==null?'<i class="pace083b-target" style="'+pos(target)+'" title="Full-period target"></i>':'')+(p.active&&marker!==null?'<i class="pace083b-today" style="'+pos(marker)+'" title="Today: day '+p.elapsed+' of '+p.days+'" aria-label="Today benchmark"></i>':'')+'</span>';
 }
-function paceHeader083b(){const p=periodPace083b();return '<div class="pace083b-head"><div class="row"><strong>'+(p.active?'Today · '+e(qaDate(p.today)):p.elapsed===0?'Upcoming period':'Completed period')+'</strong><span>'+p.elapsed+' / '+p.days+' days · '+(p.fraction*100).toFixed(1)+'%</span></div>'+paceMeter083b(p.fraction*100,'#9acb72')+'<p class="small">'+(p.active?'Dashed marker on budget bars = pro-rata target through today. A guide, not a limit; fixed bills and advance savings may be paid early.':'Period time elapsed. Today marker applies only to the current financial period.')+'</p></div>';}
+function paceHeader083b(){
+ const p=periodPace083b(),label=p.active?Math.max(0,p.days-p.elapsed)+' days remaining':p.elapsed===0?'Upcoming period':'Period ended';
+ return '<div class="pace083b-head"><div class="row"><strong>'+e(label)+'</strong><span>'+p.elapsed+' / '+p.days+' days</span></div>'+paceMeter083b(p.fraction*100,'#9acb72')+'</div>';
+}
+
 let oiFilter083b='',oiKey083b='';
 const setInsightPrev083b=qaInsightSet;qaInsightSet=function(mode){oiFilter083b='';oiKey083b='';setInsightPrev083b(mode);};
 function otherInsights083b(){
@@ -1049,11 +1605,11 @@ function otherInsights083b(){
  if(qaInsightMode==='context'){
   const tag=live.tags.find(t=>t.id===qaContextSelected),cats=live.categories.filter(c=>c.scope==='PERSONAL'&&c.type==='EXPENSE'),roots=cats.filter(c=>!c.parent),catMatch=(c,t)=>t.category===c.id||cats.some(x=>x.parent===c.id&&x.id===t.category);
   if(!tag){html=head('Spending by context','Tags can overlap; totals are not additive')+qaBars(live.tags.filter(t=>t.active!==false||tx.some(x=>(x.tags||[]).includes(t.id))).map(t=>({id:t.id,name:t.name,amount:liveSum(tx.filter(x=>(x.tags||[]).includes(t.id)))})).sort((a,b)=>b.amount-a.amount),'context');}
-  else {const contextTx=tx.filter(t=>(t.tags||[]).includes(tag.id)),chosen=roots.find(c=>c.id===oiFilter083b);html='<button class="outline" data-back="context">← All contexts</button>'+head(tag.name,rp(liveSum(contextTx)))+qaBars(roots.map(c=>({id:c.id,name:c.name,amount:liveSum(contextTx.filter(t=>catMatch(c,t)))})).filter(x=>x.amount>0).sort((a,b)=>b.amount-a.amount),'contextcat',liveSum(contextTx));if(chosen)html+='<button type="button" class="outline" data-oi-clear>← All '+e(tag.name)+' categories</button>';html+='<details class="ci083a-trend"><summary>6-period spending trend</summary>'+qaTrend(all,t=>(t.tags||[]).includes(tag.id)&&(!chosen||catMatch(chosen,t)))+'</details>';}
+  else {const contextTx=tx.filter(t=>(t.tags||[]).includes(tag.id)),chosen=roots.find(c=>c.id===oiFilter083b);html='<button class="outline" data-back="context">← All contexts</button>'+head(tag.name,rp(liveSum(contextTx)))+qaBars(roots.map(c=>({id:c.id,name:c.name,amount:liveSum(contextTx.filter(t=>catMatch(c,t)))})).filter(x=>x.amount>0).sort((a,b)=>b.amount-a.amount),'contextcat',liveSum(contextTx));if(chosen)html+='<button type="button" class="outline" data-oi-clear>← All '+e(tag.name)+' categories</button>';html+='<details class="ci083a-trend"><summary>Monthly spending</summary>'+qaTrend(all,t=>(t.tags||[]).includes(tag.id)&&(!chosen||catMatch(chosen,t)))+'</details>';const shown=chosen?contextTx.filter(t=>catMatch(chosen,t)):contextTx;html+='<details class="ci083a-trend" open><summary>Transactions · '+shown.length+'</summary>'+liveTxRows(shown)+'</details>';}
  }else if(qaInsightMode==='budget'){
   const groupRows=k=>k==='SINKING'?periodTx.filter(t=>['POCKET_ADD','POCKET_RELEASE'].includes(t.type)):k==='WEALTH'?periodTx.filter(t=>t.type==='INVEST'):tx.filter(t=>t.group===k&&!t.pocket);
   const actual=k=>k==='SINKING'?liveSum(groupRows(k).filter(t=>t.type==='POCKET_ADD'))-liveSum(groupRows(k).filter(t=>t.type==='POCKET_RELEASE')):liveSum(groupRows(k));
-  html=head('Allocation · actual vs target','Income '+rp(income))+'<p class="small">Solid marker = full-period target; dashed = today’s pro-rata share of that target. Pocket-funded expenses excluded.</p><div class="qa-bars">'+Object.entries(obGroups).map(([k,v])=>{const a=actual(k),target=live.targets[k],pct=income?a/income*100:0,has=income>0&&target!==undefined&&target!==null&&target!==''&&Number.isFinite(Number(target)),scale=Math.max(100,pct,has?Number(target):0);return '<div class="qa-barline sensitive"><div class="row"><strong>'+e(v)+'</strong><span>'+rp(a)+'</span></div>'+paceMeter083b(100*pct/scale,has&&pct>target&&['NEEDS','LIFESTYLE','GIVING'].includes(k)?'#b45362':'#9acb72',has&&Number(target)>0?100*Number(target)*periodPace083b().fraction/scale:null,has?100*Number(target)/scale:null)+'<div class="row small"><span>Actual '+(income?pct.toFixed(1)+'%':'—')+'</span><span>Target '+(has?target+'%':'—')+'</span></div></div>';}).join('')+'</div><button class="outline" onclick="liveConfig(\'targets\')">Edit allocation targets</button>';
+  html=head('Allocation · actual vs target','Income '+rp(income))+'<p class="small">Pocket-funded expenses excluded.</p><div class="qa-bars">'+Object.entries(obGroups).map(([k,v])=>{const a=actual(k),target=live.targets[k],pct=income?a/income*100:0,has=income>0&&target!==undefined&&target!==null&&target!==''&&Number.isFinite(Number(target)),scale=Math.max(100,pct,has?Number(target):0);return '<div class="qa-barline sensitive"><div class="row"><strong>'+e(v)+'</strong><span>'+rp(a)+'</span></div>'+paceMeter083b(100*pct/scale,has&&pct>target&&['NEEDS','LIFESTYLE','GIVING'].includes(k)?'#b45362':'#9acb72',has&&Number(target)>0?100*Number(target)*periodPace083b().fraction/scale:null,has?100*Number(target)/scale:null)+'<div class="row small"><span>Actual '+(income?pct.toFixed(1)+'%':'—')+'</span><span>Target '+(has?target+'%':'—')+'</span></div></div>';}).join('')+'</div><button class="outline" onclick="liveConfig(\'targets\')">Edit allocation targets</button>';
  }else{
   const inc=periodTx.filter(t=>t.type==='INCOME'),proj=periodTx.filter(t=>t.project&&t.type==='EXPENSE'),sets={income:inc,regular:tx,project:proj,combined:[...tx,...proj]},labels={income:'Income',regular:'Regular expenses',project:'Project expenses',combined:'Combined expenses'};
   html=head('Cash flow','Actual recorded amounts')+qaBars(Object.keys(sets).map(k=>({id:k,name:labels[k],amount:liveSum(sets[k])})))+'<p class="small">Transfers and card repayments are not expenses. Investments and pocket allocations appear in Financial allocation.</p>';
@@ -1064,7 +1620,7 @@ function otherInsights083b(){
  el.querySelectorAll('[data-oi-clear]').forEach(x=>x.onclick=()=>{oiFilter083b='';qaTrends();});
 }
 // Reuse the existing dropdown and category view; replace only the Other Insights content.
-const trendsPrev083b=qaTrends;qaTrends=function(){trendsPrev083b();if(page!=='budget'||!live)return;const el=obEl('qaTrends');if(!el)return;if(qaInsightMode!=='category')otherInsights083b();const h=el.querySelector('h2');if(h&&(qaInsightMode!=='category'||moneyTab083d==='expense'&&qaCatSelected))h.insertAdjacentHTML('afterend',paceHeader083b());};
+const trendsPrev083b=qaTrends;qaTrends=function(){trendsPrev083b();if(page!=='budget'||!live)return;const el=obEl('qaTrends');if(!el)return;if(qaInsightMode!=='category')otherInsights083b();const h=el.querySelector('h2');if(h&&(qaInsightMode!=='category'||moneyTab083d==='expense'&&qaCatSelected))(h.closest('.ci083a-detailhead')||h).insertAdjacentHTML('afterend',paceHeader083b());};
 
 
 // v0.8.3d: explicit budget removal, plus income source drilldown.
@@ -1078,8 +1634,8 @@ const editBudgetPrev083c=editBudget083;editBudget083=function(id){editBudgetPrev
 
 // v0.8.3d — presentation only. Keep v0.8.3c RPCs and local queue unchanged.
 let moneyTab083d='expense';
-function incomeView083d(){const el=obEl('qaTrends'),all=live.transactions.filter(t=>t.type==='INCOME'&&!t.project),tx=all.filter(t=>t.period===livePeriod);if(incomeSelected083c&&incomeRows083c().some(g=>g.id===incomeSelected083c)){categoryInsight083a();obEl('incomeBack083c').textContent=t08('← All income sources','← Semua sumber pemasukan');const g=incomeRows083c().find(g=>g.id===incomeSelected083c);const ids=new Set([g.id,...live.categories.filter(c=>c.type==='INCOME'&&c.parent===g.id).map(c=>c.id)]);const predicate=g.id==='__uncategorized_income__'?t=>!live.categories.some(c=>c.id===t.category&&c.type==='INCOME'&&c.scope==='PERSONAL'):t=>ids.has(t.category);el.insertAdjacentHTML('beforeend','<details class="ci083a-trend"><summary>'+e(t08('6-period income trend','Tren pemasukan 6 periode'))+'</summary>'+qaTrend(all,predicate).replace('recorded spending','recorded income')+'</details>');return;}
- incomeSelected083c='';el.innerHTML='<h2 class="card-title">'+e(t08('Income','Uang masuk'))+'</h2><div class="income083d-summary"><span class="small">'+e(t08('Total income','Total pemasukan'))+'</span><strong class="sensitive">'+rp(liveSum(tx))+'</strong></div><h3 class="ci083a-section">'+e(t08('Income sources','Sumber pemasukan'))+'</h3>'+incomeBars083c()+'<details class="ci083a-trend"><summary>'+e(t08('6-period income trend','Tren pemasukan 6 periode'))+'</summary>'+qaTrend(all,()=>true).replace('recorded spending','recorded income')+'</details>';el.querySelectorAll('[data-income083c]').forEach(b=>b.onclick=()=>{incomeSelected083c=b.dataset.income083c;qaTrends();});}
+function incomeView083d(){const el=obEl('qaTrends'),all=live.transactions.filter(t=>t.type==='INCOME'&&!t.project),tx=all.filter(t=>t.period===livePeriod);if(incomeSelected083c&&incomeRows083c().some(g=>g.id===incomeSelected083c)){categoryInsight083a();obEl('incomeBack083c').textContent=t08('← All income sources','← Semua sumber pemasukan');const g=incomeRows083c().find(g=>g.id===incomeSelected083c);const ids=new Set([g.id,...live.categories.filter(c=>c.type==='INCOME'&&c.parent===g.id).map(c=>c.id)]);const predicate=g.id==='__uncategorized_income__'?t=>!live.categories.some(c=>c.id===t.category&&c.type==='INCOME'&&c.scope==='PERSONAL'):t=>ids.has(t.category);el.insertAdjacentHTML('beforeend','<details class="ci083a-trend"><summary>'+e(t08('Monthly income','Pemasukan bulanan'))+'</summary>'+qaTrend(all,predicate).replace('recorded spending','recorded income')+'</details>');return;}
+ incomeSelected083c='';el.innerHTML='<h2 class="card-title">'+e(t08('Income','Uang masuk'))+'</h2><div class="income083d-summary"><span class="small">'+e(t08('Total income','Total pemasukan'))+'</span><strong class="sensitive">'+rp(liveSum(tx))+'</strong></div><h3 class="ci083a-section">'+e(t08('Income sources','Sumber pemasukan'))+'</h3>'+incomeBars083c()+'<details class="ci083a-trend"><summary>'+e(t08('Monthly income','Pemasukan bulanan'))+'</summary>'+qaTrend(all,()=>true).replace('recorded spending','recorded income')+'</details>';el.querySelectorAll('[data-income083c]').forEach(b=>b.onclick=()=>{incomeSelected083c=b.dataset.income083c;qaTrends();});}
 function switchMoney083d(tab,focus=false){if(!['income','expense'].includes(tab))return;moneyTab083d=tab;qaCatSelected='';qaSubSelected='';incomeSelected083c='';prefs08.moneyTab083d=tab;try{writePref08();}catch(err){showToast(err.message);}qaTrends();if(focus)document.querySelector('[data-money083d="'+tab+'"]').focus();}
 const trendsBefore083d=qaTrends;
 qaTrends=function(){if(page!=='budget'||!live)return;trendsBefore083d();const el=obEl('qaTrends');if(!el)return;
@@ -1096,9 +1652,9 @@ function initPeriod083d(){const title=obEl('budget').querySelector('.page-title'
 function initFeedback083d(){const prefs=obEl('prefs08');const section=document.createElement('div');section.className='feedback083d';section.innerHTML='<h3>'+e(t08('Touch & feedback','Sentuhan & respons'))+'</h3><label class="feedback083d-row"><span>'+e(t08('Button animations','Animasi tombol'))+'</span><input type="checkbox" id="motion083d"></label><label class="feedback083d-row"><span>'+e(t08('Vibration (if supported)','Getaran (jika didukung)'))+'</span><input type="checkbox" id="vibration083d"></label><p class="small" id="feedbackHint083d"></p>';prefs.append(section);const motion=obEl('motion083d'),vib=obEl('vibration083d'),supported=typeof navigator.vibrate==='function';motion.checked=prefs08.motion083d!==false;vib.checked=supported&&prefs08.vibration083d===true;vib.disabled=!supported;obEl('feedbackHint083d').textContent=supported?t08('Optional light vibration on button taps.','Getaran ringan opsional saat menekan tombol.'):t08('This browser does not expose vibration for buttons. Visual feedback is still available.','Browser ini tidak mendukung getaran tombol. Respons visual tetap tersedia.');document.body.classList.toggle('noMotion083d',!motion.checked);motion.onchange=()=>{prefs08.motion083d=motion.checked;document.body.classList.toggle('noMotion083d',!motion.checked);try{writePref08();}catch(err){showToast(err.message);}};vib.onchange=()=>{prefs08.vibration083d=vib.checked;try{writePref08();}catch(err){showToast(err.message);}};document.addEventListener('click',ev=>{if(!ev.isTrusted||!supported||prefs08.vibration083d!==true)return;const b=ev.target.closest('button:not(:disabled),[role="tab"],.tx083');if(b){try{navigator.vibrate(8);}catch(_){}}},true);}
 // ===== v0.8.4: Insights navigation reset, Smart Notes suggestions, notes analytics (frontend only) =====
 let activityNote084=null,noteView084=null,noteDraw084=null;
-function resetInsights084(){qaInsightMode='category';qaCatSelected='';qaSubSelected='';qaContextSelected='';incomeSelected083c='';oiFilter083b='';oiKey083b='';}
+function resetInsights084(){overBudget090=false;qaInsightMode='category';qaCatSelected='';qaSubSelected='';qaContextSelected='';incomeSelected083c='';oiFilter083b='';oiKey083b='';}
 const goPrev084=go;
-go=function(id){const from=page;if(from==='budget'&&id!=='budget')resetInsights084();if(from==='activity'&&id!=='activity')activityNote084=null;goPrev084(id);};
+go=function(id){const from=page;if(from==='budget'&&id!=='budget')resetInsights084();if(from==='activity'&&id!=='activity')activityNote084=null;if(from==='wealth'&&id!=='wealth')investmentDetail090='';goPrev084(id);};
 
 // Notes normalisation: trim, collapse whitespace, case-insensitive. Stored history is never rewritten.
 const noteNorm084=s=>String(s==null?'':s).normalize('NFKC').replace(/\s+/g,' ').trim().toLowerCase();
@@ -1148,11 +1704,11 @@ function bindNotes084(o){
   index=index||noteIndex084(o.family);
   list=noteSuggest084(index,o.getCat(),v);
   box.hidden=!list.length;
-  const html=list.length?'<span class="small">'+e(t08('Notes','Catatan'))+'</span>'+list.map((g,i)=>'<button type="button" class="note084-chip" data-i="'+i+'">'+e(g.label)+'</button>').join(''):'';
+  const html=list.length?list.map((g,i)=>'<button type="button" class="note084-chip" data-i="'+i+'">'+e(g.label)+'</button>').join(''):'';
   if(html!==shown){shown=html;box.innerHTML=html;}
  };
  box.addEventListener('mousedown',ev=>ev.preventDefault());
- box.addEventListener('click',ev=>{const b=ev.target.closest('[data-i]'),g=b&&list[Number(b.dataset.i)];if(!g)return;input.value=g.label.slice(0,60);hold=true;box.hidden=true;shown='';box.innerHTML='';});
+ box.addEventListener('click',ev=>{const b=ev.target.closest('[data-i]'),g=b&&list[Number(b.dataset.i)];if(!g)return;input.value=g.label.slice(0,input.maxLength>0?input.maxLength:120);hold=true;box.hidden=true;shown='';box.innerHTML='';});
  input.addEventListener('input',()=>{touched=true;hold=false;draw();});
  noteDraw084=draw;draw();
 }
@@ -1160,8 +1716,8 @@ function bindNotes084(o){
 const noteFieldsPrev084=liveTxFields;
 liveTxFields=function(r){
  noteDraw084=null;noteFieldsPrev084(r);
- try{const host=obEl('liveFields'),kind=host.querySelector('[data-ob="lv.type"]')?.value,input=host.querySelector('[data-ob="lv.name"]'),det=host.querySelector('details.qa-details');
-  if(input&&det&&['EXPENSE','INCOME','BILL'].includes(kind))bindNotes084({family:kind==='INCOME'?'INCOME':'EXPENSE',input,getCat:()=>host.querySelector('[data-ob="lv.category"]')?.value||'',place:box=>det.parentNode.insertBefore(box,det)});
+ try{const host=obEl('liveFields'),kind=host.querySelector('[data-ob="lv.type"]')?.value,input=host.querySelector('[data-ob="lv.name"]'),label=input?.closest('label');
+  if(label&&['EXPENSE','INCOME','BILL'].includes(kind))bindNotes084({family:kind==='INCOME'?'INCOME':'EXPENSE',input,getCat:()=>host.querySelector('[data-ob="lv.category"]')?.value||'',place:box=>label.after(box)});
  }catch(err){console.error('Notes suggestions unavailable',err);}
 };
 const noteMetaPrev084=editMeta081;
@@ -1179,13 +1735,14 @@ function notesPanel084(current,matchFn,all,funded){
   if(t.status==='VOID'||!ps.includes(t.period)||!matchFn(t))continue;
   const k=noteKeyOf084(t,defaults),amt=Number(t.idr||0);
   if(!k){if(t.period===cur){plain.n++;plain.total+=amt;}continue;}
-  let g=byKey.get(k.key);if(!g){g={key:k.key,variants:new Map(),per:Object.fromEntries(ps.map(p=>[p,{n:0,total:0}]))};byKey.set(k.key,g);}
+  let g=byKey.get(k.key);if(!g){g={key:k.key,variants:new Map(),last:'',per:Object.fromEntries(ps.map(p=>[p,{n:0,total:0}]))};byKey.set(k.key,g);}
   const v=g.variants.get(k.label)||{n:0,last:''},d=String(t.date||'');v.n++;if(d>v.last)v.last=d;g.variants.set(k.label,v);
-  const s=g.per[t.period];s.n++;s.total+=amt;
+  if(t.period===cur&&d>g.last)g.last=d;const s=g.per[t.period];s.n++;s.total+=amt;
  }
- const groups=[...byKey.values()].filter(g=>g.per[cur].n>0).map(g=>({key:g.key,label:noteBestLabel084(g.variants),n:g.per[cur].n,total:g.per[cur].total,avg:Math.round(g.per[cur].total/g.per[cur].n),per:ps.map(p=>g.per[p]),prev:g.per[ps[4]]})).sort((a,b)=>b.total-a.total||b.n-a.n||a.key.localeCompare(b.key));
+ const groups=[...byKey.values()].filter(g=>g.per[cur].n>0).map(g=>({key:g.key,label:noteBestLabel084(g.variants),n:g.per[cur].n,total:g.per[cur].total,avg:Math.round(g.per[cur].total/g.per[cur].n),last:g.last})).sort((a,b)=>b.total-a.total||b.n-a.n||a.key.localeCompare(b.key));
  noteView084={cat:current,groups};
- const row=(g,i)=>{const max=Math.max(1,...g.per.map(x=>x.total));return '<button type="button" class="note084-row" data-note084="'+i+'"><span class="note084-top"><strong>'+e(g.label)+'</strong><span class="sensitive">'+rp(g.total)+'</span><span aria-hidden="true">›</span></span><span class="note084-meta small"><span>'+g.n+' '+e(t08(g.n===1?'transaction':'transactions','transaksi'))+' · '+e(t08('avg','rata-rata'))+' <span class="sensitive">'+rp(g.avg)+'</span></span><span>'+e(t08('Previous period','Periode lalu'))+': '+(g.prev.n?'<span class="sensitive">'+g.prev.n+'× · '+rp(g.prev.total)+'</span>':'—')+'</span></span><span class="note084-spark sensitive" role="img" aria-label="'+e(t08('Six-period history','Histori 6 periode'))+'">'+g.per.map((x,j)=>'<i class="'+(j===5?'on':'')+'" style="height:'+(x.total?Math.max(2,Math.round(22*x.total/max)):2)+'px" title="'+e(qaMonthName(ps[j],true)+' · '+x.n+'× · '+rp(x.total))+'"></i>').join('')+'</span></button>';};
+ const row=(g,i)=>'<button type="button" class="note084-row" data-note084="'+i+'"><span class="note084-top"><strong>'+e(g.label)+'</strong><span class="sensitive">'+rp(g.total)+'</span><span aria-hidden="true">›</span></span><span class="note084-meta small"><span>'+g.n+' '+e(t08(g.n===1?'transaction':'transactions','transaksi'))+' · '+e(t08('avg','rata-rata'))+' <span class="sensitive">'+rp(g.avg)+'</span></span><span>'+e(qaDate(g.last))+'</span></span></button>';
+
  const top=groups.slice(0,8),rest=groups.slice(8,38),hidden=Math.max(0,groups.length-38);
  return '<div class="note084"><h3 class="ci083a-section">'+e(t08('Notes','Catatan'))+' <span class="small">· '+groups.length+'</span></h3>'+(funded?'<p class="small">'+e(t08('Includes '+rp(funded)+' paid from pockets (excluded from budget use).','Termasuk '+rp(funded)+' dibayar dari pocket (tidak dihitung pada anggaran).'))+'</p>':'')
   +(groups.length?top.map(row).join('')+(rest.length?'<details class="ci083a-trend"><summary>'+e(t08('Show '+rest.length+' more','Lihat '+rest.length+' lainnya'))+'</summary>'+rest.map((g,i)=>row(g,i+8)).join('')+(hidden?'<p class="small">'+e(t08(hidden+' smaller groups not shown.',hidden+' kelompok kecil tidak ditampilkan.'))+'</p>':'')+'</details>':''):'<p class="small">'+e(t08('No notes recorded in this period. Add a note when logging a transaction to see patterns here.','Belum ada catatan pada periode ini. Tambahkan catatan saat mencatat transaksi untuk melihat pola.'))+'</p>')
@@ -1197,7 +1754,95 @@ function noteActivityPredicate084(){if(!activityNote084)return()=>true;const a=a
 function noteChip084(){if(!activityNote084)return '';const a=activityNote084;return '<div class="note084-chipbar"><span class="small">'+e(t08('Notes','Catatan'))+': <strong>'+e(a.label)+'</strong> · '+e(a.catName)+'</span><button type="button" class="outline" onclick="clearActivityNote084()">'+e(t08('Clear','Hapus filter'))+'</button></div>';}
 function clearActivityNote084(){activityNote084=null;render();}
 
-readPref08();moneyTab083d=prefs08.moneyTab083d==='income'?'income':'expense';initHome08();prefsPanel08();initReports081();initPeriod083d();initFeedback083d();initSettings082();navRender();obLoad();
+
+function openSyncCenter090(){
+ if(page!=='settings')go('settings');
+ openSettings082('sync');
+}
+function syncPhase090(q){
+ if(syncing07&&syncIds090.has(q.qid))return 'Submitting';
+ try{
+  if(localStorage.getItem(recoveryHold086+q.qid)!==null)return 'Needs review';
+  if(localStorage.getItem(txAttemptKey085(q.qid))!==null)return 'Outcome uncertain';
+ }catch(_){return 'Outcome uncertain';}
+ return 'Pending';
+}
+function syncAge090(at){
+ if(!Number.isFinite(at))return 'Unknown';
+ const minutes=Math.max(0,Math.floor((Date.now()-at)/60000));
+ if(minutes<1)return 'Less than a minute';
+ if(minutes<60)return minutes+' min';
+ if(minutes<1440)return Math.floor(minutes/60)+' hr';
+ return Math.floor(minutes/1440)+' days';
+}
+function syncDetail090(p,label,note=''){
+ const original=base07?.transactions.find(t=>t.id===(p.replaces||p.id));
+ const tx={...original,...p,...p.next};
+ const account=live?.master.accounts.find(a=>a.id===tx.account)||live?.master.cards.find(c=>c.account===tx.account);
+ const amount=Number(tx.amount);
+ const formatted=tx.amount!=null&&Number.isFinite(amount)
+  ?(/^[A-Z]{3}$/.test(tx.currency)&&tx.currency!=='IDR'?new Intl.NumberFormat(undefined,{style:'currency',currency:tx.currency}).format(amount):rp(amount)):'';
+ return '<div class="sync090-detail"><div><strong>'+e(tx.name||p.row?.name||'Queued change')+
+  '</strong><div class="small">'+[tx.date,account?.name].filter(Boolean).map(e).join(' · ')+'</div></div>'+
+  '<span class="sensitive">'+e(formatted)+'</span><small>'+e(label)+(note?' · '+e(note):'')+'</small></div>';
+}
+function syncActivityNotice090(){
+ try{
+  if(txRecovery085()||rejected07||archivedCount090)return '<p class="small"><button type="button" class="outline" onclick="openSyncCenter090()">Review unresolved changes</button></p>';
+ }catch(_){return '<p class="small">Recovery storage is unavailable.</p>';}
+ return '';
+}
+function drawSyncCenter090(){
+ const panel=obEl('syncCenter090');
+ if(!panel||page!=='settings'||settingsPage082!=='sync')return;
+ const queued=queue07(),clock=Date.now();
+ let direct=null,archives=[],directAt=null,confirmedAt=0,storageError='';
+ try{
+  direct=txRecovery085();archives=recoveryArchives086();
+  const record=JSON.parse(localStorage.getItem(txRecoveryKey085+':at')||'null');
+  if(direct&&record?.id===direct.p.id)directAt=record.at;
+  confirmedAt=Number(localStorage.getItem(key07+'confirmedSync090')||0);
+ }catch(_){storageError='Recovery storage is unavailable. Keep this browser’s data.';}
+ const phases=queued.map(q=>syncPhase090(q));
+ const pending=phases.filter(s=>s==='Pending').length;
+ const uncertain=phases.filter(s=>s==='Outcome uncertain'||s==='Needs review').length+(direct&&!recoveryOwner086?1:0);
+ const active=phases.filter(s=>s==='Submitting').length;
+ const oldest=queued.length?Math.min(...queued.map(q=>q.at),directAt??clock):directAt;
+ const unresolved=queued.length||direct||archives.length||queueFault084||storageError;
+ const label=syncing07?'Synchronizing':recoveryOwner086?recoveryOwner086.phase:unresolved?(uncertain||archives.length||queueFault084||storageError||error07?'Changes need attention':'Pending synchronization'):ready07&&storage07?'All changes synced':'Waiting for connection or storage';
+ const body=panel.querySelector('[data-sync-body]');
+ body.innerHTML='<p role="status" class="sync090-title">'+e(label)+'</p><dl class="sync090-metrics">'+
+  [['Last successful sync',confirmedAt>0?new Date(confirmedAt).toLocaleString():'None verified on this device'],['Oldest pending',oldest==null?(direct?'Unknown':'—'):syncAge090(oldest)],['Pending',pending],['Rejected',archives.length],['Uncertain / needs review',uncertain],['Submitting',active+(recoveryOwner086?.phase==='Submitting'?1:0)]].map(([term,value])=>'<div><dt>'+e(term)+'</dt><dd>'+e(value)+'</dd></div>').join('')+'</dl>'+
+  ((storageError||error07)?'<p class="small">'+e(storageError||error07)+'</p>':'')+
+  (direct?syncDetail090(direct.p,recoveryOwner086?.phase||'Outcome uncertain'):'')+
+  queued.map((q,index)=>syncDetail090(q.p,phases[index],q.qid===rejected07?'Review server response':'')).join('')+
+  archives.map(([key,r],index)=>syncDetail090(r.p,'Rejected',r.receipt.message)+
+   '<div class="live-actions">'+(r.kind==='direct'?'<button class="outline" data-sync-review="'+index+'">Open draft</button>':'')+
+   '<button class="outline" data-sync-dismiss="'+index+'">Dismiss archived intent</button></div>').join('');
+ for(const button of body.querySelectorAll('[data-sync-review],[data-sync-dismiss]')){
+  button.onclick=()=>reviewRejected086(button.hasAttribute('data-sync-dismiss'),archives[Number(button.dataset.syncReview??button.dataset.syncDismiss)][0]);
+ }
+ panel.querySelector('[data-sync-action="check"]').hidden=!direct;
+ panel.querySelector('[data-sync-action="retry"]').hidden=!direct;
+ panel.querySelector('[data-sync-action="resolve"]').hidden=!rejected07;
+ panel.querySelector('[data-sync-action="now"]').disabled=syncing07||!!recoveryOwner086;
+}
+function initSyncCenter090(){
+ const section=document.createElement('section');
+ section.id='syncCenter090';section.className='card sync090';section.dataset.settingsPanel082='sync';section.hidden=true;
+ section.innerHTML='<h2 class="card-title">Synchronization</h2><div data-sync-body></div>'+
+  '<p class="small">Pending changes are stored by this browser. Check confirmation before closing the app if the record is important.</p>'+
+  '<div class="live-actions"><button class="primary" data-sync-action="now">Sync Now</button>'+
+  '<button class="outline" data-sync-action="check">Check outcome</button>'+
+  '<button class="outline" data-sync-action="retry">Retry original after checking</button>'+
+  '<button class="outline" data-sync-action="resolve">Resolve queued change</button>'+
+  '<button class="outline" data-sync-action="export">Export recovery data</button></div>';
+ const actions={now:manualSync07,check:()=>recoverTx085(null,false),retry:()=>recoverTx085(null,true),resolve:discard07,export:queueBackup082};
+ section.querySelectorAll('[data-sync-action]').forEach(button=>button.onclick=actions[button.dataset.syncAction]);
+ obEl('settings').append(section);
+}
+
+readPref08();moneyTab083d=prefs08.moneyTab083d==='income'?'income':'expense';initHome08();prefsPanel08();initReports081();initPeriod083d();initFeedback083d();initSettings082();initSyncCenter090();initTxRecovery085();navRender();obLoad();
 
 
 </script>

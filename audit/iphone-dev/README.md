@@ -1,0 +1,15 @@
+# Isolated iPhone compatibility check
+
+Use this optional diagnostic in a new standalone Apps Script project. It contains a static HTML page and a server clock RPC. It opens no spreadsheet and requires no database ID. Do not copy it into the MONO Apps Script project or run it against a production URL.
+
+1. Create a disposable project at [Apps Script](https://script.google.com/). Copy `Code.gs.txt` into its `Code.gs`. Add an HTML file named `Diagnostic` and paste `Diagnostic.html`. Save both files.
+2. Create a **Web app** test deployment under the account you will use on the iPhone. Choose the most restrictive available access that permits that account. Open the test URL in iPhone Safari. Leave any production MONO Home Screen icon alone.
+3. In Safari tap **Run checks**, then **Check Apps Script connection**. Capture the secure context, iframe, origin, presence of Web Locks, outcome of acquiring the lock, storage write/read-back and RPC result. The iframe may report `standalone=false` even in a standalone launcher, so label the actual launch method manually.
+4. Reload the same URL and look for the marker on **Page shown** before running checks again. It should match the last marker you wrote in that launch context.
+5. Open the same test URL in two Safari tabs. Write a marker in one tab and check whether the other sees a storage event or reads that marker on foregrounding. In the first tab tap **Hold lock up to 15 seconds**, switch to the second and tap **Run checks**. Record whether it reports **Lock busy** while the first owns the lock. Return to the first and tap **Release lock**. Verify the second can acquire it afterward. If the hold expires before you switch, repeat.
+6. Add the test page to the Home Screen under a diagnostic name. Open that icon and repeat checks, reload and marker persistence within that installation. Write a marker, background the app, then return and inspect the visibility and marker lines. Repeat while holding the lock. Check whether the same URL in Safari shares the marker and lock. Separate partitions can legitimately isolate them, so record both observations.
+7. Lock the phone briefly while the Home Screen diagnostic is open. After unlocking, verify that a new check succeeds or records a recoverable error. Browser suspension can delay the hold timer. If assessment requires comparing more than one iOS release, record the device and iOS version for each run.
+
+Share the text results and launch context privately. The diagnostic reports the test page origin and synthetic random markers. It does not display or query any transaction information.
+
+A usable execution context needs successful acquisition and release plus storage read/write and persistence. API presence alone is insufficient. A held lock must keep other pages in the same partition from acquiring it. A denial is a compatibility result. Preserve the logs and review the deployment constraint before using a financial recovery build. These checks do not validate Sheets mutations, request idempotency or the production app’s deployment configuration.

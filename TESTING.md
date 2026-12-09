@@ -48,3 +48,17 @@ Sources [backend harness](test_backend.js) and [tracked backend report](BACKEND_
 - Simulated storage survives reloads through data supplied by the test. The frontend suite gives no evidence about Safari, iPhone Home Screen lifecycle, the real Apps Script iframe origin or storage eviction. Simulated HTTP 0 exercises client handling only. The backend adapters give no evidence about real locks, quotas, latency or the timing of a commit with a lost response.
 - `testStartup084` is an Apps Script read-only smoke check for the configured database. Run it only in an isolated Apps Script copy connected to an independently configured synthetic spreadsheet. The tracked [changelog](CHANGELOG.md) reports historical syntax checks. The results above are from the two local suites.
 - Every fix needs a failing regression through the relevant entry point, then the full relevant suites and financial verification. For cross-layer or lifecycle bugs, use a synthetic integration fixture for outcomes the local harnesses cannot establish. See [AGENTS.md](AGENTS.md) for review and rollback requirements.
+
+## Phase 1 audit regressions
+
+Use `python audit/test_core_stability.py --controls` for the passing controls and `python audit/test_core_stability.py` for the complete Chromium audit. The complete run exits nonzero for the six explicitly tracked remaining defects. The audit uses a locally intercepted HTTPS origin so multiple pages can exercise native Web Locks and storage without accessing Google Sheets. The original frontend and backend tests keep their prior commands. See [TRANSACTION_RECOVERY.md](TRANSACTION_RECOVERY.md).
+
+Phase 1B adds tests 42–50 and keeps the same six known audit failures visible. See [the review remediation and diagnostic instructions](PHASE_1B_REMEDIATION.md).
+
+## v0.9.0 integration
+
+Run the same original suites and the full 55-case audit from the candidate branch. The former six known-failure assertions are now part of the passing control selection. Tests 51–55 cover the two Phase 1B acceptance blockers, Sync Center, product flows at mobile widths, and the same-timestamp investment cutover. The [implementation report](V090_IMPLEMENTATION.md) records device and integration limits.
+
+## v0.9.0 RC1
+
+The expanded audit now includes tests 56–60 for opt-in coalescing, compact reply verification, stale-history fallback, cross-tab submission and reload after a lost callback. The final run passed 60/60. See the [RC1 report](V090_RELEASE_RC1.md) for the synthetic performance measurements and DEV acceptance gates.

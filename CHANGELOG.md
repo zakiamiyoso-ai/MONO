@@ -1,3 +1,30 @@
+# Unreleased · MONO v0.9.0 RC1
+
+- Add opt-in Smart Sync, bounded coalescing and SHA-256-verified compact history updates.
+- Skip hidden Activity row construction and preserve the validated v0.9.0 product workflows.
+- See the [RC1 release, DEV checks and upgrade guide](V090_RELEASE_RC1.md).
+
+# Unreleased · MONO v0.9.0 integration
+
+- Close the two Phase 1B acceptance blockers and address MONO-03, MONO-04, MONO-05, MONO-06, MONO-08 and MONO-09 in the synthetic suite.
+- Add Sync Center and improve Home, Activity, Budgets, Insights, Notes, the transaction form and investment detail.
+- Preserve manual and scheduled synchronization, the existing schema and recovery data. Real DEV and iPhone validation remains open.
+- See [implementation, verification and rollback](V090_IMPLEMENTATION.md).
+
+# Unreleased · Phase 1 transaction recovery
+
+- MONO-01 persists direct transaction intents across reload, bounds the wait for a callback, and adds an explicit outcome check.
+- MONO-02 verifies immutable requests and effective financial state before reporting success. Repeating the same request cannot append a second transaction.
+- MONO-07 records dispatch across tabs and requires an authoritative result before cancelling a queued create. Uncertain operations stay recoverable.
+- See [transaction recovery](TRANSACTION_RECOVERY.md) for compatibility, existing pending transaction recovery, verification, and rollback.
+
+## Phase 1B review remediation
+
+- Preserve rejected drafts and furnish a verified resolution path for protected queue heads.
+- Gate versioned recovery writes before dispatch, retain server fences for rollback, and guard lock admission and editor ownership.
+- Validate queue identities and ordered acknowledgements. Added independent review regressions and an isolated iPhone diagnostic.
+- See [Phase 1B remediation](PHASE_1B_REMEDIATION.md) for the supported rollback pair, costs and remaining limitations.
+
 # MONO v0.8.4 — Stability & Financial Integrity (release candidate)
 
 Baseline: Claude `Index(2).html` v0.8.3e and WebApp.gs v0.8.3c. Both replacement files change. `Code.gs`, 28-sheet schema, deployment URL, existing styling, preferences key, storage scope, RPC names and default 30-minute local-first sync are unchanged. No production deployment or real transaction data was accessed.

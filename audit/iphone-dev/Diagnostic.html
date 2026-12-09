@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <title>MONO DEV compatibility diagnostic</title>
+  <style>
+    body { font: 1rem system-ui, sans-serif; margin: 1rem; max-width: 42rem; }
+    button { margin: .2rem; padding: .6rem; }
+    textarea { box-sizing: border-box; width: 100%; min-height: 18rem; }
+  </style>
+</head>
+<body>
+  <h1>MONO DEV compatibility diagnostic</h1>
+  <p>This project tests browser capabilities with synthetic markers.</p>
+  <button type="button" id="run">Run checks</button>
+  <button type="button" id="hold">Hold lock up to 15 seconds</button>
+  <button type="button" id="release" disabled>Release lock</button>
+  <button type="button" id="ping">Check Apps Script connection</button>
+  <p><label for="results">Results</label></p>
+  <textarea id="results" readonly></textarea>
+<script>
+'use strict';
+const key = 'mono-dev-capability-marker-v1';
+const lockName = 'mono-dev-capability-lock-v1';
+const results = document.getElementById('results');
+const holdButton = document.getElementById('hold');
+const releaseButton = document.getElementById('release');
+let releaseLock;
+
+function report(message) {
+  results.value += new Date().toISOString().slice(11, 19) + ' ' + message + '\n';
+  results.scrollTop = results.scrollHeight;
+}
+function errorText(err) {
+  return (err?.name || 'Error') + ' ' + (err?.message || String(err));
+}
+function checkStorage(write) {
+  try {
+    const before = localStorage.getItem(key);
+    report('Previously written synthetic marker ' + (before || 'none'));
+    if (write) {
+      const marker = Math.random().toString(36).slice(2, 10);
+      localStorage.setItem(key, marker);
+      const actual = localStorage.getItem(key);
+      report('Storage write and read-back ' + (actual === marker ? 'passed · ' + marker : 'failed'));
+    }
+  } catch (err) { report('Storage denied · ' + errorText(err)); }
+}
+async function checkLock(hold) {
+  try {
+    if (!navigator.locks || typeof navigator.locks.request !== 'function') {
+      report('Web Locks API absent');
+      return;
+    }
+    report('Web Locks API present');
+    await navigator.locks.request(lockName, { ifAvailable: true }, async lock => {
+      if (!lock) { report('Lock busy in this storage partition'); return; }
+      report('Lock acquired');
+      if (hold) {
+        await new Promise(resolve => {
+          const timer = setTimeout(() => releaseLock?.(), 15000);
+          releaseLock = () => { clearTimeout(timer); releaseLock = null; resolve(); };
+          holdButton.disabled = true;
+          releaseButton.disabled = false;
+        });
+      }
+    });
+    report('Lock request finished');
+  } catch (err) { report('Lock request denied · ' + errorText(err)); }
+  finally {
+    if (hold) { holdButton.disabled = false; releaseButton.disabled = true; }
+  }
+}
+function context() {
+  const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  report('Secure ' + isSecureContext + ' · iframe ' + (top !== self) + ' · standalone visible to frame ' +
+    standalone + ' · origin ' + self.origin + ' · visibility ' + document.visibilityState);
+}
+document.getElementById('run').onclick = async () => {
+  context();
+  checkStorage(true);
+  await checkLock(false);
+};
+holdButton.onclick = () => checkLock(true);
+releaseButton.onclick = () => releaseLock?.();
+document.getElementById('ping').onclick = () => {
+  if (!window.google?.script?.run) { report('Apps Script bridge unavailable'); return; }
+  google.script.run.withSuccessHandler(r => report('Apps Script replied · ' + r.clock))
+    .withFailureHandler(e => report('Apps Script failed · ' + errorText(e))).diagnosticPing();
+};
+window.addEventListener('storage', e => {
+  if (e.key === key) report('Synthetic marker changed in another page · ' + e.newValue);
+});
+document.addEventListener('visibilitychange', () => {
+  report('Visibility ' + document.visibilityState);
+  if (document.visibilityState === 'visible') { checkStorage(false); checkLock(false); }
+});
+window.addEventListener('pageshow', e => {
+  report('Page shown · history cache ' + e.persisted);
+  checkStorage(false);
+});
+context();
+</script>
+</body>
+</html>

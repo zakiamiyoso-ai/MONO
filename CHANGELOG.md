@@ -1,3 +1,17 @@
+# Unreleased · Phase 1 transaction recovery
+
+- MONO-01 persists direct transaction intents across reload, bounds the wait for a callback, and adds an explicit outcome check.
+- MONO-02 verifies immutable requests and effective financial state before reporting success. Repeating the same request cannot append a second transaction.
+- MONO-07 records dispatch across tabs and requires an authoritative result before cancelling a queued create. Uncertain operations stay recoverable.
+- See [transaction recovery](TRANSACTION_RECOVERY.md) for compatibility, existing pending transaction recovery, verification, and rollback.
+
+## Phase 1B review remediation
+
+- Preserve rejected drafts and furnish a verified resolution path for protected queue heads.
+- Gate versioned recovery writes before dispatch, retain server fences for rollback, and guard lock admission and editor ownership.
+- Validate queue identities and ordered acknowledgements. Added independent review regressions and an isolated iPhone diagnostic.
+- See [Phase 1B remediation](PHASE_1B_REMEDIATION.md) for the supported rollback pair, costs and remaining limitations.
+
 # MONO v0.8.4 — Stability & Financial Integrity (release candidate)
 
 Baseline: Claude `Index(2).html` v0.8.3e and WebApp.gs v0.8.3c. Both replacement files change. `Code.gs`, 28-sheet schema, deployment URL, existing styling, preferences key, storage scope, RPC names and default 30-minute local-first sync are unchanged. No production deployment or real transaction data was accessed.

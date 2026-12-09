@@ -259,21 +259,25 @@ obAccept = function (r) { liveEpoch++; live = null; livePeriod = ''; livePrevAcc
 const origMmSave = mmSave;
 mmSave = function () { if (mmBusy)
     return; const row = {}; obEl('mmFields').querySelectorAll('[data-ob]').forEach(el => row[el.dataset.ob.slice(3)] = el.value); mmBusy = true; obEl('mmSave').disabled = true; obEl('mmError').hidden = true; obCall('monoAddMaster', { type: mmType, requestId: mmId, row }, () => { mmBusy = false; mmClose(); liveRefresh(); showToast('Saved to Google Sheets'); }, err => { mmBusy = false; obEl('mmSave').disabled = false; obEl('mmError').textContent = err.message || 'Save failed'; obEl('mmError').hidden = false; }); };
+let liveEditor086=0,staleEditor086=-1;
 function liveModal(title, fields, action, save = 'Save') { if (liveBusy)
-    return; liveAction = action; liveRequest = liveId(); obEl('liveTitle').textContent = title; obEl('liveFields').innerHTML = fields; obEl('liveError').hidden = true; obEl('liveSave').disabled = false; obEl('liveSave').textContent = save; obEl('liveDialog').showModal(); }
+    return; liveEditor086++; liveAction = action; liveRequest = liveId(); obEl('liveTitle').textContent = title; obEl('liveFields').innerHTML = fields; obEl('liveError').hidden = true; obEl('liveSave').disabled = false; obEl('liveSave').textContent = save; obEl('liveDialog').showModal(); }
 function liveField(label, key, value = '', type = 'text', opts = []) { return obField(label, 'lv.' + key, value, type, opts); }
 function liveForm() { const r = {}; obEl('liveFields').querySelectorAll('[data-ob]').forEach(el => r[el.dataset.ob.slice(3)] = el.value); r.historical = !!obEl('liveFields').querySelector('[data-historical]:checked'); r.tags = [...obEl('liveFields').querySelectorAll('[data-tag]:checked')].map(el => el.value); if (r.amount !== undefined)
     r.amount = r.amount.replace(/,/g, ''); return r; }
 function liveError(err) { liveBusy = false; obEl('liveSave').disabled = false; obEl('liveError').textContent = err.message || 'Could not save'; obEl('liveError').hidden = false; }
 function liveSubmit() { if (liveBusy || !liveAction)
-    return; liveBusy = true; obEl('liveSave').disabled = true; obEl('liveError').hidden = true; try {
+    return; if(staleEditor086===liveEditor086){liveError({message:'Reopen the confirmed transaction before editing.'});return;} liveBusy = true; obEl('liveSave').disabled = true; obEl('liveError').hidden = true; try {
     liveAction(liveForm());
 }
 catch (err) {
     liveError(err);
 } }
 function liveDone(d) { liveBusy = false; obEl('liveDialog').close(); liveEpoch++; liveAccept(d); showToast('Saved to Google Sheets'); }
-function liveSend(method, p) { obCall(method, p, liveDone, liveError); }
+function liveSend(method, p) {
+    if (method === 'monoSaveLive') { recoverTx085(p); return; }
+    obCall(method, p, liveDone, liveError);
+}
 function liveWalletOpts() { return [['', 'Choose wallet'], ...(live?.master.accounts || []).map(x => [x.id, x.name + ' · ' + rp(x.balance)])]; }
 function liveName(id) { return live?.master.accounts.find(a => a.id === id)?.name || live?.master.cards.find(a => a.account === id)?.name || live?.master.investments.find(a => a.accountId === id)?.name || 'Account'; }
 function liveCategoryOpts(type, project) { return [['', 'Choose category'], ...(live?.categories || []).filter(c => c.active!==false && c.type === (type === 'INCOME' ? 'INCOME' : 'EXPENSE') && String(c.project || '') === project && c.name !== 'Unallocated').map(c => [c.id, (c.parent ? (live.categories.find(p => p.id === c.parent)?.name + ' / ') : '') + c.name])]; }
@@ -382,7 +386,7 @@ function liveTxFields(r) {
         v.pocket = ''; if (!v.name)
         v.name = live.categories.find(c => c.id === v.category)?.name || live.master.bills.find(b => b.id === v.bill)?.name || (v.type === 'TRANSFER' ? liveName(v.account) + ' → ' + liveName(v.to) : v.type); liveSend('monoSaveLive', { ...v, id: liveRequest, replaces: liveEdit || '', currency: v.currency || 'IDR', rate: v.currency === 'IDR' || !v.currency ? 1 : v.rate }); };
 }
-function liveVoid() { const old = live.transactions.find(t => t.id === liveEdit); if (!old || liveBusy || !confirm('Remove this transaction? Balances will be recalculated.'))
+function liveVoid() { const old = live.transactions.find(t => t.id === liveEdit); if (!old || liveBusy || staleEditor086===liveEditor086 || !confirm('Remove this transaction? Balances will be recalculated.'))
     return; liveBusy = true; obEl('liveSave').disabled = true; liveSend('monoSaveLive', { ...old, id: liveRequest, replaces: old.id, void: true }); }
 function liveEditTx(i) { const t = live.transactions[i]; if (t)
     liveTxOpen(t); }
@@ -650,7 +654,7 @@ function snapshotValid084(x){const d=x?.live,m=d?.master;return !!(x?.setup?.com
 function clock084(at){return new Date(at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}
 function fresh084(at,day,now=Date.now()){const mins=Number(prefs08.interval)||30;return Number.isFinite(at)&&at>0&&now>=at&&now-at<Math.min(30,mins)*60000&&day===localToday07();}
 function checkpoint084(setup,d,at,ids=[]){if(!storage07||!snapshotValid084({setup,live:d}))return false;try{const snap=copy07(d);snap.master.projects.forEach(p=>p.cover='');const a=new Set([...ackSet084,...ids]);const keep=[...a].filter(id=>localStorage.getItem(key07+'q:'+id)!==null);const raw=JSON.stringify({setup,live:snap,at:clock084(at),verifiedAt084:at,acked084:keep});localStorage.setItem(key07+'snapshot',raw);ackSet084=new Set(keep);return true;}catch(err){error07='Server replied, but local checkpoint failed. Previous snapshot and queue retained. Export the queue before changing browser data.';return false;}}
-function cleanupAck084(){let ok=true;for(const id of ackSet084){try{localStorage.removeItem(key07+'q:'+id);}catch(_){ok=false;}}if(!ok)error07='Server changes confirmed; local queue cleanup failed. Export queue and retry. Do not clear browser data.';return ok;}
+function cleanupAck084(){let ok=true;for(const id of ackSet084){try{localStorage.removeItem(key07+'q:'+id);localStorage.removeItem(txAttemptKey085(id));}catch(_){ok=false;}}if(!ok)error07='Server changes confirmed; local queue cleanup failed. Export queue and retry. Do not clear browser data.';return ok;}
 
 const copy07=x=>JSON.parse(JSON.stringify(x));
 function today07(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
@@ -688,10 +692,259 @@ function rebuild07(){if(!base07)return;let d=copy07(base07);for(const q of queue
 liveAccept=function(d){base07=copy07(d);setup07=obState;ready07=true;storeBase07();rebuild07();};
 function bootDisplay07(result){setup07=result.setup;obState=result.setup;obState.completed=true;obState.connection.today=localToday07();obDraft=copy07(obState.draft);obApplyTheme();obEl('obGate').hidden=true;document.body.classList.remove('onboarding-open');liveAccept(result.live);}
 const rawCall07=obCall;
+// Phase 1 shares dispatch admission and destructive queue changes across tabs.
+// The lock is held only for local state transitions and RPC initiation.
+const txRecoveryKey085=key07+'txRecovery085',txLockName085=key07+'transaction-recovery';
+const txAttemptKey085=id=>key07+'attempt085:'+id;
+function txLock085(action,fail,required=true){
+ try{
+  const locks=navigator.locks;
+  if(!locks){
+   if(required)fail({message:'Safe transaction coordination is unavailable. Use a supported secure browser; the transaction is retained.'});
+   else action();
+   return;
+  }
+  locks.request(txLockName085,{ifAvailable:true},lock=>{
+   if(!lock){fail({message:'Another tab is updating transaction recovery. Try again.'});return;}
+   action();
+  }).catch(err=>fail({message:'Transaction coordination failed. Retry in this window or a supported secure browser. '+(err?.message||'')}));
+ }catch(err){fail({message:'Transaction coordination or storage is unavailable. Retry without clearing website data. '+(err?.message||'')});}
+}
+function txRecovery085(){
+ const raw=localStorage.getItem(txRecoveryKey085);
+ if(raw===null)return null;
+ const p=JSON.parse(raw);
+ if(!p||!/^m_[a-z0-9]{16,64}$/.test(p.id))throw new Error('Unreadable transaction recovery record. Preserve it for review.');
+ return {raw,p};
+}
+function txRecoveryControls085(){
+ const el=obEl('txRecoveryControls085');
+ if(!el)return;
+ const list=obEl('txRejectedList086');
+ try{
+  el.hidden=!txRecovery085();
+  const selected=list.value,records=recoveryArchives086();
+  list.replaceChildren(...records.map(([key,r])=>new Option(
+   (r.kind==='queued'?'Queue: ':'Draft: ')+(r.p?.name||r.p?.date||r.p?.id||r.item?.qid)+' · '+(r.receipt.message||'Rejected'),key)));
+  if(records.some(([key])=>key===selected))list.value=selected;
+  list.parentElement.hidden=!records.length;
+ }catch(_){el.hidden=false;}
+
+}
+function txRecoveryError085(message,canRetry=false){
+ liveBusy=false;
+ if(!obEl('liveDialog').open){showToast(message);return;}
+ liveError({message});
+ if(canRetry){
+  const retry=document.createElement('button');
+  retry.type='button';retry.className='outline';retry.textContent='Retry original';
+  retry.onclick=()=>{if(!recoveryOwner086&&!liveBusy)recoverTx085(null,true);};
+  obEl('liveError').append(' ',retry);
+ }
+}
+function txRpc085(method,p,ok,fail,progress){
+ onlineWrite07++;
+ let waiting=true;
+ const finish=(callback,result)=>{
+  if(!waiting)return;
+  waiting=false;clearTimeout(timer);clearTimeout(slow);onlineWrite07--;callback(result);
+ };
+ const timer=setTimeout(()=>finish(fail,{message:'No transaction response after 45 seconds.'}),45000);
+ const slow=progress?setTimeout(progress,8000):null;
+ try{rawCall07(method,p,result=>finish(ok,result),err=>finish(fail,err));}
+ catch(err){if(waiting)finish(fail,err);else throw err;}
+}
+function txViewMatches085(p,d){
+ if(p.void===true)return !d.transactions.some(t=>t.id===p.id||t.id===p.replaces);
+ const t=d.transactions.find(t=>t.id===p.id);
+ const tags=x=>JSON.stringify([...new Set((x.tags||[]).map(String))].sort());
+ return !!t&&t.period===period07(p.date)&&
+  ['date','type','account','to','project','category','pocket','bill','purchase','replaces'].every(k=>String(t[k]||'')===String(p[k]||''))&&
+  t.currency===(p.currency||'IDR')&&Number(t.amount)===Number(p.amount)&&
+  Number(t.rate)===(t.currency==='IDR'?1:Number(p.rate))&&t.historical===(p.historical===true)&&
+  (!p.name||t.name===String(p.name).trim())&&tags(t)===tags(p);
+}
+let recoveryOwner086=null, recoveryProtocol086=false;
+const recoveryArchive086=key07+'rejected086:';
+const recoveryHold086=key07+'review086:';
+function txPersist086(key,value){
+ const raw=JSON.stringify(value);
+ localStorage.setItem(key,raw);
+ check07(localStorage.getItem(key)===raw,'Recovery storage could not be verified. Keep the original intent and retry when storage is available.');
+}
+function recoveryArchives086(){
+ const records=[];
+ for(let i=0;i<localStorage.length;i++){
+  const key=localStorage.key(i);
+  if(key?.startsWith(recoveryArchive086))records.push([key,JSON.parse(localStorage.getItem(key))]);
+ }
+ return records;
+}
+function ensureRecovery086(start,fail){
+ if(recoveryProtocol086){start();return;}
+ txRpc085('monoRecoveryCapabilities086',null,r=>{
+  if(r?.recovery!==86){fail({message:'This server does not support transaction recovery. Refresh after updating the matched frontend and backend.'});return;}
+  recoveryProtocol086=true;start();
+ },err=>fail({message:'Could not verify server recovery support. Refresh or retry when online. '+(err?.message||'')}));
+}
+function recoverTx085(draft,retry=false){
+ if(recoveryOwner086)return;
+ const dialog=obEl('liveDialog'),editor=dialog.open?liveEditor086:null;
+ if(onlineWrite07||onlineRead084||syncing07||bootInFlight083||!ready07){
+  txRecoveryError085('Wait for the current operation before checking this transaction.');return;
+ }
+ const owner={editor};
+ recoveryOwner086=owner;liveBusy=true;
+ const sameEditor=()=>editor!==null&&dialog.open&&editor===liveEditor086;
+ const finish=()=>{
+  if(recoveryOwner086!==owner)return false;
+  recoveryOwner086=null;
+  if(liveEditor086===editor||editor===null&&!dialog.open)liveBusy=false;
+  return true;
+ };
+ const feedback=(message,canRetry=false)=>{
+  if(!finish())return;
+  if(sameEditor())txRecoveryError085(message,canRetry);
+  else showToast(message);
+ };
+ const fail=err=>feedback(err?.message||'Transaction recovery is unavailable.');
+ const progress=message=>{
+  if(recoveryOwner086!==owner)return;
+  if(sameEditor()){
+   const el=obEl('liveError');el.textContent=message;el.hidden=false;
+  }else showToast(message);
+ };
+ const uncertain=err=>feedback('Transaction outcome uncertain. '+(err?.message||'Connection lost.')+
+  ' Use Check transaction outcome before changing or retrying it.');
+ if(!recoveryProtocol086)progress('Checking transaction recovery support…');
+ ensureRecovery086(()=>txLock085(()=>{
+  if(onlineWrite07||onlineRead084||syncing07||bootInFlight083||!ready07)throw new Error('Wait for the current operation before checking this transaction.');
+  let record=txRecovery085();
+  const previous=!!record;
+  if(!record){
+   if(!draft){finish();txRecoveryControls085();return;}
+   const q=queue07();
+   if(q.length||queueFault084)throw new Error('Connection or local changes are being reconciled. Finish sync first, then retry.');
+   if(storageScope07==='MONO_'+'STORAGE_SCOPE_07')throw new Error('Transaction recovery storage is unavailable.');
+   txPersist086(txRecoveryKey085,draft);
+   record=txRecovery085();
+   txRecoveryControls085();
+  }
+  const send=()=>{
+   progress('Transaction submitted. Waiting for confirmation…');
+   txRpc085('monoSaveRecovery086',{...record.p,recovery085:true},receipt=>complete(receipt,false),uncertain,
+    ()=>progress('Still waiting for confirmation. This transaction may already have posted.'));
+  };
+  const complete=(receipt,checked)=>{
+   if(recoveryOwner086!==owner)return;
+   txLock085(()=>{
+    if(txRecovery085()?.raw!==record.raw){
+     feedback('Transaction recovery changed in another tab. Refresh before editing.');return;
+    }
+    const p=record.p;
+    if(receipt?.id!==p.id){uncertain({message:'Unverified server response.'});return;}
+    if(receipt.state==='missing'){
+     if(checked&&retry){send();return;}
+     feedback('The request has no recorded outcome yet. It may still arrive. You can check again or retry the original request.',true);
+     return;
+    }
+    if(receipt.state==='conflict'){feedback(receipt.message||'Request identity conflict. Preserve this operation for review.');return;}
+    if(receipt.state==='confirmed'||receipt.state==='superseded'){
+     const d=receipt.live;
+     if(!snapshotValid084({setup:setup07,live:d})||receipt.state==='confirmed'&&!txViewMatches085(p,d)){
+      uncertain({message:'Could not verify the effective transaction.'});return;
+     }
+     const at=Date.now();
+     if(!checkpoint084(setup07,d,at)){uncertain({message:'Could not store the verified result on this device.'});return;}
+     base07=copy07(d);verifiedAt084=at;liveEpoch++;rebuild07();
+    }else if(receipt.state==='rejected'){
+     const key=recoveryArchive086+p.id;
+     const existing=JSON.parse(localStorage.getItem(key)||'null');
+     if(!existing){
+      const draftId=sameEditor()&&liveRequest===p.id?liveId():undefined;
+      txPersist086(key,{kind:'direct',p,receipt,draftId});
+     }
+     if(sameEditor()&&liveRequest===p.id)liveRequest=JSON.parse(localStorage.getItem(key)).draftId||liveId();
+    }else{uncertain({message:'Unverified server response.'});return;}
+    localStorage.removeItem(txRecoveryKey085);
+    txRecoveryControls085();
+    if(receipt.state==='rejected'){
+     feedback(receipt.message||'Transaction rejected. Review the rejected draft before trying again.');
+     return;
+    }
+    const sameDraft=draft&&JSON.stringify(draft)===record.raw;
+    if(sameEditor()&&(!sameDraft||receipt.state==='superseded')){
+     const message=receipt.state==='superseded'?'The original request posted, but the effective transaction has changed. Reopen it to review.':
+      'The original request is confirmed. This draft was not submitted. Reopen the confirmed transaction before making another change.';
+     if(liveRequest===p.id||p.replaces&&liveEdit===p.replaces)staleEditor086=editor;
+     feedback(message);
+     return;
+    }
+    if(!finish())return;
+    if(sameEditor())dialog.close();
+    showToast(receipt.state==='confirmed'?'Saved to Google Sheets':'The original request posted. Review the current transaction.');
+   },uncertain);
+  };
+  if(previous)txRpc085('monoCheckTxRecovery085',{p:record.p},r=>complete(r,true),uncertain);
+  else send();
+ },fail),fail);
+}
+function reviewRejected086(dismiss){
+ if(liveBusy||recoveryOwner086)return;
+ const select=obEl('txRejectedList086'),key=select.value;
+ txLock085(()=>{
+  if(!key.startsWith(recoveryArchive086))return;
+  const raw=localStorage.getItem(key);
+  if(raw===null){txRecoveryControls085();return;}
+  const rejected=JSON.parse(raw);
+  check07(rejected.receipt?.state==='rejected','The rejection could not be verified. Preserve the record.');
+  if(dismiss){
+   if(confirm('Dismiss this definitively rejected intent? No posted transaction will be changed.')){
+    localStorage.removeItem(key);txRecoveryControls085();
+   }
+   return;
+  }
+  const p=rejected.p;
+  check07(rejected.kind==='direct','This queue rejection is retained as evidence. Review its details before creating any new transaction.');
+  check07(!txRecovery085(),'Check the unresolved transaction outcome first.');
+  check07(!p.replaces||live?.transactions.some(t=>t.id===p.replaces),'The original transaction changed. Review Activity before opening a new correction.');
+  check07(!rejected.draftId||!live?.transactions.some(t=>t.id===rejected.draftId),
+   'The corrected draft already posted. Review Activity.');
+  check07(!rejected.draftId||!localStorage.getItem(recoveryArchive086+rejected.draftId),
+   'The corrected draft also has a rejection. Open its newer rejection record.');
+  rejected.draftId=rejected.draftId||liveId();
+  txPersist086(key,rejected);
+  liveTxOpen({...p,id:p.replaces||''});
+  liveRequest=rejected.draftId;
+  liveError({message:rejected.receipt.message||'The original request was rejected. Review this draft before saving.'});
+ },err=>showToast(err.message));
+}
+function initTxRecovery085(){
+ const controls=document.createElement('span');
+ controls.id='txRecoveryControls085';
+ for(const [text,retry] of [['Check transaction outcome',false],['Retry original after checking',true]]){
+  const button=document.createElement('button');
+  button.type='button';button.className='outline';button.textContent=text;
+  button.onclick=()=>{if(!liveBusy)recoverTx085(null,retry);};
+  controls.append(button);
+ }
+ const rejected=document.createElement('span'),list=document.createElement('select');
+ list.id='txRejectedList086';list.setAttribute('aria-label','Rejected transaction intents');
+ rejected.append(list);
+ for(const [text,dismiss] of [['Open rejected draft',false],['Dismiss rejected intent',true]]){
+  const button=document.createElement('button');
+  button.type='button';button.className='outline';button.textContent=text;
+  button.onclick=()=>reviewRejected086(dismiss);
+  rejected.append(button);
+ }
+ obEl('syncNow07').after(controls,rejected);txRecoveryControls085();
+ window.addEventListener('storage',e=>{if(e.key===txRecoveryKey085||e.key?.startsWith(recoveryArchive086)||e.key===null)txRecoveryControls085();});
+}
+
 function sync07(force){if(syncing07||onlineWrite07||liveBusy||mmBusy||pdBusy||!ready07)return;const q=queue07();if(!q.length&&!force)return;if(rejected07){status07();return;}syncing07=true;error07='';status07();const ticket=++syncTicket07;const timeout=setTimeout(()=>{if(ticket!==syncTicket07)return;syncTicket07++;syncing07=false;error07='Sync timed out. Queue retained; retry safely.';status07();},60000);rawCall07('monoBatch07',{items:q.slice(0,25).map(x=>x.p)},r=>{if(ticket!==syncTicket07)return;clearTimeout(timeout);syncing07=false;lastSync07=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});base07=copy07(r.live);if(r.today)obState.connection.today=r.today;storeBase07();for(const id of r.acked||[])localStorage.removeItem(key07+'q:'+id);rejected07=r.failed?.id||'';error07=r.failed?'Not synced: '+r.failed.message:'';rebuild07();},err=>{if(ticket!==syncTicket07)return;clearTimeout(timeout);syncing07=false;error07='Sync failed. Local transactions retained. '+(err.message||'Retry when connected.');status07();});}
 function discard07(){if(!rejected07||syncing07||!confirm('Discard only the rejected local transaction? Other pending records are retained.'))return;localStorage.removeItem(key07+'q:'+rejected07);rejected07='';error07='';rebuild07();sync07(true);}
 // Avoid changing master data while there are unsynced transactions or an in-flight refresh.
-obCall=function(method,args,ok,fail){const mut=/^mono(Add|Edit|Save|Config|Context|Category|Cover|Valuation|Starting|Reset|Budget|ProjectPlan)/.test(method);const q=queue07();if(bootInFlight083||syncing07||onlineWrite07||onlineRead084||(mut&&(!ready07||q.length||queueFault084))||(method==='monoReadLive'&&(q.length||queueFault084))){fail({message:'Connection or local changes are being reconciled. Finish sync first, then retry.'});return;}if(mut)onlineWrite07++;else onlineRead084++;let settled=false;const release=()=>{if(settled)return false;settled=true;if(mut)onlineWrite07--;else onlineRead084--;return true;};try{rawCall07(method,args,r=>{if(release())ok(r);},err=>{if(release())fail(err);});}catch(err){if(release())fail(err);else throw err;}};
+obCall=function(method,args,ok,fail){const mut=/^mono(Add|Edit|Save|Config|Context|Category|Cover|Valuation|Starting|Reset|Budget|ProjectPlan)/.test(method);const q=queue07();if(mut){try{if(txRecovery085())throw new Error('Check the unresolved transaction outcome before making another change.');}catch(err){fail(err);return;}}if(bootInFlight083||syncing07||onlineWrite07||onlineRead084||(mut&&(!ready07||q.length||queueFault084))||(method==='monoReadLive'&&(q.length||queueFault084))){fail({message:'Connection or local changes are being reconciled. Finish sync first, then retry.'});return;}if(mut)onlineWrite07++;else onlineRead084++;let settled=false;const release=()=>{if(settled)return false;settled=true;if(mut)onlineWrite07--;else onlineRead084--;return true;};try{rawCall07(method,args,r=>{if(release())ok(r);},err=>{if(release())fail(err);});}catch(err){if(release())fail(err);else throw err;}};
 const sendOriginal07=liveSend;
 liveSend=function(method,p){if(method!=='monoSaveLive'||p.replaces||p.void||!storage07){sendOriginal07(method,p);return;}if(rejected07){liveError({message:'Review rejected pending transaction in sync status first.'});return;}try{apply07(copy07(live),p);localStorage.setItem(key07+'q:'+p.id,JSON.stringify({at:Date.now(),p}));if(p.type==='EXPENSE'&&!p.project&&live.master.accounts.some(a=>a.id===p.account)){try{localStorage.setItem(key07+'lastWallet',p.account);}catch(_){}}}catch(err){liveError({message:err.message||'Local save failed; no transaction was confirmed.'});return;}
  liveBusy=false;obEl('liveDialog').close();rebuild07();showToast('Saved locally · pending sync');if(addAnother07){addAnother07=false;liveTxOpen({type:p.type,project:p.project||'',account:p.account||''});}};
@@ -740,7 +993,7 @@ const defaultPrefs08={quickActions:['transfer','bills','pockets','projects'],lan
 let prefs08=copy07(defaultPrefs08),lastAt08=0,undo08='',syncDrain08=false;
 function readPref08(){try{const p=JSON.parse(localStorage.getItem(key07+'prefs08')||'null');if(p)prefs08={...defaultPrefs08,...p};lastAt08=Number(localStorage.getItem(key07+'lastAt08')||0);}catch(_){} }
 function writePref08(){try{localStorage.setItem(key07+'prefs08',JSON.stringify(prefs08));}catch(_){showToast('Preferences could not be persisted on this device.');}}
-queue07=function(){queueFault084='';if(storageScope07==='MONO_'+'STORAGE_SCOPE_07')return [];const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(key07+'q:'))continue;const keyId=k.slice((key07+'q:').length);if(ackSet084.has(keyId))continue;try{const x=JSON.parse(localStorage.getItem(k)),qid=x?.qid||x?.p?.id,method=x?.method||'monoSaveLive';if(!x?.p||typeof x.p!=='object'||typeof qid!=='string'||qid!==keyId||!Number.isFinite(x.at))throw Error('Invalid queue record');out.push({...x,p:{...x.p,...(method==='monoSaveLive'&&!x.p.recordedAt?{recordedAt:new Date(x.at).toISOString()}: {})},qid,method});}catch(_){queueFault084='Unreadable local queue record. Export pending queue; do not clear browser data.';}}}catch(_){queueFault084='Local queue storage is unavailable. Export pending queue if possible; do not clear browser data.';}if(queueFault084)error07=queueFault084;return out.sort((a,b)=>a.at-b.at||a.qid.localeCompare(b.qid));};
+queue07=function(){queueFault084='';if(storageScope07==='MONO_'+'STORAGE_SCOPE_07')return [];const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(key07+'q:'))continue;const keyId=k.slice((key07+'q:').length);if(ackSet084.has(keyId))continue;try{const x=JSON.parse(localStorage.getItem(k)),qid=x?.qid||x?.p?.id,method=x?.method||'monoSaveLive';if(!x?.p||typeof x.p!=='object'||typeof qid!=='string'||qid!==keyId||method==='monoSaveLive'&&qid!==x.p.id||!Number.isFinite(x.at))throw Error('Invalid queue record');out.push({...x,p:{...x.p,...(method==='monoSaveLive'&&!x.p.recordedAt?{recordedAt:new Date(x.at).toISOString()}: {})},qid,method});}catch(_){queueFault084='Unreadable local queue record. Export pending queue; do not clear browser data.';}}}catch(_){queueFault084='Local queue storage is unavailable. Export pending queue if possible; do not clear browser data.';}if(queueFault084)error07=queueFault084;return out.sort((a,b)=>a.at-b.at||a.qid.localeCompare(b.qid));};
 const text08=(v,label,max=60)=>{const s=String(v??'').trim();check07(s&&s.length<=max&&!/^[=+\-@]/.test(s)&&!/[\x00-\x1f]/.test(s),'Invalid '+label+'.');return s;};
 function num08(v,label,min=0,max=1e14,optional=false){if(optional&&(v===''||v==null))return '';check07(v!==''&&v!=null&&Number.isSafeInteger(Number(v))&&Number(v)>=min&&Number(v)<=max,'Invalid '+label+'.');return Number(v);}
 function date08(v,optional=false){if(optional&&!v)return '';check07(/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v,'Choose a valid date.');return v;}
@@ -777,7 +1030,7 @@ function apply08(d,q){const p=q.p,m=d.master,r=p.row||{},today=p.created||localT
  if(q.method==='monoConfigLive'&&p.type==='targets'){const keys=['NEEDS','LIFESTYLE','SINKING','WEALTH','GIVING'],v=keys.map(k=>num08(p.targets[k],'target',0,100));check07(v.reduce((a,b)=>a+b,0)===100,'Targets must total 100%.');d.targets=Object.fromEntries(keys.map((k,i)=>[k,v[i]]));return d;}
  throw new Error('This operation requires an online check.');
 }
-function enqueue08(method,p){check07(storage07,'Local storage unavailable.');check07(!rejected07&&!replayFault084,'Review failed sync first.');check07(!onlineWrite07&&!onlineRead084,'Wait for the current online operation to finish.');const q=queue07();check07(!queueFault084,queueFault084);const item={qid:method==='monoSaveLive'?p.id:liveId(),method,p,at:Math.max(Date.now(),(q.at(-1)?.at||0)+1)};if(method==='monoSaveLive'&&!p.recordedAt)p.recordedAt=new Date(item.at).toISOString();const next=apply08(copy07(live),item);localStorage.setItem(key07+'q:'+item.qid,JSON.stringify(item));if(method==='monoSaveLive'){undo08=item.qid;if(p.type==='EXPENSE'&&!p.project&&live.master.accounts.some(a=>a.id===p.account)){try{localStorage.setItem(key07+'lastWallet',p.account);}catch(_){}}}acceptOriginal07(next);status07();return item;}
+function enqueue08(method,p){check07(storage07,'Local storage unavailable.');check07(!rejected07&&!replayFault084,'Review failed sync first.');check07(!onlineWrite07&&!onlineRead084,'Wait for the current online operation to finish.');const q=queue07();check07(!queueFault084,queueFault084);check07(!txRecovery085(),'Check the unresolved transaction outcome before making another change.');const item={qid:method==='monoSaveLive'?p.id:liveId(),method,p,at:Math.max(Date.now(),(q.at(-1)?.at||0)+1)};check07(!q.some(x=>x.qid===item.qid),'This transaction is already saved locally. Review its existing queue entry.');if(method==='monoEditOrdinary083'&&setup07?.recovery086===true)item.p={...p,recovery086:true};if(method==='monoSaveLive'&&!p.recordedAt)p.recordedAt=new Date(item.at).toISOString();const next=apply08(copy07(live),item);txPersist086(key07+'q:'+item.qid,item);if(method==='monoSaveLive'){undo08=item.qid;if(p.type==='EXPENSE'&&!p.project&&live.master.accounts.some(a=>a.id===p.account)){try{localStorage.setItem(key07+'lastWallet',p.account);}catch(_){}}}acceptOriginal07(next);status07();return item;}
 rebuild07=function(){if(!base07)return;let d=copy07(base07);replayFault084='';replayId084='';const q=queue07();if(!queueFault084)for(const item of q){if(item.qid===rejected07)break;try{d=apply08(copy07(d),item);}catch(err){replayFault084='Pending change needs review: '+err.message;replayId084=item.qid;error07=replayFault084;break;}}acceptOriginal07(d);status07();};
 function masterSig08(type,x,m){const wallet=x.account===''||x.account==null?'':m.accounts[x.account]?.id||'';return JSON.stringify(type==='accounts'?[x.name]:type==='cards'?[x.name,Number(x.statement),Number(x.due)]:type==='bills'?[x.name,Number(x.amount),Number(x.due),wallet,x.category||'']:type==='pockets'?[x.name,Number(x.target||0),Number(x.monthly||0),x.date||'',Number(x.cycle||0),x.accountId||'']:type==='investments'?[x.name,x.platform,x.target===''?'':Number(x.target)]:[]);}
 
@@ -792,7 +1045,57 @@ function due08(){if(prefs08.interval>0&&queue07().length&&Date.now()-(lastAt08||
 sync07=function(force){if(syncing07||onlineWrite07||liveBusy||mmBusy||pdBusy||!ready07||!storage07)return;const q=queue07();if(!q.length&&!force)return;if(rejected07)return;syncing07=true;error07='';status07();const ticket=++syncTicket07,timeout=setTimeout(()=>{if(ticket!==syncTicket07)return;syncTicket07++;syncing07=false;error07='Sync timed out. Local queue retained; retry safely.';status07();},150000);rawCall07('monoSync08',{items:q.slice(0,25).map(x=>({qid:x.qid,method:x.method,p:x.p}))},r=>{if(ticket!==syncTicket07)return;clearTimeout(timeout);syncing07=false;syncStamp08();base07=copy07(r.live);setup07=r.setup||setup07;if(r.today)obState.connection.today=r.today;storeBase07();try{for(const id of r.acked||[])localStorage.removeItem(key07+'q:'+id);}catch(e){error07='Local acknowledgement could not be saved; retry safely.';}rejected07=r.failed?.id||'';if(r.failed)error07='Not synced: '+r.failed.message;rebuild07();if(!rejected07&&!error07&&queue07().length&&r.acked.length)setTimeout(()=>sync07(false),30);},err=>{if(ticket!==syncTicket07)return;clearTimeout(timeout);syncing07=false;error07='Sync failed. Local changes retained. '+(err.message||'Retry when connected.');status07();});};
 manualSync07=function(){if(!storage07){obLoad();return;}rejected07='';error07='';sync07(true);};
 function undoLast08(){const q=queue07(),last=q.at(-1);if(syncing07||!last||last.qid!==undo08||last.method!=='monoSaveLive'){showToast('Undo is available only for the latest unsynced transaction.');return;}localStorage.removeItem(key07+'q:'+last.qid);undo08='';rebuild07();showToast(t08('Transaction undone','Transaksi dibatalkan'));}
-discard07=function(){if(!rejected07||syncing07||!confirm('Discard this rejected change only? Later dependent changes may also need review.'))return;localStorage.removeItem(key07+'q:'+rejected07);rejected07='';error07='';rebuild07();};
+function firstBlockedAfterRecovery086(view,tail,pending){
+ let projected=copy07(view);
+ for(const item of tail){
+  const target=pending.p.id,p=item.p,next=p.next||{};
+  const references=[p.id,p.replaces,p.purchase,next.id,next.replaces,next.purchase];
+  if(references.includes(target))return item.qid;
+  try{projected=apply08(copy07(projected),item);}catch(_){return item.qid;}
+ }
+ return '';
+}
+function resolveQueuedIntent086(pending,undo,fail){
+ if(syncing07||onlineWrite07||onlineRead084||bootInFlight083||txRecovery085()){
+  fail({message:'Wait for the current transaction outcome.'});return;
+ }
+ ensureRecovery086(()=>txRpc085('monoCheckQueueRecovery086',{item:pending,cancel:true},r=>{
+  if(r?.id!==pending.qid||r.state!=='rejected'||!snapshotValid084({setup:setup07,live:r.live})){
+   fail({message:r?.message||'The transaction may have posted.'});return;
+  }
+  txLock085(()=>{
+   const queue=queue07(),index=queue.findIndex(q=>q.qid===pending.qid),current=queue[index];
+   check07(!queueFault084&&current&&JSON.stringify(current)===JSON.stringify(pending),
+    'The pending record changed. Review it before cancelling.');
+   const blocked=firstBlockedAfterRecovery086(r.live,queue.slice(index+1),pending);
+   const receipt={id:r.id,state:r.state,message:r.message};
+   txPersist086(recoveryArchive086+pending.qid,{kind:'queued',p:pending.p,item:pending,receipt,blocked});
+   if(blocked)txPersist086(recoveryHold086+blocked,{rejected:pending.qid});
+   const at=Date.now();
+   check07(checkpoint084(setup07,r.live,at),'Could not store the authoritative snapshot. The pending record is retained.');
+   localStorage.removeItem(key07+'q:'+pending.qid);
+   localStorage.removeItem(txAttemptKey085(pending.qid));
+   localStorage.removeItem(recoveryHold086+pending.qid);
+   if(rejected07===pending.qid)rejected07='';
+   if(undo08===pending.qid)undo08='';
+   base07=copy07(r.live);verifiedAt084=at;
+   error07='';rebuild07();txRecoveryControls085();
+   if(blocked)showToast('Rejection recorded. A later change needs dependency review before it can sync.');
+   else if(undo)showToast('Change undone');
+   else showToast('Rejected intent retained for review. Independent changes can sync.');
+  },fail);
+ },fail),fail);
+}
+discard07=function(){
+ if(!rejected07||syncing07||onlineWrite07||!confirm('Resolve this rejected change? Its original intent will be retained. Dependent changes may still need review.'))return;
+ const warn=err=>{error07='Cancellation was not confirmed. Pending change retained. '+(err?.message||'Check the outcome before retrying.');status07();};
+ txLock085(()=>{
+  const pending=queue07().find(q=>q.qid===rejected07);
+  if(!pending||queueFault084)throw new Error('The rejected entry is unavailable.');
+  resolveQueuedIntent086(pending,false,warn);
+ },warn);
+};
+
 const oldStatus08=status07;status07=function(){oldStatus08();const n=queue07().length,t=obEl('monoConnection');if(t&&storage07){const next=Math.max(0,Math.ceil(((lastAt08||queue07()[0]?.at||Date.now())+prefs08.interval*60000-Date.now())/60000));t.textContent=syncing07?t08('Syncing…','Menyinkronkan…'):error07?t08('Sync needs attention','Sinkronisasi perlu diperiksa'):n?`${n} ${t08('changes saved locally','perubahan tersimpan lokal')}${prefs08.interval?' · '+t08('next sync','sync berikutnya')+' '+next+' min':''}`:t08('All changes synced','Semua perubahan tersimpan')+(lastSync07?' · '+lastSync07:'');}const u=obEl('undo08');if(u)u.hidden=syncing07||!undo08||queue07().at(-1)?.qid!==undo08;const warn=obEl('syncWarn08');if(warn)warn.hidden=!error07;};
 setInterval(()=>due08(),15000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(obState)obState.connection.today=localToday07();due08();}});window.addEventListener('online',()=>due08());
 // Home customization: stable existing DOM nodes, no extra server request.
@@ -875,11 +1178,34 @@ let retry082=0,retryAt082=0,activeBatch082=0,acked082=0,runCount082=0;
 function backoff082(){retry082++;retryAt082=Date.now()+Math.min(300000,15000*Math.pow(2,Math.min(retry082-1,5)));}
 const oldDue082=due08;due08=function(){if(bootInFlight083||onlineRead084||syncing07||onlineWrite07||liveBusy||mmBusy||pdBusy||!ready07)return;if(manualRequested084){manualSync07();return;}const q=queue07();if(queueFault084||rejected07)return;if(retryAt082){if(prefs08.interval>0&&Date.now()>=retryAt082&&q.length)sync07(false);return;}oldDue082();};
 function checkpoint082(){if(!storage07||!base07||!setup07)return false;try{const d=copy07(base07);d.master.projects.forEach(p=>p.cover='');localStorage.setItem(key07+'snapshot',JSON.stringify({setup:setup07,live:d,at:lastSync07}));return true;}catch(e){error07='Server responded, but local checkpoint failed. Queue retained. Export queue before clearing data.';return false;}}
+let queueAdmission085=false;
 sync07=function(force){
+ if(queueAdmission085)return;
+ queueAdmission085=true;
+ txLock085(()=>{queueAdmission085=false;syncBatch085(force);},err=>{
+  queueAdmission085=false;error07=err.message||'Could not start sync. Local changes retained.';status07();
+ },false);
+};
+function syncBatch085(force){
  if(bootInFlight083||onlineRead084||syncing07||onlineWrite07||liveBusy||mmBusy||pdBusy||!ready07||!storage07){if(force&&storage07)manualRequested084=true;return;}
  if(!force&&retryAt082>Date.now())return;
  const q=queue07();if(queueFault084){status07();return;}if(!q.length&&!force)return;if(rejected07)return;
- manualRequested084=false;syncing07=true;error07='';const batch=q.slice(0,retry082?1:6);activeBatch082=batch.length;runCount082++;status07();const ticket=++syncTicket07;
+ let batch=q.slice(0,retry082?1:6);
+ try{
+  check07(!txRecovery085(),'Check the unresolved transaction outcome before syncing.');
+  const held=batch.findIndex(item=>localStorage.getItem(recoveryHold086+item.qid)!==null);
+  if(held===0){
+   rejected07=batch[0].qid;
+   throw new Error('A queued change depends on a rejected operation. Review it before syncing.');
+  }
+  if(held>0)batch=batch.slice(0,held);
+  for(const item of batch){
+   const key=txAttemptKey085(item.qid);
+   if(localStorage.getItem(key)!=='1')localStorage.setItem(key,'1');
+   check07(localStorage.getItem(key)==='1','Could not preserve sync attempt. Local changes retained.');
+  }
+ }catch(err){error07=err.message||'Could not preserve sync attempt. Local changes retained.';status07();return;}
+ manualRequested084=false;syncing07=true;error07='';activeBatch082=batch.length;runCount082++;status07();const ticket=++syncTicket07;
  let soft=setTimeout(()=>{if(ticket!==syncTicket07)return;error07='Server still processing. Waiting for confirmation; do not close or retry yet.';status07();},45000);
  let hard=setTimeout(()=>{if(ticket!==syncTicket07)return;syncTicket07++;clearTimeout(soft);syncing07=false;backoff082();error07='No confirmation after 6½ minutes. Local queue retained; retry safely.';status07();},390000);
  const clear=()=>{clearTimeout(soft);clearTimeout(hard);};
@@ -896,10 +1222,10 @@ sync07=function(force){
   if(!rejected07&&!queueFault084&&!error07&&queue07().length&&ids.length)setTimeout(()=>sync07(false),150);
   else if(!rejected07&&!queueFault084&&!error07&&queue07().length){backoff082();error07='No changes acknowledged. Queue retained; retry scheduled.';status07();}
  };
- try{rawCall07('monoSync082',{items:batch.map(x=>({qid:x.qid,method:x.method,p:x.p}))},success,failure);}catch(err){failure(err);}
+ try{rawCall07(batch.some(x=>x.p.recovery086===true)?'monoSyncRecovery086':'monoSync082',{items:batch.map(x=>({qid:x.qid,method:x.method,p:x.p}))},success,failure);}catch(err){failure(err);}
 };
 manualSync07=function(){if(!storage07){const q=queue07();if(queueFault084||q.length){error07=queueFault084||'Local storage is read-only or full. Pending changes retained; export queue.';status07();return;}obLoad(true);return;}if(syncing07)return;queue07();if(queueFault084){status07();return;}if(bootInFlight083||onlineWrite07||onlineRead084||liveBusy||mmBusy||pdBusy){manualRequested084=true;showToast('Sync requested · waiting for the current operation');return;}rejected07='';error07='';retryAt082=0;sync07(true);};
-function queueBackup082(){try{const records=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k?.startsWith(key07+'q:'))records.push({key:k.slice(key07.length),raw:localStorage.getItem(k)});}const body=JSON.stringify({format:'MONO_QUEUE_082',exportedAt:new Date().toISOString(),records},null,2),url=URL.createObjectURL(new Blob([body],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='MONO-pending-queue-'+localToday07()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}catch(e){showToast('Queue export failed: '+e.message);}}
+function queueBackup082(){try{const records=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k?.startsWith(key07+'q:'))records.push({key:k.slice(key07.length),raw:localStorage.getItem(k)});}const body=JSON.stringify({format:'MONO_QUEUE_082',exportedAt:new Date().toISOString(),records,directRecovery:localStorage.getItem(txRecoveryKey085),rejections:recoveryArchives086().map(([,r])=>r),attempted:records.filter(r=>localStorage.getItem(txAttemptKey085(r.key.slice(2)))!==null).map(r=>r.key)},null,2),url=URL.createObjectURL(new Blob([body],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='MONO-pending-queue-'+localToday07()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}catch(e){showToast('Queue export failed: '+e.message);}}
 function diagnostics082(){const rows=queue07();liveModal(t08('Sync diagnostics','Diagnostik sinkronisasi'),'<p class="small">'+e(error07||'No error')+'</p><p>'+rows.length+' pending · '+acked082+' acknowledged this session</p><p class="small">'+(retryAt082?e('Retry after '+new Date(retryAt082).toLocaleTimeString()):'')+'</p><button type="button" class="outline" onclick="queueBackup082()">Export pending queue (.json)</button> <button type="button" class="outline" onclick="document.getElementById(&quot;liveDialog&quot;).close();manualSync07()">Sync now</button><div>'+rows.map(q=>'<div class="row"><span class="small">'+e(q.method)+' · '+e(q.p.name||q.p.row?.name||q.p.type||q.p.id||'')+'</span><small>'+e(q.qid===rejected07?'Rejected':'Pending')+'</small></div>').join('')+'</div><p class="small">Keep this file private. Recovery export is not an automatic import or full database backup.</p>',()=>{liveBusy=false;obEl('liveDialog').close();},'Close');}
 const oldStatus082=status07;status07=function(){oldStatus082();const t=obEl('monoConnection'),q=queue07();if(t&&syncing07)t.textContent='Syncing '+activeBatch082+' changes · '+q.length+' pending';else if(t&&(queueFault084||!storage07&&q.length))t.textContent='Local queue needs recovery';else if(t&&rejected07)t.textContent='Sync needs attention · '+q.length+' pending';else if(t&&manualRequested084)t.textContent='Sync requested · waiting for connection';else if(t&&bootInFlight083)t.textContent='Checking for updates'+(q.length?' · '+q.length+' pending':'');else if(t&&retryAt082&&q.length)t.textContent='Sync retry scheduled · '+q.length+' pending';};
 // Settings directory and submenu panels. Existing cards keep their IDs/event handlers.
@@ -963,7 +1289,21 @@ apply08=function(d,q){const p=q.p,m=d.master;
  if(q.method==='monoSaveLive'&&Array.isArray(d.closedPeriods))check07(!d.closedPeriods.includes(period07(date08(p.date))),'Period is closed.');const out=applyPrev083(d,q);if(q.method==='monoAddMaster'&&p.type==='projects'){out.projectLines083=out.projectLines083||{};if(!out.projectLines083[p.requestId])out.projectLines083[p.requestId]=out.categories.filter(x=>x.project===p.requestId).map(x=>({id:x.id,name:x.name,amount:x.name==='Unallocated'?Number(p.row.budget||0):0,daily:false}));}return out;
 };
 const sendPrev083=liveSend;liveSend=function(method,p){if(storage07&&method==='monoSaveLive'&&p.replaces){const t=live.transactions.find(x=>x.id===p.replaces);if(ordinary083(t)&&(!p.void&&!sameFinancial081(t,p)||p.void)&&p.type===t.type&&!!p.historical===!!t.historical&&String(p.project||'')===String(t.project||'')&&!p.pocket&&!p.bill&&!p.purchase&&!live.master.cards.some(c=>c.account===p.account)&&Array.isArray(live.closedPeriods)){const next={...p,id:t.id,recordedAt:t.recordedAt||t.createdAt};delete next.replaces;queueEdit081('monoEditOrdinary083',{id:t.id,expected:ordSig083(t),next,void:!!p.void});return;}}if(['monoBudget083','monoEditOrdinary083'].includes(method)&&storage07){queueEdit081(method,p);return;}sendPrev083(method,p);};
-const oldUndo083=undoLast08;undoLast08=function(){if(syncing07||retryAt082||bootInFlight083||queueFault084){showToast('Sync confirmation required before undo.');return;}const q=queue07(),last=q.at(-1);if(last&&['monoBudget083','monoEditOrdinary083','monoProjectPlan083'].includes(last.method)&&last.qid===undo08&&!syncing07&&!retryAt082&&!bootInFlight083){localStorage.removeItem(key07+'q:'+last.qid);undo08='';rebuild07();showToast('Change undone');return;}oldUndo083();};
+const oldUndo083=undoLast08;
+undoLast08=function(){
+ txLock085(()=>{
+  const last=queue07().at(-1);
+  if(last&&localStorage.getItem(txAttemptKey085(last.qid))!==null){
+   showToast('This change may have been submitted. Check its sync outcome before cancelling.');return;
+  }
+  if(last?.method==='monoSaveLive'&&last.qid===undo08&&!syncing07&&!retryAt082&&!bootInFlight083&&!queueFault084){
+   resolveQueuedIntent086(last,true,err=>showToast('Cancellation was not confirmed. Pending change retained. '+(err?.message||'')));
+   return;
+  }
+  undoUnsent085(last);
+ },err=>showToast('Cancellation was not confirmed. Pending change retained. '+(err?.message||'')));
+};
+function undoUnsent085(last){if(syncing07||retryAt082||bootInFlight083||queueFault084){showToast('Sync confirmation required before undo.');return;}if(last&&['monoBudget083','monoEditOrdinary083','monoProjectPlan083'].includes(last.method)&&last.qid===undo08&&!syncing07&&!retryAt082&&!bootInFlight083){localStorage.removeItem(key07+'q:'+last.qid);undo08='';rebuild07();showToast('Change undone');return;}oldUndo083();};
 // Category budgets: root and optional child limits; no double-counting parent/child budget totals.
 function currentBudget083(c){return budgetRow083(live,c.id,livePeriod)||budgetRow083(live,c.id,'DEFAULT');}
 function categoryActual083(c,period){const ids=new Set([c.id,...live.categories.filter(x=>x.parent===c.id).map(x=>x.id)]);return liveSum(live.transactions.filter(t=>t.period===period&&!t.project&&['EXPENSE','BILL'].includes(t.type)&&ids.has(t.category)&&!t.pocket));}
@@ -1197,7 +1537,7 @@ function noteActivityPredicate084(){if(!activityNote084)return()=>true;const a=a
 function noteChip084(){if(!activityNote084)return '';const a=activityNote084;return '<div class="note084-chipbar"><span class="small">'+e(t08('Notes','Catatan'))+': <strong>'+e(a.label)+'</strong> · '+e(a.catName)+'</span><button type="button" class="outline" onclick="clearActivityNote084()">'+e(t08('Clear','Hapus filter'))+'</button></div>';}
 function clearActivityNote084(){activityNote084=null;render();}
 
-readPref08();moneyTab083d=prefs08.moneyTab083d==='income'?'income':'expense';initHome08();prefsPanel08();initReports081();initPeriod083d();initFeedback083d();initSettings082();navRender();obLoad();
+readPref08();moneyTab083d=prefs08.moneyTab083d==='income'?'income':'expense';initHome08();prefsPanel08();initReports081();initPeriod083d();initFeedback083d();initSettings082();initTxRecovery085();navRender();obLoad();
 
 
 </script>

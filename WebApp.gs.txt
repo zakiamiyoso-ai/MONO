@@ -350,7 +350,11 @@ function monoBatch07(payload){
    const persisted=monoRawLive_(ss),live=monoLiveCalc_(ss,persisted);
    return {receipt:monoTxReceipt085_(p,persisted,live,stopped)};
   }
-  return JSON.parse(JSON.stringify({live:cur,acked,failed,today:state.connection.today}));
+  if(payload.smart090&&rows.length){
+   delete monoReadCache07_.Transactions;
+   cur=monoLiveCalc_(ss,monoRawLive_(ss));
+  }
+  return JSON.parse(JSON.stringify({live:cur,acked,failed,today:state.connection.today,...(payload.smart090?{setup:{...state,recovery086:true}}:{})}));
  }finally{monoReadCache07_=null;lock.releaseLock();}
 }
 function monoBoot07(){const lock=LockService.getScriptLock();lock.waitLock(30000);try{monoReadCache07_={};const ss=monoDb_(),setup=monoSetupState();return JSON.parse(JSON.stringify({setup,live:monoLiveCalc_(ss,monoRawLive_(ss))}));}finally{monoReadCache07_=null;lock.releaseLock();}}
@@ -492,6 +496,31 @@ function testStartup081(){const r=monoBoot081();console.log('PASS: MONO v0.8.1; 
 // v0.8.2: a bounded sync call; user lock serializes concurrent sync requests.
 function monoRecordedAt082_(value){const x=String(value||'');return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(x)&&Number.isFinite(Date.parse(x))&&Date.parse(x)<=Date.now()+300000?x:new Date().toISOString();}
 function monoSync082(payload){const items=payload&&payload.items;if(!Array.isArray(items)||items.length>6)throw new Error('Maximum six changes per sync request.');const guard=LockService.getUserLock();if(!guard.tryLock(1000))return {busy:true,acked:[]};try{monoSyncActive082_=true;return monoSync08(payload);}finally{monoSyncActive082_=false;monoConnectionCache082_=null;monoReadCache07_=null;guard.releaseLock();}}
+// Smart Sync uses the same ordered queue and locks. The compact response omits only a verified transaction prefix.
+function monoSyncSmart090(payload){
+ const items=payload?.items;
+ if(!Array.isArray(items)||!items.length||items.length>6||
+    items.some(q=>!monoQueueItem086_(q))||new Set(items.map(q=>q.qid)).size!==items.length){
+  throw new Error('Invalid Smart Sync batch.');
+ }
+ const guard=LockService.getUserLock();
+ if(!guard.tryLock(1000))return {busy:true,acked:[]};
+ try{
+  monoSyncActive082_=true;
+  const creates=items.every(q=>q.method==='monoSaveLive'&&!q.p.replaces&&!q.p.void);
+  const r=creates?monoBatch07({items:items.map(q=>q.p),smart090:true}):monoSync08(payload);
+  const prefix=payload.prefix;
+  if(!prefix||!Number.isInteger(prefix.length)||prefix.length<1||
+     prefix.length>r.live.transactions.length||!(/^[a-f0-9]{64}$/).test(prefix.hash))return r;
+  const previous=r.live.transactions.slice(0,prefix.length);
+  const hash=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,JSON.stringify(previous),Utilities.Charset.UTF_8)
+   .map(b=>((b+256)%256).toString(16).padStart(2,'0')).join('');
+  if(hash!==prefix.hash)return r;
+  return {...r,prefix,live:{...r.live,transactions:r.live.transactions.slice(prefix.length)}};
+ }finally{
+  monoSyncActive082_=false;monoConnectionCache082_=null;monoReadCache07_=null;guard.releaseLock();
+ }
+}
 function monoBoot082(){const r=monoBoot07();r.release='0.8.2';return r;}
 function testStartup082(){const r=monoBoot082();console.log('PASS: MONO v0.8.2; '+r.live.transactions.length+' effective transactions. Read-only check.');}
 

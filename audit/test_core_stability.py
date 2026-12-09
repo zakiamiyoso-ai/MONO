@@ -1576,6 +1576,112 @@ class CoreStability(unittest.TestCase):
             self.assertEqual(len(row(view, "investments", "goal")["valuations"]), 1)
 
 
+    def test_56_smart_sync_coalesces_saves_and_confirms_the_same_ids(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            backend.save(1, account="wallet")
+            page = session.page()
+            self.assertFalse(page.evaluate("prefs08.smartSync090"))
+            page.evaluate("prefs08.smartSync090=true;writePref08()")
+            open_add(page, account="wallet", category="food", amount=1000)
+            page.get_by_role("button", name="Save & add another", exact=True).click()
+            page.locator('[data-ob="lv.amount"]').fill("2000")
+            page.locator('[data-root082="food"]').click()
+            page.locator('[data-child082="food"]').click()
+            save(page)
+            queued=state(page)["queue"]
+            self.assertEqual(len(queued),2)
+            self.assertEqual(page.evaluate("auditRpcs.length"),0)
+            page.clock.fast_forward(1600)
+            request=session.reply(page,"monoSyncSmart090")
+            self.assertEqual([x["qid"] for x in request["payload"]["items"]],[q["qid"] for q in queued])
+            reply=request["outcome"]["value"]
+            self.assertEqual(reply["prefix"]["length"],1)
+            self.assertEqual(len(reply["live"]["transactions"]),2)
+            self.assertEqual(state(page)["queue"],[])
+            view=backend.boot()["live"]
+            self.assertEqual(len(view["transactions"]),3)
+            self.assertEqual(len(backend.call("rows","Transactions")),3)
+            self.assertEqual(row(view,"accounts","wallet")["balance"],947000)
+            self.assertEqual(backend.call("rows","Ledger_Postings"),[])
+            page.reload(wait_until="domcontentloaded")
+            self.assertTrue(page.evaluate("prefs08.smartSync090"))
+
+    def test_57_smart_sync_rejects_a_mismatched_prefix_and_manual_resync_is_idempotent(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            backend.save(1)
+            page=session.page()
+            page.evaluate("prefs08.smartSync090=true")
+            open_add(page, account="card_acct", category="food", amount=7000)
+            save(page)
+            pending,=state(page)["queue"]
+            page.clock.fast_forward(1600)
+            request=session.reply(page,"monoSyncSmart090","drop-after")
+            request["outcome"]["value"]["prefix"]["hash"]="0"*64
+            session.deliver(page,request)
+            self.assertEqual(state(page)["queue"],[pending])
+            self.assertIn("Could not verify",state(page)["error"])
+            self.assertEqual(len(backend.call("rows","Transactions")),2)
+            sync(page)
+            session.reply(page,"monoSync082")
+            self.assertEqual(state(page)["queue"],[])
+            self.assertEqual(len(backend.call("rows","Transactions")),2)
+            self.assert_card(backend.boot()["live"],57000,57000)
+
+    def test_58_stale_smart_history_returns_a_full_authoritative_view(self):
+        with Backend() as backend:
+            backend.save(1)
+            p=transaction(2,account="wallet",date=DAY_24,amount=3100)
+            response=backend.call("monoSyncSmart090",{"items":[{"qid":p["id"],"method":"monoSaveLive","p":p}],
+                "prefix":{"length":1,"hash":"0"*64}})
+            self.assertNotIn("prefix",response)
+            self.assertEqual(response["acked"],[p["id"]])
+            self.assertEqual(len(response["live"]["transactions"]),2)
+            actual=backend.boot()["live"]
+            self.assertEqual(response["live"],actual)
+            t=next(t for t in actual["transactions"] if t["id"]==p["id"])
+            self.assertEqual(t["period"],"2026-11")
+            self.assertEqual(row(actual,"accounts","wallet")["balance"],996900)
+
+    def test_59_smart_sync_uses_one_active_submission_across_tabs(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            a=session.page()
+            a.evaluate("prefs08.smartSync090=true;writePref08()")
+            b=session.page(seed=False)
+            open_add(a, account="wallet", category="food", amount=3000)
+            save(a)
+            pending,=state(a)["queue"]
+            a.clock.fast_forward(1600)
+            request=session.reply(a,"monoSyncSmart090","drop-after")
+            b.clock.fast_forward(1600)
+            b.wait_for_function("!smartAdmission090")
+            self.assertEqual(b.evaluate("auditRpcs.length"),0)
+            session.deliver(a,request)
+            b.wait_for_function("queue07().length===0")
+            self.assertEqual(backend.boot()["live"]["transactions"][0]["id"],pending["qid"])
+            self.assertEqual(len(backend.call("rows","Transactions")),1)
+            self.assertEqual(row(backend.boot()["live"],"accounts","wallet")["balance"],997000)
+
+
+    def test_60_smart_sync_reload_and_lost_callback_reconcile_one_purchase(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            a=session.page()
+            a.evaluate("prefs08.smartSync090=true; writePref08()")
+            open_add(a,account="card_acct",category="food",amount=12345)
+            save(a)
+            pending,=state(a)["queue"]
+            a.clock.fast_forward(1600)
+            session.reply(a,"monoSyncSmart090","drop-after")
+            a.close()
+            b=session.page(seed=False,elapsed_seconds=10)
+            self.assertEqual(state(b)["queue"],[pending])
+            b.clock.fast_forward(1600)
+            confirmed=session.reply(b,"monoSyncSmart090")
+            self.assertEqual(confirmed["outcome"]["value"]["acked"],[pending["qid"]])
+            self.assertEqual(state(b)["queue"],[])
+            self.assertEqual(len(backend.call("rows","Transactions")),1)
+            self.assert_card(backend.boot()["live"],12345,12345)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", choices=("chromium", "webkit"), default="chromium")

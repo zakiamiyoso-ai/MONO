@@ -103,7 +103,8 @@ def row(view, collection, record_id):
 
 class BrowserSession:
     def __init__(self, browser, backend):
-        self.context = browser.new_context(viewport={"width": 390, "height": 844})
+        # Keep financial assertions independent of compositor timing in background tabs.
+        self.context = browser.new_context(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
         self.backend = backend
         self.errors = []
         self.context.route("**/*", self.route)
@@ -1789,6 +1790,17 @@ class CoreStability(unittest.TestCase):
             self.assertEqual(page.locator("#txFilter").input_value(),"expense")
             page.evaluate("go('budget');switchMoney083d('income');go('home');go('budget')")
             self.assertEqual(page.evaluate("moneyTab083d"),"income")
+
+    def test_67_motion_preference_enables_a_bounded_sheet_entrance(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            page=session.page()
+            page.emulate_media(reduced_motion="no-preference")
+            open_add(page,account="wallet",category="food",amount=1000)
+            timing=page.locator("#liveDialog").evaluate("(node)=>[getComputedStyle(node).animationName,getComputedStyle(node).animationDuration]")
+            self.assertEqual(timing,["sheet091","0.26s"])
+            self.assertEqual(backend.call("rows","Transactions"),[])
+            page.emulate_media(reduced_motion="reduce")
+            self.assertEqual(page.locator("#liveDialog").evaluate("(node)=>getComputedStyle(node).animationName"),"none")
 
 
 def main():

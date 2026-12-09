@@ -1,0 +1,6 @@
+Application source: zakiamiyoso-ai/MONO
+Pinned application commit: 67d0f01f663380208031317a59799eb9cf81bbc8
+Candidate pull request: https://github.com/zakiamiyoso-ai/MONO/pull/4
+DEV profile changes only: bound-workbook safety check, separate storage scope,
+visible DEV label, default manual sync, owner-only manifest, and synthetic setup.
+Core application schema, queue scheduling and financial logic use the pinned source.

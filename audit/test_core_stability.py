@@ -1549,14 +1549,14 @@ class CoreStability(unittest.TestCase):
             page.evaluate("go('budget'); qaPickCategory('food')")
             self.assertGreaterEqual(page.locator(".trend090-col").count(), 8)
             self.assertEqual(page.locator(".note084-spark").count(), 0)
-            page.locator("button[data-note084]").first.click()
-            self.assertIn("Office lunch", page.locator("#allTx").inner_text())
+            self.assertEqual(page.locator("button[data-note084]").count(), 0)
+            self.assertIn("Office lunch", page.locator(".categoryTransactions091").inner_text())
             page.evaluate("go('budget');qaInsightSet('context');qaPickContext(" + json.dumps(office) + ")")
             self.assertIn("Office lunch", page.locator("#qaTrends").inner_text())
             page.evaluate("go('home');go('budget')")
             self.assertEqual(page.evaluate("qaInsightMode"), "category")
             page.evaluate("go('wealth')")
-            page.get_by_role("button", name="Details", exact=True).click()
+            page.get_by_role("button", name="View details", exact=True).click()
             self.assertIn("Unrealized gain or loss", page.locator("#obInvestments").inner_text())
             self.assertIn("Valuation history", page.locator("#obInvestments").inner_text())
             self.assertEqual(page.locator(".qa-invest").count(), 0)
@@ -1680,6 +1680,115 @@ class CoreStability(unittest.TestCase):
             self.assertEqual(state(b)["queue"],[])
             self.assertEqual(len(backend.call("rows","Transactions")),1)
             self.assert_card(backend.boot()["live"],12345,12345)
+
+
+    def test_61_investment_and_account_lists_fit_representative_iphones(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            backend.call("monoValuationLive",dict(id=tx_id(1),goal="goal",date=TODAY,value=123456789,capital=90000000))
+            page=session.page()
+            for width in (320,375,390,402,430):
+                page.set_viewport_size({"width":width,"height":880})
+                page.evaluate("go('wealth')")
+                row=page.locator('.investment091')
+                self.assertLess(row.bounding_box()['height'],220)
+                self.assertEqual(row.locator('.investment091-actions button').count(),2)
+                self.assertGreaterEqual(row.locator('.investment091-menu summary').bounding_box()['height'],44)
+                for route in ("wealth","pockets","credit","bills","projects","settings"):
+                    page.evaluate("(route)=>go(route)",route)
+                    self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"),width)
+
+    def test_62_detail_chart_preserves_period_filters_and_historical_budget_evidence(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            child=tx_id(3)
+            category=dict(qid=tx_id(4),method="monoCategory071",
+                          p=dict(id=child,action="save",name="Coffee",kind="EXPENSE",parent="food",group="LIFESTYLE",expected=""))
+            self.assertEqual(backend.batch(category)["acked"],[category["qid"]])
+            backend.save(1,account="wallet",category=child,date=DAY_24,name="November coffee",amount=6000)
+            backend.save(2,account="wallet",category="food",date=DAY_25,name="December groceries",amount=7000)
+            for number,period,value in ((5,"2026-11",5000),(6,"DEFAULT",9000)):
+                item=dict(qid=tx_id(number),method="monoBudget083",p=dict(category="food",period=period,mode="amount",value=value,expected=""))
+                self.assertEqual(backend.batch(item)["acked"],[item["qid"]])
+            page=session.page()
+            page.evaluate("go('budget');qaPickCategory('food')")
+            self.assertEqual(page.locator('.bars091 button').count(),12)
+            nov=page.locator('[data-month091="2026-11"]')
+            self.assertIn("5,000",nov.get_attribute('aria-label').replace('.',','))
+            self.assertEqual(nov.locator('.over091').count(),1)
+            self.assertNotIn("Budget",page.locator('[data-month091="2026-10"]').get_attribute('aria-label'))
+            nov.click()
+            self.assertEqual(page.evaluate("livePeriod"),"2026-11")
+            self.assertIn("November coffee",page.locator('.categoryTransactions091').inner_text())
+            self.assertNotIn("December groceries",page.locator('.categoryTransactions091').inner_text())
+            self.assertEqual(page.locator('[data-note084]').count(),0)
+            page.locator('[data-ci-kind="sub"]').click()
+            self.assertIn("November coffee",page.locator('.categoryTransactions091').inner_text())
+            page.locator('[data-ci-back="parent"]').click()
+            self.assertEqual(page.evaluate("livePeriod"),"2026-11")
+
+    def test_63_financial_sheets_reconcile_reserves_card_and_paid_bills(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            backend.save(1)
+            backend.save(2,type="CC_PAYMENT",account="wallet",to="card_acct",
+                         category="",amount=20000,purchase=tx_id(1))
+            backend.save(3,type="POCKET_ADD",account="wallet",pocket="reserve",category="",amount=40000)
+            backend.save(4,type="BILL",account="wallet",bill="internet",amount=40000,date=TODAY)
+            page=session.page()
+            m=page.evaluate("liquidity091(live)")
+            self.assertEqual([m[k] for k in ("wallets","reserved","cards","unpaid","total")],[1140000,40000,30000,0,1070000])
+            page.evaluate("livePeriod='2026-11';render()")
+            self.assertEqual(page.evaluate("liquidity091(live).total"),1070000)
+            page.locator("#available").click()
+            self.assertIn("1,070,000",page.locator("#financeBody091").inner_text().replace(".",","))
+            self.assertEqual(page.evaluate("savings091([{type:'POCKET_RELEASE',idr:50}]).rate"),None)
+            self.assertEqual(page.evaluate("savings091([{type:'POCKET_RELEASE',idr:50},{type:'INCOME',idr:100}]).rate"),-50)
+            self.assertEqual(page.evaluate("savings091([{type:'INVEST',idr:200},{type:'INCOME',idr:100},{type:'TRANSFER',idr:600}]).rate"),200)
+            self.assertEqual(len(backend.call("rows","Transactions")),4)
+
+    def test_64_transaction_metadata_has_real_tags_and_account(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            for number,name in ((10,"Office"),(11,"Family")):
+                backend.batch(dict(qid=tx_id(number+10),method="monoContext06",
+                                   p=dict(id=tx_id(number),name=name,group="CONTEXT",action="save")))
+            backend.save(1,account="wallet",tags=[tx_id(10),tx_id(11)],name="Tagged lunch")
+            backend.save(2,account="wallet",name="Untagged lunch")
+            page=session.page()
+            page.evaluate("go('activity')")
+            tagged=page.locator('#allTx [data-transaction091="'+tx_id(1)+'"]')
+            self.assertEqual(tagged.locator('.txBank091').inner_text(),"Test wallet")
+            self.assertEqual(tagged.locator('.txTags091').inner_text(),"Office, Family")
+            untagged=page.locator('#allTx [data-transaction091="'+tx_id(2)+'"]')
+            self.assertEqual(untagged.locator('.txTags091').count(),0)
+            self.assertEqual(untagged.locator('.txSep091').count(),1)
+
+    def test_65_reduced_motion_and_save_another_keep_dialog_open(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            page=session.page()
+            page.emulate_media(reduced_motion="reduce")
+            open_add(page,account="wallet",category="food",amount=1000)
+            page.evaluate("""()=>{window.closeEvents091=0;obEl('liveDialog').addEventListener('close',()=>closeEvents091++);}""")
+            first=page.evaluate("liveRequest")
+            self.assertEqual(page.locator("#liveDialog").evaluate("(node)=>getComputedStyle(node).animationName"),"none")
+            page.get_by_role("button",name="Save & add another",exact=True).click()
+            self.assertTrue(page.locator("#liveDialog").is_visible())
+            self.assertNotEqual(page.evaluate("liveRequest"),first)
+            self.assertEqual(page.evaluate("closeEvents091"),0)
+            queued,=state(page)["queue"]
+            self.assertEqual(queued["qid"],first)
+
+
+    def test_66_navigation_restores_scroll_and_retains_activity_filter(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            for n in range(1,25):
+                backend.save(n,account="wallet",amount=1000,name=f"Synthetic expense {n}")
+            page=session.page()
+            page.evaluate("go('activity');obEl('txFilter').value='expense';render();window.scrollTo(0,380)")
+            before=page.evaluate("scrollY")
+            self.assertGreater(before,100)
+            page.evaluate("go('home');go('activity')")
+            self.assertEqual(page.evaluate("scrollY"),before)
+            self.assertEqual(page.locator("#txFilter").input_value(),"expense")
+            page.evaluate("go('budget');switchMoney083d('income');go('home');go('budget')")
+            self.assertEqual(page.evaluate("moneyTab083d"),"income")
 
 
 def main():

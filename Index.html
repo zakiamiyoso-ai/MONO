@@ -562,8 +562,8 @@ function drawFinance091(){
  obEl('financeBody091').innerHTML=html;
  obEl('financeBody091').querySelectorAll('.tx083').forEach(button=>button.addEventListener('click',()=>obEl('finance091').close(),{capture:true}));
 }
-const animatedMetrics091=new WeakMap();
-function motionAllowed091(){return !document.body.classList.contains('noMotion083d')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;}
+const animatedMetrics091=new WeakMap(),reduceMotion091=matchMedia('(prefers-reduced-motion: reduce)');
+function motionAllowed091(){return !document.body.classList.contains('noMotion083d')&&!reduceMotion091.matches;}
 function metricValue091(id,value){
  const node=obEl(id),previous=animatedMetrics091.get(node);
  if(previous?.target===value&&!previous.frame&&node.textContent===rp(value))return;
@@ -575,7 +575,7 @@ function metricValue091(id,value){
  }
  const begin=performance.now(),from=state.shown;
  const draw=now=>{
-  const fraction=Math.min(1,Math.max(0,(now-begin)/300));
+  const fraction=motionAllowed091()?Math.min(1,Math.max(0,(now-begin)/300)):1;
   state.shown=Math.round(from+(value-from)*(1-Math.pow(1-fraction,3)));
   node.textContent=rp(state.shown);
   state.frame=fraction<1?requestAnimationFrame(draw):0;
@@ -646,8 +646,8 @@ render = function () {
     obEl('legend').innerHTML = Object.entries(grouped).map(([k, v], i) => ("<div><span class=\"dot\" style=\"background:" + (colors[i % colors.length]) + "\"></span>" + (e(k)) + "<b>" + (Math.round(100 * v / Math.max(1, exp))) + "%</b></div>")).join('') || '<p class="small">No spending recorded.</p>';
     const all=page==='activity'?tx.slice().reverse().sort((a,b)=>b.date.localeCompare(a.date)||time082(b)-time082(a)):[];
     const filter = obEl('txFilter').value;
-    const noteMatch = noteActivityPredicate084(), shownTx = all.filter(t => filter === 'all' || filter === 'project' && t.project || filter === 'expense' && ['EXPENSE', 'BILL'].includes(t.type) && !t.project || filter === 'income' && t.type === 'INCOME').filter(noteMatch);
-    if(page==='activity')obEl('allTx').innerHTML = noteChip084() + syncActivityNotice090() + (activityNote084 && !shownTx.length ? '<p class="small">' + e(t08('No matching transactions in this period.', 'Tidak ada transaksi yang cocok pada periode ini.')) + '</p>' : liveTxRows(shownTx));
+    const shownTx=all.filter(t => filter === 'all' || filter === 'project' && t.project || filter === 'expense' && ['EXPENSE', 'BILL'].includes(t.type) && !t.project || filter === 'income' && t.type === 'INCOME');
+    if(page==='activity')obEl('allTx').innerHTML=syncActivityNotice090()+liveTxRows(shownTx);
     obEl('recent').innerHTML = recent082(recentTransactions091(live.transactions));
     const edit = (type, i) => ("<button class=\"outline\" onclick=\"liveMasterEdit('" + (type) + "'," + (i) + ")\">Edit</button>");
     const row = (name, detail, val, actions = '') => ("<div class=\"asset-row\"><div style=\"min-width:0;flex:1;overflow-wrap:anywhere\"><strong>" + (e(name)) + "</strong><div class=\"small\">" + (e(detail)) + "</div></div><span class=\"money sensitive\">" + (rp(val)) + "</span>" + (actions) + "</div>");
@@ -1244,7 +1244,7 @@ window.addEventListener('storage',ev=>{
  if(ev.key===key07+'prefs08'){
   clearTimeout(smartTimer090);smartTimer090=null;readPref08();
   const control=obEl('interval08');if(control)control.value=prefs08.smartSync090===true?'smart':String(prefs08.interval);
-  if(ready07){render();status07();due08();}
+  if(ready07){document.body.classList.toggle('noMotion083d',prefs08.motion083d===false);render();status07();due08();}
   return;
  }
  if(ev.key===key07+'confirmedSync090'){lastSync07=Number(ev.newValue)>0?clock084(Number(ev.newValue)):'';status07();return;}
@@ -1898,7 +1898,13 @@ const editBudgetPrev083c=editBudget083;editBudget083=function(id){editBudgetPrev
 let moneyTab083d='expense';
 function incomeView083d(){const el=obEl('qaTrends'),all=live.transactions.filter(t=>t.type==='INCOME'&&!t.project),tx=all.filter(t=>t.period===livePeriod);if(incomeSelected083c&&incomeRows083c().some(g=>g.id===incomeSelected083c)){categoryInsight083a();obEl('incomeBack083c').textContent=t08('← All income sources','← Semua sumber pemasukan');const g=incomeRows083c().find(g=>g.id===incomeSelected083c);const ids=new Set([g.id,...live.categories.filter(c=>c.type==='INCOME'&&c.parent===g.id).map(c=>c.id)]);const predicate=g.id==='__uncategorized_income__'?t=>!live.categories.some(c=>c.id===t.category&&c.type==='INCOME'&&c.scope==='PERSONAL'):t=>ids.has(t.category);el.insertAdjacentHTML('beforeend','<section class="ci083a-trend"><h3>'+e(t08('Monthly income','Pemasukan bulanan'))+'</h3>'+qaTrend(all,predicate).replace('recorded spending','recorded income')+'</section>');return;}
  incomeSelected083c='';el.innerHTML='<h2 class="card-title">'+e(t08('Income','Uang masuk'))+'</h2><div class="income083d-summary"><span class="small">'+e(t08('Total income','Total pemasukan'))+'</span><strong class="sensitive">'+rp(liveSum(tx))+'</strong></div><h3 class="ci083a-section">'+e(t08('Income sources','Sumber pemasukan'))+'</h3>'+incomeBars083c()+'<section class="ci083a-trend"><h3>'+e(t08('Monthly income','Pemasukan bulanan'))+'</h3>'+qaTrend(all,()=>true).replace('recorded spending','recorded income')+'</section>';el.querySelectorAll('[data-income083c]').forEach(b=>b.onclick=()=>{incomeSelected083c=b.dataset.income083c;qaTrends();});}
-function switchMoney083d(tab,focus=false){if(!['income','expense'].includes(tab))return;moneyTab083d=tab;qaCatSelected='';qaSubSelected='';incomeSelected083c='';prefs08.moneyTab083d=tab;try{writePref08();}catch(err){showToast(err.message);}qaTrends();if(focus)document.querySelector('[data-money083d="'+tab+'"]').focus();animate091(obEl('money083d-panel'),'main');}
+function switchMoney083d(tab,focus=false){if(!['income','expense'].includes(tab))return;const previous=moneyTab083d;moneyTab083d=tab;qaCatSelected='';qaSubSelected='';incomeSelected083c='';prefs08.moneyTab083d=tab;try{writePref08();}catch(err){showToast(err.message);}qaTrends();if(focus)document.querySelector('[data-money083d="'+tab+'"]').focus();
+ const rail=obEl('qaTrends').querySelector('.money083d-tabs');
+ if(rail&&previous!==tab&&motionAllowed091()){
+  rail.dataset.track091=previous;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(rail.isConnected)rail.dataset.track091=tab;}));
+ }
+ animate091(obEl('money083d-panel'),'main');}
 const trendsBefore083d=qaTrends;
 qaTrends=function(){if(page!=='budget'||!live)return;trendsBefore083d();const el=obEl('qaTrends');if(!el)return;
  // Income & Spending contains one full-width panel at a time.
@@ -1913,10 +1919,10 @@ function refreshPeriod083d(){const b=obEl('periodPick083d');if(b&&livePeriod)b.t
 function initPeriod083d(){const title=obEl('budget').querySelector('.page-title'),actions=title.querySelector('.live-actions'),buttons=actions.querySelectorAll('button'),exportBtn=[...title.children].find(x=>x.tagName==='BUTTON');if(buttons.length!==3||!exportBtn)return;title.classList.add('heading083d');actions.classList.add('period083d');buttons[0].textContent='‹';buttons[0].setAttribute('aria-label','Previous financial period');buttons[0].title='Previous period';buttons[1].textContent='›';buttons[1].setAttribute('aria-label','Next financial period');buttons[1].title='Next period';buttons[2].id='periodPick083d';buttons[2].setAttribute('aria-label','Choose financial month');buttons[2].title='Choose financial month';actions.insertBefore(buttons[2],buttons[1]);exportBtn.classList.add('export083d');exportBtn.innerHTML='<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>';exportBtn.setAttribute('aria-label','Export Excel');exportBtn.title='Export Excel';actions.append(exportBtn);refreshPeriod083d();}
 function initFeedback083d(){const prefs=obEl('prefs08');const section=document.createElement('div');section.className='feedback083d';section.innerHTML='<h3>'+e(t08('Touch & feedback','Sentuhan & respons'))+'</h3><label class="feedback083d-row"><span>'+e(t08('Button animations','Animasi tombol'))+'</span><input type="checkbox" id="motion083d"></label><label class="feedback083d-row"><span>'+e(t08('Vibration (if supported)','Getaran (jika didukung)'))+'</span><input type="checkbox" id="vibration083d"></label><p class="small" id="feedbackHint083d"></p>';prefs.append(section);const motion=obEl('motion083d'),vib=obEl('vibration083d'),supported=typeof navigator.vibrate==='function';motion.checked=prefs08.motion083d!==false;vib.checked=supported&&prefs08.vibration083d===true;vib.disabled=!supported;obEl('feedbackHint083d').textContent=supported?t08('Optional light vibration on button taps.','Getaran ringan opsional saat menekan tombol.'):t08('This browser does not expose vibration for buttons. Visual feedback is still available.','Browser ini tidak mendukung getaran tombol. Respons visual tetap tersedia.');document.body.classList.toggle('noMotion083d',!motion.checked);motion.onchange=()=>{prefs08.motion083d=motion.checked;document.body.classList.toggle('noMotion083d',!motion.checked);try{writePref08();}catch(err){showToast(err.message);}};vib.onchange=()=>{prefs08.vibration083d=vib.checked;try{writePref08();}catch(err){showToast(err.message);}};document.addEventListener('click',ev=>{if(!ev.isTrusted||!supported||prefs08.vibration083d!==true)return;const b=ev.target.closest('#liveSave:not(:disabled), #mobileNav button, [data-root082], [data-child082], [data-month091], [role="tab"]');if(b){try{navigator.vibrate(8);}catch(_){}}},true);}
 // ===== v0.8.4: Insights navigation reset, Smart Notes suggestions, notes analytics (frontend only) =====
-let activityNote084=null,noteView084=null,noteDraw084=null;
-function resetInsights084(){overBudget090=false;qaInsightMode='category';qaCatSelected='';qaSubSelected='';qaContextSelected='';incomeSelected083c='';oiFilter083b='';oiKey083b='';}
+let noteDraw084=null;
+function resetInsights084(){qaInsightMode='category';qaCatSelected='';qaSubSelected='';qaContextSelected='';incomeSelected083c='';oiFilter083b='';oiKey083b='';}
 const goPrev084=go;
-go=function(id){const from=page;if(from==='budget'&&id!=='budget')resetInsights084();if(from==='activity'&&id!=='activity')activityNote084=null;if(from==='wealth'&&id!=='wealth')investmentDetail090='';goPrev084(id);};
+go=function(id){const from=page;if(from==='budget'&&id!=='budget')resetInsights084();if(from==='wealth'&&id!=='wealth')investmentDetail090='';goPrev084(id);};
 
 // Notes normalisation: trim, collapse whitespace, case-insensitive. Stored history is never rewritten.
 const noteNorm084=s=>String(s==null?'':s).normalize('NFKC').replace(/\s+/g,' ').trim().toLowerCase();
@@ -1925,7 +1931,7 @@ const noteLabel084=s=>String(s==null?'':s).replace(/\s+/g,' ').trim();
 function noteDefaults084(){const s=new Set(['expense','income','bill','transfer','invest','pocket_add','pocket_release','cc_payment']);live.categories.forEach(c=>s.add(noteNorm084(c.name)));live.master.bills.forEach(b=>s.add(noteNorm084(b.name)));s.delete('');return s;}
 function noteKeyOf084(t,defaults){const label=noteLabel084(t&&t.name);if(!label)return null;const key=noteNorm084(label);return defaults.has(key)?null:{key,label};}
 function noteBestLabel084(variants){let best=null;variants.forEach((v,l)=>{if(!best||v.n>best.n||v.n===best.n&&v.last>best.last)best={l,n:v.n,last:v.last};});return best?best.l:'';}
-const notePeriods084=()=>{const [y,m]=livePeriod.split('-').map(Number);return Array.from({length:6},(_,i)=>new Date(Date.UTC(y,m-6+i,24)).toISOString().slice(0,7));};
+
 
 // Suggestion index from the local snapshot (includes pending transactions). Built once per form open.
 function noteIndex084(family){
@@ -1989,33 +1995,6 @@ editMeta081=function(id){
   if(t&&label&&['EXPENSE','INCOME','BILL'].includes(t.type))bindNotes084({family:t.type==='INCOME'?'INCOME':'EXPENSE',input,getCat:()=>host.querySelector('[data-ob="lv.category"]')?.value||t.category||'',place:box=>label.insertAdjacentElement('afterend',box)});
  }catch(err){console.error('Notes suggestions unavailable',err);}
 };
-
-// Notes analytics for a subcategory (or a category without subcategories), current period + 6-period history.
-function notesPanel084(current,matchFn,all,funded){
- const defaults=noteDefaults084(),ps=notePeriods084(),cur=livePeriod,byKey=new Map();let plain={n:0,total:0};
- for(const t of all){
-  if(t.status==='VOID'||!ps.includes(t.period)||!matchFn(t))continue;
-  const k=noteKeyOf084(t,defaults),amt=Number(t.idr||0);
-  if(!k){if(t.period===cur){plain.n++;plain.total+=amt;}continue;}
-  let g=byKey.get(k.key);if(!g){g={key:k.key,variants:new Map(),last:'',per:Object.fromEntries(ps.map(p=>[p,{n:0,total:0}]))};byKey.set(k.key,g);}
-  const v=g.variants.get(k.label)||{n:0,last:''},d=String(t.date||'');v.n++;if(d>v.last)v.last=d;g.variants.set(k.label,v);
-  if(t.period===cur&&d>g.last)g.last=d;const s=g.per[t.period];s.n++;s.total+=amt;
- }
- const groups=[...byKey.values()].filter(g=>g.per[cur].n>0).map(g=>({key:g.key,label:noteBestLabel084(g.variants),n:g.per[cur].n,total:g.per[cur].total,avg:Math.round(g.per[cur].total/g.per[cur].n),last:g.last})).sort((a,b)=>b.total-a.total||b.n-a.n||a.key.localeCompare(b.key));
- noteView084={cat:current,groups};
- const row=(g,i)=>'<button type="button" class="note084-row" data-note084="'+i+'"><span class="note084-top"><strong>'+e(g.label)+'</strong><span class="sensitive">'+rp(g.total)+'</span><span aria-hidden="true">›</span></span><span class="note084-meta small"><span>'+g.n+' '+e(t08(g.n===1?'transaction':'transactions','transaksi'))+' · '+e(t08('avg','rata-rata'))+' <span class="sensitive">'+rp(g.avg)+'</span></span><span>'+e(qaDate(g.last))+'</span></span></button>';
-
- const top=groups.slice(0,8),rest=groups.slice(8,38),hidden=Math.max(0,groups.length-38);
- return '<div class="note084"><h3 class="ci083a-section">'+e(t08('Notes','Catatan'))+' <span class="small">· '+groups.length+'</span></h3>'+(funded?'<p class="small">'+e(t08('Includes '+rp(funded)+' paid from pockets (excluded from budget use).','Termasuk '+rp(funded)+' dibayar dari pocket (tidak dihitung pada anggaran).'))+'</p>':'')
-  +(groups.length?top.map(row).join('')+(rest.length?'<details class="ci083a-trend"><summary>'+e(t08('Show '+rest.length+' more','Lihat '+rest.length+' lainnya'))+'</summary>'+rest.map((g,i)=>row(g,i+8)).join('')+(hidden?'<p class="small">'+e(t08(hidden+' smaller groups not shown.',hidden+' kelompok kecil tidak ditampilkan.'))+'</p>':'')+'</details>':''):'<p class="small">'+e(t08('No notes recorded in this period. Add a note when logging a transaction to see patterns here.','Belum ada catatan pada periode ini. Tambahkan catatan saat mencatat transaksi untuk melihat pola.'))+'</p>')
-  +(plain.n?'<p class="small">'+e(t08('Without notes','Tanpa catatan'))+': '+plain.n+' '+e(t08('transactions','transaksi'))+' · <span class="sensitive">'+rp(plain.total)+'</span></p>':'')
-  +'<details class="ci083a-trend"><summary>'+e(t08('How notes are grouped','Cara catatan dikelompokkan'))+'</summary><p class="small">'+e(t08('Notes are grouped ignoring capital letters and extra spaces. Frequency counts recorded transactions, not confirmed visits. Your saved notes are never changed.','Catatan dikelompokkan tanpa membedakan huruf besar/kecil dan spasi berlebih. Frekuensi adalah jumlah transaksi tercatat, bukan kunjungan yang dipastikan. Catatan tersimpan tidak diubah.'))+'</p></details></div>';
-}
-function openNoteActivity084(i){const g=noteView084&&noteView084.groups[Number(i)];if(!g)return;activityNote084={key:g.key,label:g.label,cat:noteView084.cat.id,catName:noteView084.cat.name};const f=obEl('txFilter');if(f)f.value='all';go('activity');}
-function noteActivityPredicate084(){if(!activityNote084)return()=>true;const a=activityNote084,defaults=noteDefaults084();return t=>!t.project&&['EXPENSE','BILL'].includes(t.type)&&t.category===a.cat&&t.status!=='VOID'&&(noteKeyOf084(t,defaults)||{}).key===a.key;}
-function noteChip084(){if(!activityNote084)return '';const a=activityNote084;return '<div class="note084-chipbar"><span class="small">'+e(t08('Notes','Catatan'))+': <strong>'+e(a.label)+'</strong> · '+e(a.catName)+'</span><button type="button" class="outline" onclick="clearActivityNote084()">'+e(t08('Clear','Hapus filter'))+'</button></div>';}
-function clearActivityNote084(){activityNote084=null;render();}
-
 
 function openSyncCenter090(){
  if(page!=='settings')go('settings');

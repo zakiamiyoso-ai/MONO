@@ -364,7 +364,6 @@ class CoreStability(unittest.TestCase):
                 self.assertEqual(len(backend.call("rows", "Transactions")), 1)
                 self.assert_card(state(page)["view"], 50000, 50000)
 
-    @regression
     def test_07_card_before_opening_rejected_before_enqueue(self):
         with Backend() as backend, self.browser_case(backend) as session:
             page = session.page()
@@ -553,7 +552,6 @@ class CoreStability(unittest.TestCase):
             session.reply(reopened, "monoSync082")
             self.assertEqual(reopened.evaluate("localStorage.getItem(key07+'prefs08')"), raw)
 
-    @regression
     def test_13_other_tab_keeps_confirmed_purchase_after_queue_cleanup(self):
         with Backend() as backend, self.browser_case(backend) as session:
             a = session.page()
@@ -576,7 +574,6 @@ class CoreStability(unittest.TestCase):
             self.assertEqual(len(state(b)["view"]["transactions"]), 1,
                              "Second tab rebuilt from its old base when the confirmed queue key was removed")
 
-    @regression
     def test_14_same_second_investment_after_valuation_matches_projection(self):
         with Backend() as backend, self.browser_case(backend) as session:
             backend.call("monoValuationLive", {"id": tx_id(1), "goal": "goal", "date": TODAY,
@@ -776,7 +773,6 @@ class CoreStability(unittest.TestCase):
                              [first["id"], later["id"]])
 
 
-    @regression
     def test_22_pending_card_remove_control_updates_after_background_ack(self):
         with Backend() as backend, self.browser_case(backend) as session:
             page = session.page()
@@ -996,7 +992,6 @@ class CoreStability(unittest.TestCase):
             self.assertEqual([q["qid"] for q in state(a)["queue"]], [qid],
                              f"Unresolved key was removed and the UI said: {a.locator('#toast').text_content()}")
 
-    @regression
     def test_32_status_cannot_claim_synced_during_unresolved_direct_edit(self):
         with Backend() as backend, self.browser_case(backend) as session:
             backend.save(1)
@@ -1009,7 +1004,6 @@ class CoreStability(unittest.TestCase):
             self.assertNotIn("synced", page.locator("#monoConnection").text_content().casefold(),
                              "Direct edit is unresolved while the connection summary reports Synced")
 
-    @regression
     def test_33_rejected_only_reply_cannot_advance_last_successful_sync(self):
         with Backend() as backend, self.browser_case(backend) as session:
             page = session.page()

@@ -653,7 +653,7 @@ function canonicalSig084(sig,idx,len){try{const a=JSON.parse(sig);if(!Array.isAr
 function snapshotValid084(x){const d=x?.live,m=d?.master;return !!(x?.setup?.completed&&x.setup.connection&&x.setup.draft&&m&&['accounts','cards','pockets','bills','investments','projects'].every(k=>Array.isArray(m[k]))&&['transactions','categories','tags'].every(k=>Array.isArray(d[k]))&&d.period?.period_id&&Array.isArray(d.closedPeriods));}
 function clock084(at){return new Date(at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}
 function fresh084(at,day,now=Date.now()){const mins=Number(prefs08.interval)||30;return Number.isFinite(at)&&at>0&&now>=at&&now-at<Math.min(30,mins)*60000&&day===localToday07();}
-function checkpoint084(setup,d,at,ids=[]){if(!storage07||!snapshotValid084({setup,live:d}))return false;try{const snap=copy07(d);snap.master.projects.forEach(p=>p.cover='');const a=new Set([...ackSet084,...ids]);const keep=[...a].filter(id=>localStorage.getItem(key07+'q:'+id)!==null);const raw=JSON.stringify({setup,live:snap,at:clock084(at),verifiedAt084:at,acked084:keep});localStorage.setItem(key07+'snapshot',raw);ackSet084=new Set(keep);return true;}catch(err){error07='Server replied, but local checkpoint failed. Previous snapshot and queue retained. Export the queue before changing browser data.';return false;}}
+function checkpoint084(setup,d,at,ids=[]){if(!storage07||!snapshotValid084({setup,live:d}))return false;try{const snap=copy07(d);snap.master.projects.forEach(p=>p.cover='');const a=new Set([...ackSet084,...ids]);const keep=[...a].filter(id=>localStorage.getItem(key07+'q:'+id)!==null);const raw=JSON.stringify({setup,live:snap,at:clock084(at),verifiedAt084:at,acked084:keep});localStorage.setItem(key07+'snapshot',raw);check07(localStorage.getItem(key07+'snapshot')===raw,'Snapshot storage could not be verified.');ackSet084=new Set(keep);return true;}catch(err){error07='Server replied, but local checkpoint failed. Previous snapshot and queue retained. Export the queue before changing browser data.';return false;}}
 function cleanupAck084(){let ok=true;for(const id of ackSet084){try{localStorage.removeItem(key07+'q:'+id);localStorage.removeItem(txAttemptKey085(id));}catch(_){ok=false;}}if(!ok)error07='Server changes confirmed; local queue cleanup failed. Export queue and retry. Do not clear browser data.';return ok;}
 
 const copy07=x=>JSON.parse(JSON.stringify(x));
@@ -675,7 +675,7 @@ function apply07(d,p){
  if(project)check07(pr&&pr.status!=='COMPLETED'&&kind==='EXPENSE','Choose an open project.');
  if(p.currency&&p.currency!=='IDR')check07(pr&&pr.type==='TRAVEL'&&kind==='EXPENSE','Foreign currency only for travel.');
  if(historical&&project&&kind==='EXPENSE'){check07(!p.account&&!p.pocket&&!p.bill&&!p.purchase,'Budget-only project record must not affect wallets or pockets.');}else if(historical&&['TRANSFER','POCKET_ADD','POCKET_RELEASE'].includes(kind)){check07(acc&&date<=d.starting,'Historical allocation must be on or before the Financial Starting Point.');}else if(historical&&kind==='INVEST'){const v=m.investments.find(x=>x.accountId===p.to);check07(acc&&v&&v.valuationDate&&date<=String(v.valuationDate)&&!p.pocket&&!project&&!p.bill&&!p.purchase&&!p.category,'Choose source wallet, investment and a date on or before its valuation; both positions must already include the purchase.');}else if(historical)check07(['EXPENSE','INCOME'].includes(kind)&&!p.account&&!p.pocket&&date<=d.starting,'Historical record must be on or before starting date.');
- else check07(acc&&date>=String(acc.date||'')||kind==='EXPENSE'&&card,'Choose a valid payment account and date.');
+ else {const payment=acc||(kind==='EXPENSE'?card:null);check07(payment&&date>=String(payment.date||''),'Choose a valid payment account and date on or after opening.');}
  if(p.pocket)check07(pocket&&pocket.accountId&&(acc?.id===pocket.accountId||card)&&(!pr||pr.pocket===pocket.id),'Choose the linked pocket wallet.');
  const tags=p.tags||[];check07(tags.every(id=>d.tags.some(t=>t.id===id&&t.active!==false)),'Choose active context.');
  if(kind==='EXPENSE'||kind==='BILL'){if(!historical){if(card){card.balance+=n;d.purchases.push({id:p.id,card:card.id,amount:n,name:p.name,date,project,remaining:n});}else{check07(acc,'Choose a wallet.');acc.balance-=n;}}if(pocket)pocket.balance-=n;if(kind==='BILL'){const b=m.bills.find(x=>x.id===p.bill);check07(b&&!d.bills[p.bill+'|'+period]&&qaBillActive(b,period)&&date>=String(b.start||'')&&(!b.end||date<=b.end),'Bill not active or already paid.');d.bills[p.bill+'|'+period]=p.id;}}
@@ -743,11 +743,11 @@ function txRecoveryError085(message,canRetry=false){
  }
 }
 function txRpc085(method,p,ok,fail,progress){
- onlineWrite07++;
+ onlineWrite07++;status07();
  let waiting=true;
  const finish=(callback,result)=>{
   if(!waiting)return;
-  waiting=false;clearTimeout(timer);clearTimeout(slow);onlineWrite07--;callback(result);
+  waiting=false;clearTimeout(timer);clearTimeout(slow);onlineWrite07--;callback(result);status07();
  };
  const timer=setTimeout(()=>finish(fail,{message:'No transaction response after 45 seconds.'}),45000);
  const slow=progress?setTimeout(progress,8000):null;
@@ -798,7 +798,7 @@ function recoverTx085(draft,retry=false){
  const sameEditor=()=>editor!==null&&dialog.open&&editor===liveEditor086;
  const finish=()=>{
   if(recoveryOwner086!==owner)return false;
-  recoveryOwner086=null;
+  recoveryOwner086=null;status07();
   if(liveEditor086===editor||editor===null&&!dialog.open)liveBusy=false;
   return true;
  };
@@ -961,7 +961,33 @@ obLoad=function(){window.monoBootStarted061=true;storage07=testStorage07();const
  const ticket=++bootTicket061;clearTimeout(bootTimer061);bootTimer061=setTimeout(()=>{if(ticket!==bootTicket061)return;if(base07){error07='Connection timed out. Cached view; pending records retained.';ready07=true;status07();}else bootFail061(ticket,{message:'Connection timed out. Retry.'});},60000);
  rawCall07('monoBoot082',null,r=>{if(ticket!==bootTicket061)return;clearTimeout(bootTimer061);lastSync07=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});bootDisplay07(r);if(queue07().length)due08();},err=>{if(ticket!==bootTicket061)return;clearTimeout(bootTimer061);if(base07){error07=err.message||'Offline. Local queue retained.';ready07=true;status07();}else bootFail061(ticket,err);});};
 checkMonoConnection=()=>manualSync07();
-window.addEventListener('storage',ev=>{if(ev.key&&ev.key.indexOf(key07+'q:')===0&&base07&&!syncing07)rebuild07();});
+function adoptCheckpoint090(){
+ if(!base07||syncing07||onlineWrite07||onlineRead084||bootInFlight083)return;
+ const snapshot=cached07(),at=Number(snapshot?.verifiedAt084);
+ if(!snapshotValid084(snapshot)||!Number.isFinite(at)||at<verifiedAt084)return;
+ const ids=Array.isArray(snapshot.acked084)?snapshot.acked084.filter(id=>typeof id==='string'):[];
+ if(at===verifiedAt084&&!ids.some(id=>!ackSet084.has(id)))return;
+ base07=copy07(snapshot.live);setup07=snapshot.setup;verifiedAt084=at;
+ ackSet084=new Set(ids);
+ if(rejected07&&!queue07().some(item=>item.qid===rejected07))rejected07='';
+}
+window.addEventListener('storage',ev=>{
+ if(ev.key===key07+'confirmedSync090'){lastSync07=Number(ev.newValue)>0?clock084(Number(ev.newValue)):'';status07();return;}
+ if(ev.key===null||ev.key===key07+'snapshot'||ev.key?.startsWith(key07+'q:')){
+  if(base07&&!syncing07){adoptCheckpoint090();rebuild07();}
+ }
+});
+function confirmedSyncLabel090(){
+ try{const at=Number(localStorage.getItem(key07+'confirmedSync090'));return at>0?clock084(at):'';}catch(_){return '';}
+}
+function refreshRemove090(){
+ if(!obEl('liveDialog').open||!liveEdit)return;
+ const tx=live?.transactions.find(t=>t.id===liveEdit),remove=obEl('liveFields').querySelector('[onclick="liveVoid()"]');
+ if(remove)remove.disabled=!tx||!!tx.pending;
+ const hint=obEl('liveFields').querySelector('[data-pending-edit]');
+ if(hint)hint.hidden=!tx?.pending;
+}
+
 // v0.7.1 Category Manager — uses existing modal and sync guard.
 let cmKind071='EXPENSE',cmFilter071='',cmShowArchived071=false;
 const cmGroups071=[['NEEDS','Essential needs'],['LIFESTYLE','Lifestyle'],['GIVING','Social & giving'],['UNCLASSIFIED','Other']];
@@ -1031,7 +1057,7 @@ function apply08(d,q){const p=q.p,m=d.master,r=p.row||{},today=p.created||localT
  throw new Error('This operation requires an online check.');
 }
 function enqueue08(method,p){check07(storage07,'Local storage unavailable.');check07(!rejected07&&!replayFault084,'Review failed sync first.');check07(!onlineWrite07&&!onlineRead084,'Wait for the current online operation to finish.');const q=queue07();check07(!queueFault084,queueFault084);check07(!txRecovery085(),'Check the unresolved transaction outcome before making another change.');const item={qid:method==='monoSaveLive'?p.id:liveId(),method,p,at:Math.max(Date.now(),(q.at(-1)?.at||0)+1)};check07(!q.some(x=>x.qid===item.qid),'This transaction is already saved locally. Review its existing queue entry.');if(method==='monoEditOrdinary083'&&setup07?.recovery086===true)item.p={...p,recovery086:true};if(method==='monoSaveLive'&&!p.recordedAt)p.recordedAt=new Date(item.at).toISOString();const next=apply08(copy07(live),item);txPersist086(key07+'q:'+item.qid,item);if(method==='monoSaveLive'){undo08=item.qid;if(p.type==='EXPENSE'&&!p.project&&live.master.accounts.some(a=>a.id===p.account)){try{localStorage.setItem(key07+'lastWallet',p.account);}catch(_){}}}acceptOriginal07(next);status07();return item;}
-rebuild07=function(){if(!base07)return;let d=copy07(base07);replayFault084='';replayId084='';const q=queue07();if(!queueFault084)for(const item of q){if(item.qid===rejected07)break;try{d=apply08(copy07(d),item);}catch(err){replayFault084='Pending change needs review: '+err.message;replayId084=item.qid;error07=replayFault084;break;}}acceptOriginal07(d);status07();};
+rebuild07=function(){if(!base07)return;let d=copy07(base07);replayFault084='';replayId084='';const q=queue07();if(!queueFault084)for(const item of q){if(item.qid===rejected07)break;try{d=apply08(copy07(d),item);}catch(err){replayFault084='Pending change needs review: '+err.message;replayId084=item.qid;error07=replayFault084;break;}}acceptOriginal07(d);refreshRemove090();status07();};
 function masterSig08(type,x,m){const wallet=x.account===''||x.account==null?'':m.accounts[x.account]?.id||'';return JSON.stringify(type==='accounts'?[x.name]:type==='cards'?[x.name,Number(x.statement),Number(x.due)]:type==='bills'?[x.name,Number(x.amount),Number(x.due),wallet,x.category||'']:type==='pockets'?[x.name,Number(x.target||0),Number(x.monthly||0),x.date||'',Number(x.cycle||0),x.accountId||'']:type==='investments'?[x.name,x.platform,x.target===''?'':Number(x.target)]:[]);}
 
 const supported08=(method,p)=>method==='monoSaveLive'&&!p.replaces&&!p.void||method==='monoAddMaster'||method==='monoCategory071'||method==='monoContext06'||method==='monoEditLiveMaster'&&!p.archive||method==='monoConfigLive'&&p.type==='targets';
@@ -1040,7 +1066,7 @@ liveSend=function(method,p){if(!storage07||!supported08(method,p)){oldSend08(met
 mmSave=function(){if(!storage07){oldMm08();return;}if(mmBusy)return;const row={};obEl('mmFields').querySelectorAll('[data-ob]').forEach(el=>row[el.dataset.ob.slice(3)]=el.value);try{enqueue08('monoAddMaster',{type:mmType,requestId:mmId,row,created:localToday07()});mmClose();showToast(t08('Saved locally · pending sync','Tersimpan di perangkat · menunggu sinkronisasi'));}catch(err){obEl('mmError').textContent=err.message;obEl('mmError').hidden=false;}};
 // New local projects can log transactions before sync; detailed budget editing remains online.
 const openProject08=pdOpen;pdOpen=function(i){const x=mm?.projects[i];if(x&&queue07().some(q=>q.method==='monoAddMaster'&&q.p.requestId===x.id)){liveTxOpen({type:'EXPENSE',project:x.id});showToast('New project · log expenses now; sync before editing its budget.');return;}openProject08(i);};
-function syncStamp08(){lastAt08=Date.now();lastSync07=new Date(lastAt08).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});try{localStorage.setItem(key07+'lastAt08',String(lastAt08));}catch(_){}}
+function syncStamp08(){lastAt08=Date.now();lastSync07=new Date(lastAt08).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});try{localStorage.setItem(key07+'lastAt08',String(lastAt08));localStorage.setItem(key07+'confirmedSync090',String(lastAt08));}catch(_){}}
 function due08(){if(prefs08.interval>0&&queue07().length&&Date.now()-(lastAt08||queue07()[0].at)>=prefs08.interval*60000)sync07(false);}
 sync07=function(force){if(syncing07||onlineWrite07||liveBusy||mmBusy||pdBusy||!ready07||!storage07)return;const q=queue07();if(!q.length&&!force)return;if(rejected07)return;syncing07=true;error07='';status07();const ticket=++syncTicket07,timeout=setTimeout(()=>{if(ticket!==syncTicket07)return;syncTicket07++;syncing07=false;error07='Sync timed out. Local queue retained; retry safely.';status07();},150000);rawCall07('monoSync08',{items:q.slice(0,25).map(x=>({qid:x.qid,method:x.method,p:x.p}))},r=>{if(ticket!==syncTicket07)return;clearTimeout(timeout);syncing07=false;syncStamp08();base07=copy07(r.live);setup07=r.setup||setup07;if(r.today)obState.connection.today=r.today;storeBase07();try{for(const id of r.acked||[])localStorage.removeItem(key07+'q:'+id);}catch(e){error07='Local acknowledgement could not be saved; retry safely.';}rejected07=r.failed?.id||'';if(r.failed)error07='Not synced: '+r.failed.message;rebuild07();if(!rejected07&&!error07&&queue07().length&&r.acked.length)setTimeout(()=>sync07(false),30);},err=>{if(ticket!==syncTicket07)return;clearTimeout(timeout);syncing07=false;error07='Sync failed. Local changes retained. '+(err.message||'Retry when connected.');status07();});};
 manualSync07=function(){if(!storage07){obLoad();return;}rejected07='';error07='';sync07(true);};
@@ -1150,7 +1176,7 @@ liveSend=function(method,p){if(method==='monoSaveLive'&&p.replaces&&!p.void){con
 // Pending transactions can use the same editor; financial corrections remain online.
 liveEditTx=function(i){const t=live.transactions[i];if(t)liveTxOpen(t);};
 const fieldsPrev081=liveTxFields;
-liveTxFields=function(r){fieldsPrev081(r);if(liveEdit){const t=live.transactions.find(x=>x.id===liveEdit);const box=obEl('liveFields');const btn=document.createElement('button');btn.type='button';btn.className='outline';btn.textContent=t08('Edit notes / category / context only','Edit catatan / kategori / konteks saja');btn.onclick=()=>{if(t){obEl('liveDialog').close();editMeta081(t.id);}};box.prepend(btn);if(t?.pending){const del=box.querySelector('[onclick="liveVoid()"]');if(del)del.disabled=true;const p=document.createElement('p');p.className='small';p.textContent=t08('Ordinary date and detail corrections can be saved locally. Linked transactions require online validation after sync.','Koreksi tanggal dan detail transaksi biasa dapat disimpan lokal. Transaksi terkait memerlukan validasi online setelah sync.');box.prepend(p);}}};
+liveTxFields=function(r){fieldsPrev081(r);if(liveEdit){const t=live.transactions.find(x=>x.id===liveEdit);const box=obEl('liveFields');const btn=document.createElement('button');btn.type='button';btn.className='outline';btn.textContent=t08('Edit notes / category / context only','Edit catatan / kategori / konteks saja');btn.onclick=()=>{if(t){obEl('liveDialog').close();editMeta081(t.id);}};box.prepend(btn);if(t?.pending){const del=box.querySelector('[onclick="liveVoid()"]');if(del)del.disabled=true;const p=document.createElement('p');p.className='small';p.dataset.pendingEdit='';p.textContent=t08('Ordinary date and detail corrections can be saved locally. Linked transactions require online validation after sync.','Koreksi tanggal dan detail transaksi biasa dapat disimpan lokal. Transaksi terkait memerlukan validasi online setelah sync.');box.prepend(p);}}};
 function editMeta081(id){const t=live?.transactions.find(x=>x.id===id);if(!t)return;const cat=live.categories.filter(c=>c.id===t.category||c.active!==false&&c.type===(t.type==='INCOME'?'INCOME':'EXPENSE')&&String(c.project||'')===String(t.project||''));const useCat=['EXPENSE','INCOME','BILL'].includes(t.type);liveModal(t08('Edit transaction details','Edit detail transaksi'),liveField(t08('Notes','Catatan'),'name',t.name)+(useCat?liveField('Category','category',t.category,'select',cat.map(c=>[c.id,(c.parent?(live.categories.find(x=>x.id===c.parent)?.name||'')+' / ':'')+c.name])):'')+'<p class="small">'+t08('Context','Konteks')+'</p>'+live.tags.filter(c=>c.active!==false||(t.tags||[]).includes(c.id)).map(c=>'<label class="qa-tag"><input type="checkbox" data-tag value="'+e(c.id)+'" '+((t.tags||[]).includes(c.id)?'checked':'')+'>'+e(c.name)+'</label>').join('')+'<p class="small">'+t08('Balances and transaction ID will not change.','Saldo dan ID transaksi tidak berubah.')+'</p>',p=>queueEdit081('monoEditTxMeta081',metadataPayload081(t,{...p,category:useCat?p.category:t.category})));}
 // Metadata edits preserve the original ID even when a card purchase has already been paid.
 undoLast08=function(){const q=queue07(),last=q.at(-1);if(syncing07||!last||last.qid!==undo08||!['monoSaveLive','monoEditTxMeta081','monoEditPocket081'].includes(last.method)){showToast('Undo is available only for the latest unsynced change.');return;}localStorage.removeItem(key07+'q:'+last.qid);undo08='';rebuild07();showToast(t08('Change undone','Perubahan dibatalkan'));};
@@ -1217,7 +1243,7 @@ function syncBatch085(force){
   if(!snapshotValid084({setup,live:r?.live})||!Array.isArray(ids)||ids.length>batch.length||!ids.every((id,i)=>id===batch[i].qid)||(r.failed&&r.failed.id!==batch[ids.length]?.qid)){backoff082();error07='Incomplete or inconsistent sync response. Queue retained.';status07();return;}
   const at=Date.now();if(!checkpoint084(setup,r.live,at,ids)){backoff082();status07();return;}
   base07=copy07(r.live);setup07=setup;verifiedAt084=at;if(r.today)obState.connection.today=r.today;
-  const cleaned=cleanupAck084();syncStamp08();acked082+=ids.length;rejected07=r.failed?.id||'';
+  const cleaned=cleanupAck084();if(ids.length||!batch.length&&!r.failed)syncStamp08();acked082+=ids.length;rejected07=r.failed?.id||'';
   if(r.failed)error07='Not synced: '+r.failed.message;else if(cleaned){retry082=0;retryAt082=0;}
   if(!cleaned)backoff082();rebuild07();
   if(!rejected07&&!queueFault084&&!error07&&queue07().length&&ids.length)setTimeout(()=>sync07(false),150);
@@ -1228,7 +1254,13 @@ function syncBatch085(force){
 manualSync07=function(){if(!storage07){const q=queue07();if(queueFault084||q.length){error07=queueFault084||'Local storage is read-only or full. Pending changes retained; export queue.';status07();return;}obLoad(true);return;}if(syncing07)return;queue07();if(queueFault084){status07();return;}if(bootInFlight083||onlineWrite07||onlineRead084||liveBusy||mmBusy||pdBusy){manualRequested084=true;showToast('Sync requested · waiting for the current operation');return;}rejected07='';error07='';retryAt082=0;sync07(true);};
 function queueBackup082(){try{const records=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k?.startsWith(key07+'q:'))records.push({key:k.slice(key07.length),raw:localStorage.getItem(k)});}const body=JSON.stringify({format:'MONO_QUEUE_082',exportedAt:new Date().toISOString(),records,directRecovery:localStorage.getItem(txRecoveryKey085),rejections:recoveryArchives086().map(([,r])=>r),attempted:records.filter(r=>localStorage.getItem(txAttemptKey085(r.key.slice(2)))!==null).map(r=>r.key)},null,2),url=URL.createObjectURL(new Blob([body],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='MONO-pending-queue-'+localToday07()+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}catch(e){showToast('Queue export failed: '+e.message);}}
 function diagnostics082(){const rows=queue07();liveModal(t08('Sync diagnostics','Diagnostik sinkronisasi'),'<p class="small">'+e(error07||'No error')+'</p><p>'+rows.length+' pending · '+acked082+' acknowledged this session</p><p class="small">'+(retryAt082?e('Retry after '+new Date(retryAt082).toLocaleTimeString()):'')+'</p><button type="button" class="outline" onclick="queueBackup082()">Export pending queue (.json)</button> <button type="button" class="outline" onclick="document.getElementById(&quot;liveDialog&quot;).close();manualSync07()">Sync now</button><div>'+rows.map(q=>'<div class="row"><span class="small">'+e(q.method)+' · '+e(q.p.name||q.p.row?.name||q.p.type||q.p.id||'')+'</span><small>'+e(q.qid===rejected07?'Rejected':'Pending')+'</small></div>').join('')+'</div><p class="small">Keep this file private. Recovery export is not an automatic import or full database backup.</p>',()=>{liveBusy=false;obEl('liveDialog').close();},'Close');}
-const oldStatus082=status07;status07=function(){oldStatus082();const t=obEl('monoConnection'),q=queue07();if(t&&syncing07)t.textContent='Syncing '+activeBatch082+' changes · '+q.length+' pending';else if(t&&(queueFault084||!storage07&&q.length))t.textContent='Local queue needs recovery';else if(t&&rejected07)t.textContent='Sync needs attention · '+q.length+' pending';else if(t&&manualRequested084)t.textContent='Sync requested · waiting for connection';else if(t&&bootInFlight083)t.textContent='Checking for updates'+(q.length?' · '+q.length+' pending':'');else if(t&&retryAt082&&q.length)t.textContent='Sync retry scheduled · '+q.length+' pending';};
+const oldStatus082=status07;status07=function(){oldStatus082();const t=obEl('monoConnection'),q=queue07();if(t&&syncing07)t.textContent='Syncing '+activeBatch082+' changes · '+q.length+' pending';else if(t&&(queueFault084||!storage07&&q.length))t.textContent='Local queue needs recovery';else if(t&&rejected07)t.textContent='Sync needs attention · '+q.length+' pending';else if(t&&manualRequested084)t.textContent='Sync requested · waiting for connection';else if(t&&bootInFlight083)t.textContent='Checking for updates'+(q.length?' · '+q.length+' pending':'');else if(t&&retryAt082&&q.length)t.textContent='Sync retry scheduled · '+q.length+' pending';
+ if(t&&!syncing07){
+  try{if(txRecovery085()||recoveryOwner086)t.textContent=recoveryOwner086?'Checking transaction outcome…':'Transaction outcome uncertain';
+   else if(!ready07||!storage07||queueFault084||q.length||rejected07||error07)return;
+  }catch(_){t.textContent='Recovery storage unavailable';}
+ }
+};
 // Settings directory and submenu panels. Existing cards keep their IDs/event handlers.
 let settingsPage082='',settingsReady082=false,settingsScroll082=0;
 function openSettings082(id){if(page!=='settings')go('settings');if(!settingsPage082)settingsScroll082=window.scrollY;settingsPage082=id;settingsShow082();window.scrollTo(0,0);}
@@ -1256,7 +1288,7 @@ obLoad=function(force=false){
  if(bootInFlight083||syncing07||onlineWrite07||onlineRead084||liveBusy||mmBusy||pdBusy)return;
  window.monoBootStarted061=true;clearTimeout(bootRetryTimer083);storage07=testStorage07();readPref08();
  if(!base07){const begin=performance.now(),old=cached07();bootMetrics084.cache=old?'invalid':'missing';
-  if(snapshotValid084(old)){try{verifiedAt084=Number(old.verifiedAt084)||0;ackSet084=new Set(Array.isArray(old.acked084)?old.acked084.filter(x=>typeof x==='string'):[]);cleanupAck084();setup07=old.setup;obState=old.setup;obState.connection.today=localToday07();obDraft=copy07(obState.draft);obApplyTheme();base07=copy07(old.live);lastSync07=old.at||'';ready07=true;obEl('obGate').hidden=true;document.body.classList.remove('onboarding-open');rebuild07();bootMetrics084.cache='rendered';}catch(err){base07=null;ready07=false;ackSet084.clear();verifiedAt084=0;error07='Cached view could not be opened: '+err.message;}}
+  if(snapshotValid084(old)){try{verifiedAt084=Number(old.verifiedAt084)||0;ackSet084=new Set(Array.isArray(old.acked084)?old.acked084.filter(x=>typeof x==='string'):[]);cleanupAck084();setup07=old.setup;obState=old.setup;obState.connection.today=localToday07();obDraft=copy07(obState.draft);obApplyTheme();base07=copy07(old.live);lastSync07=confirmedSyncLabel090();ready07=true;obEl('obGate').hidden=true;document.body.classList.remove('onboarding-open');rebuild07();bootMetrics084.cache='rendered';}catch(err){base07=null;ready07=false;ackSet084.clear();verifiedAt084=0;error07='Cached view could not be opened: '+err.message;}}
   bootMetrics084.cacheMs=Math.round(performance.now()-begin);
  }
  if(base07){const q=queue07();if(queueFault084){status07();return;}if(q.length){if(!storage07){error07='Local storage is read-only or full. Pending changes are retained; export the queue before recovery.';status07();return;}if(force)manualSync07();else due08();status07();return;}
@@ -1269,7 +1301,7 @@ obLoad=function(force=false){
  if(!base07){obEl('obGate').hidden=false;document.body.classList.add('onboarding-open');obEl('obPanel').innerHTML='<div class="ob-loading"><h2>Opening MONO…</h2><p>Connecting to private data.</p>'+startupRecovery083()+'</div>';}
  bootInFlight083=true;bootMetrics084.bootRequests++;const started=performance.now(),ticket=++bootTicket061;status07();clearTimeout(bootTimer061);
  bootTimer061=setTimeout(()=>{if(ticket!==bootTicket061)return;++bootTicket061;bootError083(bootTicket061,{message:'Startup timed out. Cached data and queue retained.'});},65000);
- try{rawCall07('monoBoot083',null,r=>{if(ticket!==bootTicket061)return;clearTimeout(bootTimer061);bootInFlight083=false;bootRetry083=0;bootMetrics084.bootMs=Math.round(performance.now()-started);if(!snapshotValid084(r)){bootError083(ticket,{message:'Incomplete startup response'});return;}error07='';lastSync07=clock084(Date.now());bootDisplay07(r);due08();},err=>bootError083(ticket,err));}catch(err){bootError083(ticket,err);}
+ try{rawCall07('monoBoot083',null,r=>{if(ticket!==bootTicket061)return;clearTimeout(bootTimer061);bootInFlight083=false;bootRetry083=0;bootMetrics084.bootMs=Math.round(performance.now()-started);if(!snapshotValid084(r)){bootError083(ticket,{message:'Incomplete startup response'});return;}error07='';lastSync07=confirmedSyncLabel090();bootDisplay07(r);due08();},err=>bootError083(ticket,err));}catch(err){bootError083(ticket,err);}
 };
 window.addEventListener('online',()=>{if(!ready07||error07&&!syncing07)obLoad();});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&ready07&&!syncing07&&!onlineWrite07&&!onlineRead084&&!bootInFlight083&&!liveBusy&&!mmBusy&&!pdBusy&&!queue07().length&&!queueFault084)obLoad();});

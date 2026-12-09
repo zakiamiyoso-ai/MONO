@@ -1,5 +1,10 @@
 # MONO defect register
 
+## v0.9.0 candidate status
+
+The six findings below describe the audit baseline. Their original reproductions (07, 13, 14, 22, 32 and 33) now pass on `feature/mono-v090`. MONO-01, MONO-02 and MONO-07 recovery assertions also pass there. [V0.9.0 results and DEV limits](V090_IMPLEMENTATION.md).
+
+
 High means a core transaction path can be blocked, report success for unapplied intent, or display materially wrong financial state. Medium means a recoverable control or workflow failure. Severity reflects impact if triggered. Only reproduced issues have a confirmed defect ID.
 
 | Defect ID | Severity | Area | Evidence | Root cause | Financial impact | Proposed fix | Test status |

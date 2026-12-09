@@ -1,3 +1,10 @@
+# Unreleased · MONO v0.9.0 integration
+
+- Close the two Phase 1B acceptance blockers and address MONO-03, MONO-04, MONO-05, MONO-06, MONO-08 and MONO-09 in the synthetic suite.
+- Add Sync Center and improve Home, Activity, Budgets, Insights, Notes, the transaction form and investment detail.
+- Preserve manual and scheduled synchronization, the existing schema and recovery data. Real DEV and iPhone validation remains open.
+- See [implementation, verification and rollback](V090_IMPLEMENTATION.md).
+
 # Unreleased · Phase 1 transaction recovery
 
 - MONO-01 persists direct transaction intents across reload, bounds the wait for a callback, and adds an explicit outcome check.

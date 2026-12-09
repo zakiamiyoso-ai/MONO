@@ -1,5 +1,8 @@
 # MONO engineering backlog
 
+The [v0.9.0 integration candidate](V090_IMPLEMENTATION.md) records the six remaining audit defect fixes and the product changes on `feature/mono-v090`. The historical production reports below still need isolated DEV and iPhone validation. Immediate Sync and performance work remain subsequent phases.
+
+
 The reported production symptoms below are open. Source findings refer to the v0.8.4 release candidate at `d53e95e`. Its local baseline passed 25 frontend and 13 backend checks. The deployed revision and each symptom's root cause remain unverified. Priority follows the order in [AGENTS.md](AGENTS.md).
 
 ## 1. Mandiri card date edit leaves Pending, blocks deletion and stalls the UI

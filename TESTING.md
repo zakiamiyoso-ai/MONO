@@ -52,3 +52,5 @@ Sources [backend harness](test_backend.js) and [tracked backend report](BACKEND_
 ## Phase 1 audit regressions
 
 Use `python audit/test_core_stability.py --controls` for the passing controls and `python audit/test_core_stability.py` for the complete Chromium audit. The complete run exits nonzero for the six explicitly tracked remaining defects. The audit uses a locally intercepted HTTPS origin so multiple pages can exercise native Web Locks and storage without accessing Google Sheets. The original frontend and backend tests keep their prior commands. See [TRANSACTION_RECOVERY.md](TRANSACTION_RECOVERY.md).
+
+Phase 1B adds tests 42–50 and keeps the same six known audit failures visible. See [the review remediation and diagnostic instructions](PHASE_1B_REMEDIATION.md).

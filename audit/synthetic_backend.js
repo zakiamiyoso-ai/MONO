@@ -111,7 +111,8 @@ const context = vm.createContext({
   Utilities: { formatDate, getUuid: randomUUID },
 });
 for (const file of ['Code.gs.reference.txt', 'WebApp.gs.txt']) {
-  vm.runInContext(readFileSync(join(root, file), 'utf8'), context, { filename: file });
+  const source = file === 'WebApp.gs.txt' && process.argv[2] ? process.argv[2] : join(root, file);
+  vm.runInContext(readFileSync(source, 'utf8'), context, { filename: file });
 }
 const run = code => vm.runInContext(code, context);
 for (const [name, header] of Object.entries(run('MONO_SCHEMA'))) {
@@ -188,7 +189,7 @@ function profileSync({ history, batchSize }) {
   }
 }
 
-const allowed = new Set(['monoBoot083', 'monoSaveLive', 'monoSync082', 'monoValuationLive', 'monoPeriodTests_', 'monoCheckTxRecovery085']);
+const allowed = new Set(['monoBoot083', 'monoSaveLive', 'monoSync082', 'monoValuationLive', 'monoPeriodTests_', 'monoCheckTxRecovery085', 'monoRecoveryCapabilities086', 'monoSaveRecovery086', 'monoCheckQueueRecovery086', 'monoSyncRecovery086']);
 const readable = new Set(['Transactions', 'Ledger_Postings', 'Audit_Log', 'CC_Settlements']);
 const pipe = createInterface({ input: process.stdin, crlfDelay: Infinity });
 pipe.on('line', line => {
@@ -217,7 +218,9 @@ pipe.on('line', line => {
       const original = sheet.getRange;
       sheet.getRange = function (r, c, h, w) {
         const range = original.call(this, r, c, h, w);
-        range.setValues = () => {
+        const originalSet = range.setValues;
+        range.setValues = values => {
+          if (payload === 'ACK' && values[0][4] !== 'ACK') return originalSet(values);
           this.getRange = original;
           throw new Error('Synthetic journal write failure');
         };

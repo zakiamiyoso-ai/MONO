@@ -1,6 +1,8 @@
 # Phase 1 transaction recovery
 
-This unreleased change addresses MONO-01, MONO-02 and MONO-07. It is based on merged audit revision `8eb6264`. The interval and manual sync modes remain in use.
+The [Phase 1B remediation](PHASE_1B_REMEDIATION.md) supersedes this initial candidate’s rollback and rejection-recovery instructions.
+
+This initial Phase 1 change addresses MONO-01, MONO-02 and MONO-07. It is based on merged audit revision `8eb6264`. The interval and manual sync modes remain in use.
 
 ## Causes and changes
 
@@ -48,4 +50,4 @@ Queued operations preserve their IDs, order and ACK checkpoint behavior. A stora
 
 ## Verification
 
-Run the original Node and Playwright suites as described in [TESTING.md](TESTING.md). The original suites passed 25 frontend and 13 backend checks. The expanded Chromium audit ran 41 methods with 35 passing and six known failures. The original defect assertions from tests 05, 15 and 31 pass through the new recovery flow. Tests 34–41 cover reload, late callbacks, HTTP 0, immutable retries, persistence and checkpoint failures, cross-tab recovery, server cancellation fencing, legacy rows, supersession, and refusal to confirm a mismatched snapshot. The targeted checks compare period and date, effective IDs, physical row counts, wallet and card amounts, and ledger row counts. The full suite deliberately continues to surface the six unimplemented defect cases in the [defect register](DEFECT_REGISTER.md).
+Run the original Node and Playwright suites as described in [TESTING.md](TESTING.md). At `c254202`, the original suites passed 25 frontend and 13 backend checks. The expanded Chromium audit ran 41 methods with 35 passing and six known failures. The original defect assertions from tests 05, 15 and 31 pass through the new recovery flow. Tests 34–41 cover reload, late callbacks, HTTP 0, immutable retries, persistence and checkpoint failures, cross-tab recovery, server cancellation fencing, legacy rows, supersession, and refusal to confirm a mismatched snapshot. The targeted checks compare period and date, effective IDs, physical row counts, wallet and card amounts, and ledger row counts. The full suite deliberately continues to surface the six unimplemented defect cases in the [defect register](DEFECT_REGISTER.md).

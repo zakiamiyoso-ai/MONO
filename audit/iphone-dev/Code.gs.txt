@@ -1,0 +1,10 @@
+// Standalone, disposable Apps Script project. No spreadsheet or external service is used.
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Diagnostic')
+    .setTitle('MONO DEV compatibility diagnostic')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
+function diagnosticPing() {
+  return { clock: new Date().toISOString() };
+}

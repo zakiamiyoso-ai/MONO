@@ -230,7 +230,7 @@ function monoQueueProofWrite086_(ss,q,state,message=''){
   q.qid,state,'',JSON.stringify({intent:monoQueueIntent086_(q.p),message})]]);
  SpreadsheetApp.flush();
 }
-function monoCheckQueueRecovery086({item:q}){
+function monoCheckQueueRecovery086({item:q,held=false}){
  if(!monoQueueItem086_(q))throw new Error('Invalid queue recovery request.');
  if(q.method==='monoSaveLive'&&!q.p.replaces&&!q.p.void){
   const receipt=monoCheckTxRecovery085({p:q.p,cancel:true});
@@ -241,7 +241,14 @@ function monoCheckQueueRecovery086({item:q}){
  const lock=LockService.getScriptLock();lock.waitLock(30000);
  try{
   monoReadCache07_={};
-  const ss=monoDb_(),proof=monoQueueProof086_(ss,q);
+  const ss=monoDb_();
+  let proof=monoQueueProof086_(ss,q);
+  // Protected requests must acquire this same lock before writing START.
+  if(held===true&&q.p.recovery086===true&&!proof&&
+   !monoRowsOriginal07_(ss,'Audit_Log').some(r=>r[2]==='SYNC08'&&r[3]===q.qid&&r[4]==='ACK')){
+   monoQueueProofWrite086_(ss,q,'STOP','Dependent correction cancelled before posting.');
+   proof=monoQueueProof086_(ss,q);
+  }
   if(proof?.state!=='STOP'||proof.intent!==monoQueueIntent086_(q.p)){
    return {id:q.qid,state:'uncertain',message:'No definitive rejection record. The correction may have started.'};
   }
@@ -419,10 +426,17 @@ function monoSync08(payload){
    if(receipt.method!==q.method||receipt.intent086!==undefined&&receipt.intent086!==monoQueueIntent086_(q.p)){
     throw new Error('Queue ID belongs to a different acknowledged operation.');
    }
+   if(q.method==='monoEditTxMeta081'){
+    const target=monoLiveCalc_(ss,monoRawLive_(ss)).transactions.find(t=>t.id===q.p.id);
+    const matches=receipt.metaIntent!==undefined
+     ? receipt.metaIntent===monoMetaQueueIntent090_(q.p)
+     : target&&monoMetaSig081_(target)===monoMetaSig081_(q.p);
+    if(!matches)throw new Error('Queue ID belongs to a different or unverified metadata edit.');
+   }
    acked.push(q.qid);i++;continue;
   }
   switch(q.method){case 'monoProjectPlan083':monoProjectPlan083(q.p);break;case 'monoEditOrdinary083':monoEditOrdinary083(q.p,q);break;case 'monoBudget083':monoBudget083(q.p);break;case 'monoEditTxMeta081':monoEditTxMeta081(q.p);break;case 'monoEditPocket081':monoEditPocket081(q.p);break;case 'monoCategory071':monoCategory071(q.p);break;case 'monoAddMaster':monoAddMaster(q.p);break;case 'monoContext06':monoContext06(q.p);break;case 'monoEditLiveMaster':monoEditLiveMaster(q.p);break;case 'monoConfigLive':monoConfigLive(q.p);break;case 'monoValuationLive':monoValuationLive(q.p);break;default:throw new Error('Unsupported queued operation.');}
-  const journal=LockService.getScriptLock();journal.waitLock(30000);try{monoAppendMissing_(ss,'Audit_Log',[[q.qid,monoNowLive_(),'SYNC08',q.qid,'ACK',q.method==='monoEditOrdinary083'?String(q.p.expected||''):'',JSON.stringify(q.method==='monoEditOrdinary083'?{method:q.method,id:q.p.id,void:!!q.p.void,next:monoOrdSig083_(q.p.next),intent086:monoQueueIntent086_(q.p)}:{method:q.method})]]);SpreadsheetApp.flush();}finally{journal.releaseLock();}
+  const journal=LockService.getScriptLock();journal.waitLock(30000);try{monoAppendMissing_(ss,'Audit_Log',[[q.qid,monoNowLive_(),'SYNC08',q.qid,'ACK',q.method==='monoEditOrdinary083'?String(q.p.expected||''):'',JSON.stringify(q.method==='monoEditOrdinary083'?{method:q.method,id:q.p.id,void:!!q.p.void,next:monoOrdSig083_(q.p.next),intent086:monoQueueIntent086_(q.p)}:q.method==='monoEditTxMeta081'?{method:q.method,metaIntent:monoMetaQueueIntent090_(q.p)}:{method:q.method})]]);SpreadsheetApp.flush();}finally{journal.releaseLock();}
   acked.push(q.qid);i++;
  }catch(e){failed={id:q&&q.qid||'',message:String(e.message||e)};break;}}
  const r=monoBoot07();r.setup.recovery086=true;return {acked,failed,live:r.live,setup:r.setup,today:r.setup.connection.today};
@@ -435,6 +449,7 @@ function monoMasterSig08_(type,x,m){const wallet=x.account===''||x.account==null
 
 // v0.8.1: metadata-only changes retain transaction IDs, purchase links and balances.
 function monoMetaSig081_(t){return JSON.stringify([String(t.name||'').trim(),String(t.category||''),[...new Set((t.tags||[]).map(String))].sort()]);}
+function monoMetaQueueIntent090_(p){return JSON.stringify([String(p.id),String(p.expected||''),monoMetaSig081_(p)]);}
 function monoEditTxMeta081(p){
  const lock=LockService.getScriptLock();lock.waitLock(30000);try{
   const ss=monoDb_(),raw=monoRawLive_(ss),d=monoLiveCalc_(ss,raw),t=d.transactions.find(x=>x.id===p.id);

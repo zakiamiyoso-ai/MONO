@@ -1059,7 +1059,8 @@ function resolveQueuedIntent086(pending,undo,fail){
  if(syncing07||onlineWrite07||onlineRead084||bootInFlight083||txRecovery085()){
   fail({message:'Wait for the current transaction outcome.'});return;
  }
- ensureRecovery086(()=>txRpc085('monoCheckQueueRecovery086',{item:pending,cancel:true},r=>{
+ const held=localStorage.getItem(recoveryHold086+pending.qid)!==null;
+ ensureRecovery086(()=>txRpc085('monoCheckQueueRecovery086',{item:pending,cancel:true,held},r=>{
   if(r?.id!==pending.qid||r.state!=='rejected'||!snapshotValid084({setup:setup07,live:r.live})){
    fail({message:r?.message||'The transaction may have posted.'});return;
   }

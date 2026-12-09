@@ -1456,6 +1456,58 @@ class CoreStability(unittest.TestCase):
             self.assertEqual(len(backend.call("rows", "Transactions")), 1)
 
 
+    def test_51_held_ordinary_correction_can_be_fenced_without_posting(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            backend.save(1, account="wallet")
+            page = session.page()
+            open_edit(page, tx_id(1))
+            date_edit(page, DAY_24)
+            open_add(page, account="wallet", category="food", amount=1000)
+            save(page)
+            open_edit(page, tx_id(1))
+            date_edit(page, "2026-11-26")
+            open_add(page, account="wallet", category="food", amount=2000)
+            save(page)
+            head, first, held, last = state(page)["queue"]
+            backend.save(20, replaces=tx_id(1), date=TODAY, account="wallet")
+            sync(page)
+            self.assertEqual(session.reply(page, "monoSyncRecovery086")["outcome"]["value"]["failed"]["id"], head["qid"])
+            page.evaluate("discard07()")
+            session.reply(page, "monoCheckQueueRecovery086")
+            page.reload(wait_until="domcontentloaded")
+            sync(page)
+            self.assertEqual(session.reply(page, "monoSync082")["outcome"]["value"]["acked"], [first["qid"]])
+            sync(page)
+            page.wait_for_function("(id)=>rejected07===id", arg=held["qid"])
+            page.evaluate("discard07()")
+            self.assertEqual(session.reply(page, "monoCheckQueueRecovery086")["outcome"]["value"]["state"], "rejected")
+            self.assertEqual(state(page)["queue"], [last])
+            self.assertEqual(backend.batch(held)["acked"], [])
+            sync(page)
+            self.assertEqual(session.reply(page, "monoSync082")["outcome"]["value"]["acked"], [last["qid"]])
+            view = backend.boot()["live"]
+            self.assertEqual(len(view["transactions"]), 3)
+            self.assertEqual(len(backend.call("rows", "Transactions")), 4)
+            self.assertEqual(row(view, "accounts", "wallet")["balance"], 947000)
+            self.assertEqual(backend.call("rows", "Ledger_Postings"), [])
+
+    def test_52_metadata_ack_is_bound_to_the_original_payload(self):
+        with Backend() as backend:
+            backend.save(1)
+            t = backend.boot()["live"]["transactions"][0]
+            payload = dict(id=t["id"], name="First edit", category=t["category"], tags=t["tags"],
+                           expected=json.dumps([t["name"], t["category"], t["tags"]], separators=(",", ":")))
+            item = dict(qid=tx_id(2), method="monoEditTxMeta081", p=payload)
+            for _ in range(2):
+                self.assertEqual(backend.batch(item)["acked"], [item["qid"]])
+            conflicting = backend.batch(item | {"p": payload | {"name": "Other edit"}})
+            self.assertEqual(conflicting["acked"], [])
+            self.assertEqual(conflicting["failed"]["id"], item["qid"])
+            self.assertEqual(conflicting["live"]["transactions"][0]["name"], "First edit")
+            self.assertEqual(len(backend.call("rows", "Transactions")), 1)
+            self.assert_card(backend.boot()["live"], 50000, 50000)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--browser", choices=("chromium", "webkit"), default="chromium")

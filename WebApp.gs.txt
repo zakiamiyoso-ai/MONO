@@ -1,8 +1,20 @@
 // MONO v0.8.4 | Deploy together with Index.html v0.8.4. Keep Code.gs unchanged.
 function doGet() {
-  const key=PropertiesService.getScriptProperties().getProperty(MONO_DB_KEY)||'unconfigured';
+  const props=PropertiesService.getScriptProperties();
+  const key=props.getProperty(MONO_DB_KEY)||'unconfigured';
   const scope=Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256,key).map(b=>('0'+((b+256)%256).toString(16)).slice(-2)).join('');
-  return HtmlService.createHtmlOutput(HtmlService.createHtmlOutputFromFile('Index').getContent().replace('MONO_STORAGE_SCOPE_07',scope)).setTitle('mono. — Money, made mindful.').addMetaTag('viewport','width=device-width, initial-scale=1, viewport-fit=cover');
+  // Optional asset-only HTTPS directory. Keep the embedded icons when it is unset.
+  const configured=String(props.getProperty('MONO_ICON_BASE_URL')||'').trim().replace(/\/+$/,'');
+  const iconBase=/^https:\/\/[a-z0-9.-]+(?::[0-9]{1,5})?(?:\/[a-z0-9_~.%/-]*)?$/i.test(configured)?configured:'';
+  let html=HtmlService.createHtmlOutputFromFile('Index').getContent().replace('MONO_STORAGE_SCOPE_07',scope);
+  if(iconBase)html=html.replace(/(data-mono-icon="(32|180)" href=")[^"]+/g,(_,attribute,size)=>attribute+iconBase+'/mono-icon-1-'+size+'.png');
+  const output=HtmlService.createHtmlOutput(html).setTitle('mono. — Money, made mindful.').addMetaTag('viewport','width=device-width, initial-scale=1, viewport-fit=cover');
+  // This is the supported HtmlService favicon hook. It is not an Apple Touch Icon hook.
+  if(iconBase){
+    try{output.setFaviconUrl(iconBase+'/mono-icon-1-180.png');}
+    catch(err){console.warn('MONO favicon could not be set.');}
+  }
+  return output;
 }
 let monoConnectionCache082_=null, monoSyncActive082_=false;
 function monoConnectionStatus() {

@@ -1,0 +1,62 @@
+# MONO v0.9.1 functional parity matrix
+
+All 52 rows retain the IDs and order of the attached `FUNCTIONAL_PARITY_MATRIX.md`. The effective reference is `be0ee98`. Read test IDs against [CODEX_TEST_RESULTS.md](CODEX_TEST_RESULTS.md) and the [audit source](https://github.com/zakiamiyoso-ai/MONO/blob/be0ee98/audit/test_core_stability.py).
+
+Classes are **R** required existing behavior, **U** approved v0.9.1 UI behavior to retain, **D** known defect to avoid, **X** intentionally removed presentation and **N** proposed visual functionality requiring approval/implementation. A row can contain more than one class. **Static** describes source confirmation or qualification. **Automated** identifies synthetic assertions. **Browser** means headless Chromium with the synthetic RPC bridge, and “partial” bounds narrower assertions than the entire row. **GAS** and **iPhone** mean actual Apps Script and actual iPhone Home Screen respectively. A dash means no verification in that environment for this task.
+
+| # | Class | Capability and acceptance criterion | Static | Automated | Browser | GAS | iPhone |
+|---:|---|---|---|---|---|---|---|
+| 1 | R/U | Cached view first; invalid cache goes through bounded boot; fresh cache may avoid RPC; preserve pending during refresh. | `obLoad`, `snapshotValid084`, `monoBoot083` | 10, 12, 16 | Pass | — | — |
+| 2 | R | First connection, recovery and legacy incomplete setup. Preserve retry and setup instructions. New configured installs require the isolated database initialization procedure. | `monoSetupState` completes current backend; `obAccept`, `obRender`, `initializeDatabase` | 16 and 44 cover startup/recovery only | Partial | — | — |
+| 3 | R/U | Available to spend uses wallet cash minus reserves, card debt and current unpaid bills. Detail uses current period even when Activity is historical. | `liquidity091`, `openFinance091` | 63 | Pass | — | — |
+| 4 | R/U | Income, expenses and savings detail. Net allocation is pocket additions less releases plus contributions; zero income has an undefined rate. | `savings091`, `drawFinance091` | 63 | Pass | — | — |
+| 5 | R/U | Wallet overview plus activity for the selected account, including destination where applicable. | `openWallet090`, `walletHistory091` | 54, 61 account display coverage | Partial | — | — |
+| 6 | R | Recent activity uses recorded time with stable ties and shared row presentation. Preserve the five-item limit. | `recentTransactions091`, `recent082` | 64 row metadata coverage | Partial | — | — |
+| 7 | R | Home spending breakdown and legend use the existing expense scope and grouping. Keep drill-down totals consistent with that scope. | effective `render` chain, `apply07` | — | — | — | — |
+| 8 | R | Preserve Trip Mode, quick actions and Customize Home including order, hidden state and selections. | `drawHome08`, `quickDefs081`, `writePref08` | 12, 54 | Partial | — | — |
+| 9 | R/U | Preserve Activity period/filter and scroll on navigation; periods remain 25–24. | `render`, `period07`, `go` | 09, 66, backend 13 | Pass | — | — |
+| 10 | R | Unified creation for expense, income, transfer, pocket movements, investment, bill and card settlement. Preserve linked inputs and recovery routing. | `liveTxFields`, `liveAction`, `liveSend`, `monoBuildTx07_` | 01, 09, 19 | Pass | — | — |
+| 11 | R | Project expense, travel currency and FX. Preserve travel restrictions and IDR conversions. | `apply07`, `liveTxFields`, `monoBuildTx07_` | 09, 19 | Partial | — | — |
+| 12 | R | Ordinary correction can change eligible financial fields and keeps ID. Preserve expected signature, period enforcement and dedicated queue route. | `ordinary083`, `liveSend`, `monoEditOrdinary083` | 43, 48, 51, backend 13 | Pass | — | — |
+| 13 | R | Metadata changes to note, category and context keep identity/balances. Server permits note-only changes in a closed period. | `editMeta081`, `monoEditTxMeta081` | 20, 52, 64, backend 13 | Pass on covered branches | — | — |
+| 14 | R | Remove/void via ordinary queue or protected online route as appropriate; recalculate finances and preserve history. | `liveVoid`, `liveSend`, `monoSaveRecovery086` | 01, 19, 22 | Pass | — | — |
+| 15 | R/D | Undo only eligible latest local work. Require authoritative fencing for queued creates and distinguish denied or uncertain cancellation. | final `undoLast08`, `resolveQueuedIntent086` | 03, 31, 38, 49 | Pass | — | — |
+| 16 | R/U | Save & add another keeps the sheet open after durable local save, retains applicable wallet and uses a fresh ID. Failed writes retain input. | `liveSubmit`, `addAnother07`, `liveSend` | 08, 23, 24, 65 | Pass | — | — |
+| 17 | R/U | Preserve Notes metadata, suggestions/chips, existing ranking and typed input. | `noteIndex084`, `noteSuggest084`, `bindNotes084` | 54 | Partial | — | — |
+| 18 | R | Retain historical and budget-only flags and resulting balance/project rules. | `liveTxFields`, `apply07`, `monoBuildTx07_` | 09, 19 | Partial | — | — |
+| 19 | R/U | Add/edit/archive eligible wallets, preserve openings and responsive list. | `mmOpen`, `liveMasterEdit`, `monoAddMaster`, `monoEditLiveMaster` | 61 covers layout | Partial | — | — |
+| 20 | R/U | Investment view, contribution history and valuation. Preserve value, capital, gain and cutover ordering. | `investmentRow091`, `openInvestment090`, `monoValuationLive` | 14, 55, 61, A6 | Pass on covered branches | — | — |
+| 21 | R | Pockets, add/allocate/release/spend, edit/archive/restore/history. Archive requires zero balance and no active project link. | `closePocket081`, `pocketHistory081`, `monoEditPocket081` | 09, 19, 63 | Partial | — | — |
+| 22 | R | Cards, purchase and linked payment; settlement cannot exceed remaining liability; preserve IDs and relationships. | `livePayCC`, `monoBuildTx07_`, recovery paths | 01–04, 10, 17, 53, 60, 63 | Pass | — | — |
+| 23 | R | Bill schedule, due state and single linked payment per period. | `qaBillDue`, `livePayBill`, `monoBuildTx07_` | 09, 19, 63 | Partial | — | — |
+| 24 | R/U | Single Income & Spending panel; preserve tab selection and navigation. | `qaTrends`, `switchMoney083d` | 54, 66 | Pass | — | — |
+| 25 | R/U/D | Category/subcategory drill-down and monthly chart with per-period budget evidence and fallback when configured. Preserve correct transactions when changing period. | `categoryInsight083a`, `categoryBudgetAt091`, `monthlyCategory091` | 62, backend budget assertions | Mixed: full-suite 62 failed; isolation passed | — | — |
+| 26 | R/U | Over-budget filtering and pace marker, with calculation tied to the selected period. | `overBudget090`, `paceMeter083b` | 62 covers over-budget bar only | Partial | — | — |
+| 27 | X/R/U | **Keep grouped Notes sections and their drill-down removed.** Category/subcategory lists direct matching transactions. Keep note metadata, editor and autocomplete (rows 13 and 17). | `categoryInsight083a`, `liveTxRows`, UAT-001. Proposed grouped Notes symbols are absent. | 54, 62 including no grouped control | Mixed: revisit full-suite chart failure; Notes path passed in isolation | — | — |
+| 28 | R | Income by source and trend, including uncategorized amounts. | `incomeView083d` | 54 covers Insights navigation | Partial | — | — |
+| 29 | R | Context, allocation and cash flow. One transaction may qualify for multiple contexts; prevent misleading additive totals. | `otherInsights083b`, `qaTrends` | 54, 64 cover aspects of navigation/tags | Partial | — | — |
+| 30 | R | Budget amount/percent, period override, removal and median benchmark. Preserve canonical IDs, explicit zero and period rules. | `editBudget083`, `historyBudget083`, `monoBudget083` | backend 13; 62 partial | Partial | — | — |
+| 31 | R | Group targets maintain the existing total of 100 and queue validation. | `liveConfig`, `monoConfigLive` | — | — | — | — |
+| 32 | R | Create projects, edit settings with revision, status, currency and pocket linking. | `mmOpen`, `pdSave`, `monoSaveProject` | 09 covers project finances | Partial | — | — |
+| 33 | R | Project plans preserve per-line expected signatures, amount/daily options and existing limits/reserved name. | `projectPlan083`, `monoProjectPlan083` | — | — | — | — |
+| 34 | R | Trip daily allowance and averages use existing travel stay dates and spending scope. | `projectView083` | — | — | — | — |
+| 35 | R | Project cover upload and display with existing format/size validation. Covers may be absent from the cache by design. | `liveChooseCover`, `monoCoverLive`, `checkpoint084` | — | — | — | — |
+| 36 | R | Project Excel export retains summary, categories and expenses. | `projectExport083` | — | — | — | — |
+| 37 | R | Personal categories and subcategories can be managed, archived/restored and bulk added with relationship checks. | `cmRender071`, `bulkCat08`, `monoCategory071` | 62 creates a synthetic child; no full management flow | Partial | — | — |
+| 38 | R | Per-category icon and color remain device-scoped preferences. | `categoryStyle08`, `prefs08` | — | — | — | — |
+| 39 | R | Context create/rename/archive/restore keeps historical links. | `qaContextEdit`, `qaContexts`, `monoContext06` | 64 covers tags display | Partial | — | — |
+| 40 | R | Starting Point is an expected-position balance adjustment. Preserve linked purchase integrity and existing history. | `starting07`, `monoStarting07` | — | — | — | — |
+| 41 | R | Keep language, interval/manual and explicitly opted-in Smart, shortcuts, and motion/vibration preferences. | `prefsPanel08`, `initFeedback083d` | 12, 27, 56, 65, 67 | Partial; iPhone vibration unverified | — | — |
+| 42 | R | Preserve OOXML export fields and scopes including summary, analysis, wallets, savings and projects. | `exportCenter08`, `reports08`, `workbook08` | — | — | — | — |
+| 43 | R/D | Sync Now, status and countdown derived from consistent operation+transport state. Empty batch is refresh; soft timeout is waiting for confirmation. | `status07`, `manualSync07`, `syncBatch085` | 27, 32, 33, A7 | Reproduced status defect | — | — |
+| 44 | R/D | Sync Center shows IDs/details and age, pending/active/rejected/uncertain, last verified sync and actionable attention. Aggregate does not imply anything else was cancelled. | `drawSyncCenter090`, `syncPhase090`, `syncStamp08` | 53, A5, A7 | Mixed: controls pass; aggregation needs correction | — | — |
+| 45 | R/D | Check outcome, eligible original retry, direct rejected draft, explicit archive dismissal. Preserve legacy unsupported cases and evidence. | `recoverTx085`, `reviewRejected086`, `resolveQueuedIntent086` | 34–38, 42, 46, 48–52 | Pass on covered branches | — | — |
+| 46 | R | Keep private queue export, raw pending entries and available evidence. Existing export omits full ACK checkpoint and is diagnostic. | `queueBackup082` | 16 startup export access; contents require acceptance | Partial | — | — |
+| 47 | R | Smart Sync preview remains off by default; verified prefix, full fallback and same-ID recovery. | `scheduleSmart090`, `smartPrefix090`, `monoSyncSmart090` | 56–60, A3 | Pass synthetic | — | — |
+| 48 | R/D | Backoff, bounded waiting and stale ticket/owner isolation. Close the generic direct lost-response gap separately. | `backoff082`, `syncTicket07`, `txRpc085`, `obCall` | 06, 34–35, 46, A6 | Mixed: generic mutation defect reproduced | — | — |
+| 49 | R | Cached/offline startup, storage errors, scope and quota failures. Preserve legacy queue and readable error state. | `testStorage07`, `cached07`, `startupRecovery083` | 10, 12, 16, 29–30, 36, 44, 50, A5 | Pass on covered branches | — | — |
+| 50 | R | Light/dark theme with existing system and settings behavior. Verify text and chart contrast with new tokens. | `obApplyTheme`, `toggleTheme` | — | — | — | — |
+| 51 | R | Maintain current hide-sensitive-amounts affordance and extend the same marking to rewritten components. | `togglePrivacy`, `.hide-money` rules | — | — | — | — |
+| 52 | U/N | Retain approved v0.9.1 bounded value/sheet/navigation feedback and reduced-motion opt-out. Treat chart scrub and shared-element motion as proposed additions. | `animate091`, `metricValue091`, `motionAllowed091` confirm existing subset | 65–67 | Partial; proposed additions unverified | — | — |
+
+Parity is a release gate for the rewrite. “Pass” refers to the named baseline assertions. Validate untested rows with equivalent synthetic inputs, note each approved deviation, and rehearse the relevant capabilities in isolated Apps Script and iPhone Home Screen.

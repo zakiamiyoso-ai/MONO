@@ -288,7 +288,67 @@ function monoEditLiveMaster(p){const lock=LockService.getScriptLock();lock.waitL
  if(type==='pockets'){const a=find('Pockets',id),c=monoRows031_(ss,'Pocket_Cycles').find(x=>x[1]===id&&x[6]==='ACTIVE');a[1]=name;if(archive)a[6]=false;else{const date=monoDate03_(r.date,'target date',true);c[3]=date;c[4]=n(r.target||0,'target',0);c[5]=n(r.monthly||0,'monthly contribution');a[4]=n(r.cycle||0,'cycle',0,120);a[5]=a[4]>0;if(r.account!==a[3]){if(item.balance||live.transactions.some(t=>t.pocket===id))throw new Error('Cannot change linked wallet after funding.');if(r.account&&!m.accounts.some(w=>w.id===r.account))throw new Error('Unknown wallet.');a[3]=r.account||'';}}put('Pockets',a);put('Pocket_Cycles',c);}
  if(type==='investments'){const g=find('Investment_Goals',id),a=find('Accounts',g[2]);g[1]=name;if(archive){g[5]=false;a[6]=false;}else{g[3]=n(r.target,'target',0,1e14,true);a[1]=monoText03_(r.platform,'platform',60,true)+' · '+name;}put('Investment_Goals',g);put('Accounts',a);}
  SpreadsheetApp.flush();return monoSyncActive082_?null:monoLiveCalc_(ss,monoRawLive_(ss));}finally{lock.releaseLock();}}
-function monoValuationLive(p){const lock=LockService.getScriptLock();lock.waitLock(30000);try{const ss=monoDb_(),live=monoReadLive(),i=live.master.investments.find(x=>x.id===p.goal);if(!i)throw new Error('Investment not found.');const date=monoDate03_(p.date,'date',false),today=monoSetupState().connection.today;if(date>today||date<String(i.valuationDate))throw new Error('Use a date on or after latest valuation and not in the future.');if(!/^m_[a-z0-9]{16,64}$/.test(p.id))throw new Error('Invalid request.');monoAppendMissing_(ss,'Asset_Valuations',[[p.id,i.accountId,i.id,date,monoNum03_(p.value,'market value',0,1e14,false),monoNum03_(p.capital,'capital',0,1e14,true),'MANUAL','Manual update',monoInvestmentStamp090_(ss,monoRawLive_(ss),i.accountId,date)]]);SpreadsheetApp.flush();return monoSyncActive082_?null:monoReadLive();}finally{lock.releaseLock();}}
+// Versioned valuation receipts use the existing valuation row as the commit record.
+function monoValuationPayload100_(p){
+ if(!p||!/^m_[a-z0-9]{16,64}$/.test(p.id)||typeof p.goal!=='string'||!p.goal)throw new Error('Invalid valuation request.');
+ return {id:p.id,goal:p.goal,date:monoDate03_(p.date,'date',false),
+  value:monoNum03_(p.value,'market value',0,1e14,false),capital:monoNum03_(p.capital,'capital',0,1e14,true)};
+}
+function monoValuationIntent100_(p){
+ return JSON.stringify([p.goal,p.date,p.value,p.capital]);
+}
+function monoValuationReceipt100_(ss,p){
+ const row=monoRowsOriginal07_(ss,'Asset_Valuations').find(r=>r[0]===p.id);
+ const conflict={id:p.id,state:'conflict',message:'Request ID belongs to a different valuation.'};
+ if(row){
+  const valuation={goal:String(row[2]),date:String(row[3]),value:Number(row[4]),
+   capital:row[5]===''?'':Number(row[5]),createdAt:String(row[8])};
+  return row[6]==='MANUAL'&&monoValuationIntent100_(valuation)===monoValuationIntent100_(p)
+   ? {id:p.id,state:'confirmed',valuation} : conflict;
+ }
+ const stop=monoRowsOriginal07_(ss,'Audit_Log').find(r=>r[0]==='valuation-recovery:'+p.id&&r[2]==='VALUATION_RECOVERY_100'&&r[4]==='STOP');
+ if(!stop)return {id:p.id,state:'missing'};
+ const evidence=JSON.parse(stop[6]);
+ return evidence.intent===monoValuationIntent100_(p)?{id:p.id,state:'rejected',message:evidence.message}:conflict;
+}
+function monoCheckValuation100(payload){
+ const p=monoValuationPayload100_(payload?.p),lock=LockService.getScriptLock();
+ lock.waitLock(30000);
+ try{
+  const r=monoValuationReceipt100_(monoDb_(),p);
+  return r.state==='confirmed'?{...r,live:monoReadLive()}:r;
+ }finally{lock.releaseLock();}
+}
+function monoSaveValuation100(p){return monoRunValuation100_(p,true);}
+function monoValuationLive(p){return monoRunValuation100_(p,false);}
+function monoRunValuation100_(input,receiptMode){
+ const p=monoValuationPayload100_(input),lock=LockService.getScriptLock();
+ lock.waitLock(30000);
+ try{
+  const ss=monoDb_(),prior=monoValuationReceipt100_(ss,p);
+  const result=r=>{
+   if(receiptMode)return r.state==='confirmed'?{...r,live:monoReadLive()}:r;
+   if(r.state!=='confirmed')throw new Error(r.message||'Valuation outcome could not be verified.');
+   return monoSyncActive082_?null:monoReadLive();
+  };
+  if(prior.state!=='missing')return result(prior);
+  const live=monoReadLive(),investment=live.master.investments.find(x=>x.id===p.goal);
+  const today=monoSetupState().connection.today;
+  const message=!investment?'Investment not found.':
+   p.date>today||p.date<String(investment.valuationDate)?'Use a date on or after latest valuation and not in the future.':'';
+  if(message){
+   if(!receiptMode)throw new Error(message);
+   monoAppendMissing_(ss,'Audit_Log',[[`valuation-recovery:${p.id}`,monoNowLive_(),'VALUATION_RECOVERY_100',p.id,
+    'STOP','',JSON.stringify({intent:monoValuationIntent100_(p),message})]]);
+   SpreadsheetApp.flush();
+   return result(monoValuationReceipt100_(ss,p));
+  }
+  monoAppendMissing_(ss,'Asset_Valuations',[[p.id,investment.accountId,p.goal,p.date,p.value,p.capital,
+   'MANUAL','Manual update',monoInvestmentStamp090_(ss,monoRawLive_(ss),investment.accountId,p.date)]]);
+  SpreadsheetApp.flush();
+  return result(monoValuationReceipt100_(ss,p));
+ }finally{lock.releaseLock();}
+}
 function monoConfigLive(p){const lock=LockService.getScriptLock();lock.waitLock(30000);try{const ss=monoDb_(),live=monoReadLive();if(!/^m_[a-z0-9]{16,64}$/.test(p.id))throw new Error('Invalid request.');if(p.type==='tag'){const name=monoText03_(p.name,'tag',60,true);monoAppendMissing_(ss,'Tags',[[p.id,name,'CUSTOM',true]]);}else if(p.type==='category'){const name=monoText03_(p.name,'category',60,true),kind=monoEnum03_(p.kind,['INCOME','EXPENSE'],'type'),group=kind==='INCOME'?'INCOME':monoEnum03_(p.group,['NEEDS','LIFESTYLE','GIVING','UNCLASSIFIED'],'group'),parent=String(p.parent||''),pr=live.categories.find(c=>c.id===parent&&c.type===kind&&c.scope==='PERSONAL'&&!c.parent&&c.active!==false);if(parent&&!pr)throw new Error('Invalid parent.');if(live.categories.some(c=>c.id!==p.id&&c.scope==='PERSONAL'&&c.type===kind&&String(c.parent||'')===parent&&c.name.toLowerCase()===name.toLowerCase()))throw new Error('Category name already exists in this group.');monoAppendMissing_(ss,'Categories',[[p.id,'PERSONAL','',parent,name,kind,pr?pr.group:group,true,999]]);}else if(p.type==='targets'){const groups=['NEEDS','LIFESTYLE','SINKING','WEALTH','GIVING'],v=groups.map(g=>monoNum03_(p.targets[g],'target',0,100,false));if(v.reduce((a,b)=>a+b,0)!==100)throw new Error('Targets must total 100%.');groups.forEach((g,i)=>{const r=monoRows031_(ss,'Budget_Targets').find(r=>r[1]==='DEFAULT'&&r[2]===g&&!r[3]&&monoActive031_(r[6]));if(r){r[4]=v[i];monoPutLive_(ss,'Budget_Targets',r[0],r);}else monoAppendMissing_(ss,'Budget_Targets',[[p.id+'_'+g,'DEFAULT',g,'',v[i],'',true]]);});}else throw new Error('Invalid config.');SpreadsheetApp.flush();return monoSyncActive082_?null:monoReadLive();}finally{lock.releaseLock();}}
 
 function monoCoverLive(p){const lock=LockService.getScriptLock();lock.waitLock(30000);try{const ss=monoDb_(),live=monoReadLive();if(!live.master.projects.some(x=>x.id===p.project))throw new Error('Project not found.');const cover=String(p.cover||'');if(cover&&(cover.length>40000||!/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(cover)))throw new Error('Invalid cover image.');monoSetting03_(ss,'cover_'+p.project,cover);SpreadsheetApp.flush();return monoReadLive();}finally{lock.releaseLock();}}

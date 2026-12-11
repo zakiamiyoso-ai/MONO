@@ -1718,11 +1718,21 @@ class CoreStability(unittest.TestCase):
             self.assertNotIn("Budget",page.locator('[data-month091="2026-10"]').get_attribute('aria-label'))
             nov.click()
             self.assertEqual(page.evaluate("livePeriod"),"2026-11")
-            self.assertIn("November coffee",page.locator('.categoryTransactions091').inner_text())
-            self.assertNotIn("December groceries",page.locator('.categoryTransactions091').inner_text())
+            transactions=page.locator('.categoryTransactions091')
+            november=transactions.locator(f'[data-transaction091="{tx_id(1)}"]')
+            december=transactions.locator(f'[data-transaction091="{tx_id(2)}"]')
+            self.assertEqual(november.count(),1)
+            self.assertEqual(december.count(),0)
+            # Off-screen rows use content-visibility:auto. Exercise an actual
+            # scroll before checking what Chromium renders for the row.
+            november.scroll_into_view_if_needed()
+            self.assertIn("November coffee",november.inner_text())
             self.assertEqual(page.locator('[data-note084]').count(),0)
             page.locator('[data-ci-kind="sub"]').click()
-            self.assertIn("November coffee",page.locator('.categoryTransactions091').inner_text())
+            self.assertEqual(november.count(),1)
+            self.assertEqual(december.count(),0)
+            november.scroll_into_view_if_needed()
+            self.assertIn("November coffee",november.inner_text())
             page.locator('[data-ci-back="parent"]').click()
             self.assertEqual(page.evaluate("livePeriod"),"2026-11")
 
@@ -1801,6 +1811,66 @@ class CoreStability(unittest.TestCase):
             self.assertEqual(backend.call("rows","Transactions"),[])
             page.emulate_media(reduced_motion="reduce")
             self.assertEqual(page.locator("#liveDialog").evaluate("(node)=>getComputedStyle(node).animationName"),"none")
+
+    def test_68_empty_refresh_describes_only_observed_transport_state(self):
+        with Backend() as backend, self.browser_case(backend) as session:
+            page = session.page()
+            page.evaluate("openSyncCenter090()")
+            sync(page)
+            request = session.reply(page, "monoSync082", "drop-before")
+            self.assertEqual(request["payload"]["items"], [])
+            page.clock.fast_forward(45001)
+            self.assertIn("Refreshing", page.locator("#monoConnection").text_content())
+            self.assertIn("Waiting for confirmation", page.locator("#syncIssue07").text_content())
+            self.assertNotIn("Server still processing", page.locator("#syncIssue07").text_content())
+            self.assertIn("Refreshing", page.locator(".sync090-title").text_content())
+            page.clock.fast_forward(345001)
+            self.assertIn("Changes need attention", page.locator(".sync090-title").text_content())
+            self.assertNotIn("All changes synced", page.locator(".sync090-title").text_content())
+            self.assertEqual(backend.call("rows", "Transactions"), [])
+
+    def test_69_valuation_lost_response_is_verifiable_by_immutable_intent(self):
+        with Backend() as backend:
+            p = dict(id=tx_id(10), goal="goal", date=DAY_25, value=250000, capital=200000)
+            self.assertEqual(backend.call("monoCheckValuation100", {"p": p})["state"], "missing")
+            backend.call("monoSaveValuation100", p)  # Treat the mutation reply as lost.
+            backend.call("monoValuationLive", dict(p, id=tx_id(11), date=TODAY, value=300000))
+            proved = backend.call("monoCheckValuation100", {"p": p})
+            self.assertEqual((proved["id"], proved["state"]), (p["id"], "confirmed"))
+            self.assertEqual(proved["valuation"]["value"], 250000)
+            self.assertEqual(proved["valuation"]["date"], DAY_25)
+            self.assertEqual(row(proved["live"], "investments", "goal")["value"], 300000)
+            self.assertEqual(backend.call("monoSaveValuation100", p)["state"], "confirmed")
+            self.assertEqual(backend.call("monoSaveValuation100", dict(p, value=260000))["state"], "conflict")
+            self.assertIn("different valuation", backend.outcome("monoValuationLive", dict(p, value=260000))["error"])
+            self.assertEqual(len(backend.call("rows", "Asset_Valuations")), 2)
+            self.assertEqual(len(backend.call("rows", "Transactions")), 0)
+            self.assertEqual(row(backend.boot()["live"], "accounts", "wallet")["balance"], 1000000)
+
+    def test_70_valuation_rejection_fences_delayed_legacy_submission(self):
+        with Backend() as backend:
+            invalid = dict(id=tx_id(10), goal="goal", date="2026-12-06", value=250000, capital="")
+            rejection = backend.call("monoSaveValuation100", invalid)
+            self.assertEqual((rejection["id"], rejection["state"]), (invalid["id"], "rejected"))
+            self.assertEqual(backend.call("monoCheckValuation100", {"p": invalid}), rejection)
+            self.assertEqual(backend.call("monoSaveValuation100", dict(invalid, date=TODAY))["state"], "conflict")
+            self.assertIn("date", backend.outcome("monoValuationLive", invalid)["error"])
+            self.assertEqual(len(backend.call("rows", "Audit_Log")), 1)
+            self.assertEqual(backend.call("rows", "Asset_Valuations"), [])
+
+    def test_71_valuation_flush_failure_preserves_reconciliation_and_exact_retry(self):
+        with Backend() as backend:
+            p = dict(id=tx_id(10), goal="goal", date=TODAY, value=250000, capital="")
+            backend.call("failNextFlush")
+            self.assertIn("flush response failure", backend.outcome("monoSaveValuation100", p)["error"])
+            proved = backend.call("monoCheckValuation100", {"p": p})
+            self.assertEqual((proved["id"], proved["state"]), (p["id"], "confirmed"))
+            self.assertEqual(proved["valuation"]["capital"], "")
+            self.assertEqual(row(proved["live"], "investments", "goal")["value"], p["value"])
+            self.assertEqual(backend.call("monoSaveValuation100", p)["state"], "confirmed")
+            self.assertEqual(len(backend.call("rows", "Asset_Valuations")), 1)
+            self.assertEqual(backend.call("rows", "Audit_Log"), [])
+            self.assertEqual(backend.call("rows", "Transactions"), [])
 
 
 def main():

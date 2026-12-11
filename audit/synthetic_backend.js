@@ -19,6 +19,7 @@ class AuditDate extends Date {
 }
 
 let profile = null;
+let failNextFlush = false;
 
 class Sheet {
   constructor(header) {
@@ -105,7 +106,13 @@ const context = vm.createContext({
       if (id !== properties.MONO_DATABASE_ID) throw new Error('Unexpected synthetic database ID');
       return ss;
     },
-    flush() { if (profile) profile.flushes++; },
+    flush() {
+      if (failNextFlush) {
+        failNextFlush = false;
+        throw new Error('Synthetic flush response failure');
+      }
+      if (profile) profile.flushes++;
+    },
   },
   PropertiesService: { getScriptProperties: () => ({ getProperty: key => properties[key] }) },
   Utilities: { formatDate, getUuid: randomUUID, DigestAlgorithm:{SHA_256:'sha256'}, Charset:{UTF_8:'utf8'}, computeDigest:(algorithm,value)=>[...createHash(algorithm).update(value,'utf8').digest()] },
@@ -193,8 +200,8 @@ function profileSync({ history, batchSize, smart=false }) {
   }
 }
 
-const allowed = new Set(['monoBoot083', 'monoSaveLive', 'monoSync082', 'monoValuationLive', 'monoPeriodTests_', 'monoCheckTxRecovery085', 'monoRecoveryCapabilities086', 'monoSaveRecovery086', 'monoCheckQueueRecovery086', 'monoSyncRecovery086', 'monoSyncSmart090']);
-const readable = new Set(['Transactions', 'Ledger_Postings', 'Audit_Log', 'CC_Settlements']);
+const allowed = new Set(['monoBoot083', 'monoSaveLive', 'monoSync082', 'monoValuationLive', 'monoSaveValuation100', 'monoCheckValuation100', 'monoPeriodTests_', 'monoCheckTxRecovery085', 'monoRecoveryCapabilities086', 'monoSaveRecovery086', 'monoCheckQueueRecovery086', 'monoSyncRecovery086', 'monoSyncSmart090']);
+const readable = new Set(['Transactions', 'Ledger_Postings', 'Audit_Log', 'CC_Settlements', 'Asset_Valuations']);
 const pipe = createInterface({ input: process.stdin, crlfDelay: Infinity });
 pipe.on('line', line => {
   let response;
@@ -216,6 +223,9 @@ pipe.on('line', line => {
       response = true;
     } else if (method === 'closePeriod') {
       seed('Financial_Periods', [payload, '', '', 'CLOSED', '', '']);
+      response = true;
+    } else if (method === 'failNextFlush') {
+      failNextFlush = true;
       response = true;
     } else if (method === 'failNextJournal') {
       const sheet = sheets.Audit_Log;

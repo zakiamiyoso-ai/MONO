@@ -1,0 +1,28 @@
+{
+  "name": "mono-1.0-synthetic",
+  "version": "1.0.0-synthetic.2",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build": "node tools/build.mjs",
+    "build:open": "MONO_OPEN_FONTS=1 node tools/build.mjs",
+    "test:browser": "node tests/browser/flows.cjs && node tests/browser/journeys.cjs",
+    "overflow": "node tools/overflow.cjs",
+    "screenshots": "node tools/screenshots.cjs",
+    "build:dev": "MONO_MODE=dev MONO_OPEN_FONTS=1 node tools/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.63.0"
+  },
+  "imports": {
+    "#mono-world": {
+      "mono-dev": "./src/data/gasWorld.js",
+      "default": "./src/view/world.js"
+    }
+  }
+}

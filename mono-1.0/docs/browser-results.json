@@ -1,0 +1,487 @@
+{
+  "environment": "Chromium (Playwright), synthetic backend, virtual clock",
+  "passed": 96,
+  "failed": 0,
+  "results": [
+    {
+      "n": "empty submit keeps sheet open and shows errors",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "sheet closes after durable save",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "toast says saved on this device, not synced",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "sync chip shows saved-on-device (not synced, not server processing)",
+      "pass": true,
+      "d": "1 saved on this device"
+    },
+    {
+      "n": "pending row visible in Activity with status chip",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "row meta order Bank • Category • Tagging",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "Sync Center lists the operation",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "sync confirms and chip returns to synced",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "no page errors",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "rapid Save & add another persisted three distinct items",
+      "pass": true,
+      "d": "3"
+    },
+    {
+      "n": "three distinct request identities",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "lost response shows waiting-for-confirmation (not \"server processing\")",
+      "pass": true,
+      "d": "Waiting for confirmation of 1 change\n\nNo response yet. The timer is local, not proof of progress.\n\nLast verified\n1 min a"
+    },
+    {
+      "n": "after hard deadline outcome is uncertain",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "server committed exactly one copy before the response was lost",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "check outcome resolves uncertainty from authoritative view",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "no duplicate server rows after lost response + check",
+      "pass": true,
+      "d": "1"
+    },
+    {
+      "n": "privacy blurs money",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "reduced motion flag set",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "dark theme applies",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "Smart Sync is off by default",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "fonts: the declared faces are actually loaded (Lufga + Figtree in the licensed build, Figtree alone in the open-font build)",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "daily chart renders actual line, previous line and budget line",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "future days are hatched on the current period",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "scrubbing the daily chart updates the contextual readout in place",
+      "pass": true,
+      "d": "11 Dec\n4 transactions · Rp 997,720 that day\nRp 23,389,720\nspent to date\n+Rp 18,869,720 (+417%)\nvs Rp 4,520,000 last period\n581% of budget | 30 Nov\n1 transaction · Rp 380,000 that day\nRp 1,250,000\nspent to date\n+Rp 56,000 (+5%)\nvs Rp 1,194,000 last period\n31% of budget"
+    },
+    {
+      "n": "keyboard moves the selected day",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "Income mode shows income total, its own chart, categories and activity",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "income has no expense-style budget line",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "calendar marks future days non-colour (hatched, aria-labelled)",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "selecting a calendar day marks it and lists its activity",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "other insights remain reachable (Context, Allocation)",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "Category Detail is a full page with the monthly chart inside it (no \"Show in chart\" hop)",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "missing months are distinct from zero months (Jan/Feb have no data)",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "tapping a bar updates amount, budget line, subcategories and transactions",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "scrubbing across bars selects periods",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "year selector is bounded by the data range (synthetic data starts 2026-03, so both arrows are disabled)",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "back restores Insights and its scroll position",
+      "pass": true,
+      "d": "1325 vs 1325"
+    },
+    {
+      "n": "income category opens the same detail page (12 bars, no budget line)",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "no page errors in Insights flows",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "pending transaction survives reload",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "after reload chip still says saved on this device",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "namespaced keys only",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "no page errors across reload",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "activity period and filter survive navigation (25–24 label kept)",
+      "pass": true,
+      "d": "November 2026"
+    },
+    {
+      "n": "period boundary text is 25 → 24",
+      "pass": true,
+      "d": "25 Oct – 24 Nov"
+    },
+    {
+      "n": "browsing and opening sheets never changes durable storage",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "available-to-spend sheet shows the same figure as the hero",
+      "pass": true,
+      "d": "Rp 13,645,280"
+    },
+    {
+      "n": "budget edit is queued as a durable operation",
+      "pass": true,
+      "d": "Budget saved on this device sheets="
+    },
+    {
+      "n": "category add queued",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "group targets not totalling 100 are refused before queueing",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "both queued configuration changes confirmed by the server",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "valuation reaches the synthetic server",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "void is queued as a protected correction, not a delete",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "no page errors",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "reduce motion: hero amount ends exactly on the computed value",
+      "pass": true,
+      "d": "Rp 13,395,280 vs 13395280"
+    },
+    {
+      "n": "full motion: hero amount ends exactly on the computed value",
+      "pass": true,
+      "d": "Rp 13,395,280 vs 13395280"
+    },
+    {
+      "n": "Quick actions is not in the default Home",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "Trip Mode card shows a cover image, day counter and budget stats",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "Project detail: immersive header, daily spending, currency with stored rate",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "dragging a grip reorders widgets and persists the preference",
+      "pass": true,
+      "d": "quick,pulse,wallets,trip,spending,income,recent,budgets,bills,pockets,invest -> pulse,wallets,quick,trip,spending,income,recent,budgets,bills,pockets,invest"
+    },
+    {
+      "n": "arrow buttons remain as accessible alternative",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "Reset to default restores the default order (quick hidden)",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "wallet detail has period income/spent breakdown and older history access",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "Investment Journey scrubs between recorded valuations and states it is not an annualised return",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "project filter: Personal only hides trip records",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "project filter: trip only shows foreign-currency rows with stored rate",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "no page errors in restoration flows",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "Financial Pulse shows at most four factual lines on Home",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "clock tick updates labels only: no screen re-render, hero node preserved",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "Pulse can be hidden and stays reversible in Customize Home",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "Spending Pace card: progress, budget used, remaining, days left, and an explicit not-a-forecast note",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "Income mode has no spending-pace card",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "segmented indicator ends under the selected option after a re-render",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "Cash Flow: six grouped columns, net, and a separate not-counted section (transfers, card, savings, investing)",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "choosing a column selects that financial period",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "category page navigates through the transition helper (native View Transition where supported)",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "rolling number: only changed digits animate and the result is exact (digit count, sign, retarget)",
+      "pass": true,
+      "d": "{\"changed\":4,\"total\":12,\"a\":\"Rp 2,000\",\"b2\":\"Rp 1,000\",\"c\":\"−Rp 500\",\"d\":\"Rp 4,000\"}"
+    },
+    {
+      "n": "a render requested mid-scrub is deferred, not applied under the finger",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "suggestion is labelled and nothing is filled or submitted until requested",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "applying a suggestion never overwrites a category the user already chose",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "Escape with typed input asks before discarding",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "Keep editing preserves the input",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "a swipe-down on a dirty form springs back and asks instead of discarding",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "rapid double tap on Save creates exactly one transaction",
+      "pass": true,
+      "d": "1"
+    },
+    {
+      "n": "Save & add another clears amount, notes and category but keeps the sheet open on the same account",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "after the sheet closes the new local transactions appear first with their truthful pending status",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "no page errors in section 16-21 flows",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "Income breakdown and Savings allocation are Home widgets",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "Investments: summary, provider allocation, Update value and View details per card",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "Update value opens the valuation field focused",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "category colour override applies in Insights and in the form",
+      "pass": true,
+      "d": "#F0714E / #F0714E / #F0714E"
+    },
+    {
+      "n": "comparison card uses equivalent elapsed days",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "returning to Insights through the tab bar shows the overview, not the old category page",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "cover picker previews a typography-led cover immediately",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "Home layout, hidden widgets, category style and covers survive reload",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "Excel workbook export downloads an .xlsx file",
+      "pass": true,
+      "d": ""
+    },
+    {
+      "n": "no page errors in brief 21-39 flows",
+      "pass": true,
+      "d": ""
+    }
+  ]
+}

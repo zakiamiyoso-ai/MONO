@@ -1,0 +1,11 @@
+/* Lufga: the faces embedded in the user's own prototype (supplied by the owner; Latin subset, 300-600 + italic).
+   LICENCE: confirm the purchased licence covers web-app embedding before any production deployment.
+   Figtree: SIL OFL 1.1, Latin subset, used only for glyphs Lufga's subset lacks (• – ’ …) and as a functional fallback. */
+@font-face { font-family: 'Lufga'; src: url('fonts/Lufga-Light.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Lufga'; src: url('fonts/Lufga-Regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Lufga'; src: url('fonts/Lufga-Medium.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Lufga'; src: url('fonts/Lufga-SemiBold.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Lufga'; src: url('fonts/Lufga-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url('fonts/Figtree-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url('fonts/Figtree-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url('fonts/Figtree-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }

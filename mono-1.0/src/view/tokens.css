@@ -1,0 +1,76 @@
+/* MONO Visual v2 tokens. Light is the default; [data-theme="dark"] overrides. Every text/graphic pair is measured in tests/contrast.test.mjs. */
+:root {
+  --brand-blu-bg: #D6EEFC; --brand-blu-fg: #064A7A; --brand-jenius-bg: #D5F1F7; --brand-jenius-fg: #055468;
+  --wl-blu-1: #59B8F5; --wl-blu-2: #3A9FE8; --wl-blu-ink: #04223F; --wl-jenius-1: #35B6D8; --wl-jenius-2: #1790AE; --wl-jenius-ink: #031E27;
+  --bm-blu: #0B6BB5; --bm-jenius: #0B7285;
+
+  --brick: #B5483F; --bar-muted: #D3DBC9; --lime-edge: #86A612; --cal-1: #E4F3B4; --cal-2: #CFEA7A; --cal-3: #B5DB3C; --cal-4: #94BF14; --cal-ink: #16240F;
+
+  --cur-line: #4F8A0B; --cur-fill: #9BD21E; --prev-line: #7B887E; --budget-line: #D4502F; --hatch: rgba(90, 107, 94, .28);
+
+  --bm-bca: #1565B8; --bm-mandiri: #1D5FAE; --bm-jago: #A85200; --bm-gopay: #0B7285; --bm-bibit: #1B7F4B; --bm-other: #4D5D52;
+
+  color-scheme: light;
+  --bg: #F1F4EA; --surface: #FFFFFF; --surface-2: #F6F8F0; --surface-3: #E8EDDF;
+  --ink: #18271F; --ink-2: #3F5045; --muted: #5A6B5E; --line: #E1E7DB; --line-strong: #7A8A7C;
+  --forest: #254B3B; --on-forest: #FFFFFF; --lime: #C5EF3B; --lime-ink: #1D2D16; --mint: #A4DEC8;
+  --income: #2A7552; --expense: #A3394D;
+  --bar: #6A8A58; --over: #B5566A; --budget: #18271F; --pace: #528F2E; --focus: #3C7A0E;
+  --chart-1: #2A7552; --chart-2: #B36A12; --chart-3: #3A68AA; --chart-4: #A3394D; --chart-5: #7452AB; --chart-6: #2F8585; --chart-7: #8A7A12;
+  --scrim: rgba(14, 28, 20, .45); --shadow: 0 10px 30px rgba(38, 63, 39, .08); --shadow-lift: 0 18px 44px rgba(38, 63, 39, .16);
+  --hero-a: #1D4533; --hero-b: #2D7466; --hero-ink: #F4F8EE;
+  --duo-1: #3F6E8C; --duo-2: #2C4F7C; --duo-3: #4A5FA3; --duo-ink: #F3F7EE;
+  --dock: #17281F; --dock-ink: #CFE0C9; --dock-on: #FFFFFF;
+  --ghost: rgba(21, 33, 26, .07);
+  --glow: radial-gradient(70% 36% at 92% 0%, rgba(215, 245, 138, .4), transparent 70%), radial-gradient(60% 36% at 0% 28%, rgba(191, 227, 208, .33), transparent 70%);
+  --wl-bca-1: #59B8F5; --wl-bca-2: #3A9FE8; --wl-bca-ink: #04223F;
+  --wl-mandiri-1: #2E73BD; --wl-mandiri-2: #0F3A73; --wl-mandiri-ink: #FFFFFF;
+  --wl-jago-1: #F8B957; --wl-jago-2: #E07F0A; --wl-jago-ink: #2B1500;
+  --wl-gopay-1: #4CC3E0; --wl-gopay-2: #1593B3; --wl-gopay-ink: #031E27;
+  --wl-bibit-1: #6FD9A4; --wl-bibit-2: #2FA56E; --wl-bibit-ink: #04230F;
+  --wl-other-1: #B9C4BA; --wl-other-2: #7F8F82; --wl-other-ink: #0E1A12;
+  --ok-bg: #DDF3E4; --ok-ink: #1B6040; --warn-bg: #FFF0C7; --warn-ink: #66460A; --bad-bg: #FBE0E3; --bad-ink: #8A2034;
+  --info-bg: #DDEBFA; --info-ink: #1D4F82; --neutral-bg: #E8EDE6; --neutral-ink: #3F5045;
+  --brand-bca-bg: #DCEBF9; --brand-bca-fg: #214C75;
+  --brand-mandiri-bg: #B5E4D2; --brand-mandiri-fg: #1F4F40;
+  --brand-jago-bg: #F8E6A5; --brand-jago-fg: #5B4B14;
+  --brand-gopay-bg: #D9F1FA; --brand-gopay-fg: #0A5169;
+  --brand-bibit-bg: #DFF5EA; --brand-bibit-fg: #145F3F;
+  --brand-other-bg: #DFE6DE; --brand-other-fg: #2F4235;
+  --r-xl: 28px; --r-lg: 22px; --r-md: 14px; --r-sm: 10px;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px;
+  --font-display: 'Lufga', 'Figtree', -apple-system, system-ui, sans-serif;
+  --font-body: 'Lufga', 'Figtree', -apple-system, system-ui, sans-serif;
+  --dur-press: 100ms; --dur-micro: 140ms; --dur-nav: 210ms; --dur-sheet: 280ms; --dur-shared: 340ms; --dur-num: 320ms; --dur-chart: 420ms;
+  --ease: cubic-bezier(.22, .68, .2, 1); --ease-spring: cubic-bezier(.34, 1.4, .5, 1);
+}
+[data-theme="dark"] {
+  --brand-blu-bg: #12354D; --brand-blu-fg: #A9DBFF; --brand-jenius-bg: #10363F; --brand-jenius-fg: #A7E6F3;
+  --bm-blu: #6BC0FF; --bm-jenius: #4FC3E0;
+
+  --brick: #F0714E; --bar-muted: #2F3A31; --lime-edge: #C5EF3B; --cal-1: #35461F; --cal-2: #4B6A1E; --cal-3: #6F9A1B; --cal-4: #A5D21F; --cal-ink: #F4F8EE;
+
+  --cur-line: #C8F23A; --cur-fill: #C8F23A; --prev-line: #8D9A90; --budget-line: #F0714E; --hatch: rgba(141, 154, 144, .3);
+
+  --bm-bca: #6BC0FF; --bm-mandiri: #7FB0F0; --bm-jago: #F2A84B; --bm-gopay: #4FC3E0; --bm-bibit: #6FD9A4; --bm-other: #B9C4BA;
+  color-scheme: dark;
+  --bg: #0F1311; --surface: #1A1F1B; --surface-2: #212722; --surface-3: #2A312B;
+  --ink: #EEF3E9; --ink-2: #C5D0C2; --muted: #A7B5A5; --line: #2C342E; --line-strong: #6C8473;
+  --forest: #A8E0BF; --on-forest: #0F1A14; --lime: #C5EF3B; --lime-ink: #1D2D16; --mint: #A4DEC8;
+  --income: #7BCFA0; --expense: #F1A0AB;
+  --bar: #7E9F6D; --over: #D98C97; --budget: #EEF3E9; --pace: #8CC463; --focus: #C5EF3B;
+  --chart-1: #7BCFA0; --chart-2: #E8A854; --chart-3: #7FA8E0; --chart-4: #F1A0AB; --chart-5: #B79CE8; --chart-6: #6FCBCB; --chart-7: #D6C25A;
+  --scrim: rgba(0, 0, 0, .6); --shadow: 0 10px 30px rgba(0, 0, 0, .35); --shadow-lift: 0 18px 44px rgba(0, 0, 0, .5);
+  --hero-a: #1D4533; --hero-b: #2D7466; --hero-ink: #F4F8EE;
+  --dock: #252B26; --dock-ink: #B9C7B6; --dock-on: #FFFFFF;
+  --ghost: rgba(255, 255, 255, .07);
+  --glow: radial-gradient(70% 34% at 95% 0%, rgba(59, 95, 42, .35), transparent 70%), radial-gradient(60% 36% at 0% 25%, rgba(31, 74, 66, .27), transparent 70%);
+  --ok-bg: #1B4731; --ok-ink: #BFF0D2; --warn-bg: #4A3A12; --warn-ink: #FFD98A; --bad-bg: #4A1F28; --bad-ink: #FFB3BF;
+  --info-bg: #1E3A52; --info-ink: #BFDDF8; --neutral-bg: #2A3A2F; --neutral-ink: #DFE6DE;
+  --brand-bca-bg: #1E3A52; --brand-bca-fg: #CFE5FA;
+  --brand-mandiri-bg: #1F4A3C; --brand-mandiri-fg: #C9F0E0;
+  --brand-jago-bg: #54461A; --brand-jago-fg: #F8E6A5;
+  --brand-gopay-bg: #14404F; --brand-gopay-fg: #CDEEF9;
+  --brand-bibit-bg: #1B4731; --brand-bibit-fg: #CDF5DF;
+  --brand-other-bg: #2A3A2F; --brand-other-fg: #DFE6DE;
+}

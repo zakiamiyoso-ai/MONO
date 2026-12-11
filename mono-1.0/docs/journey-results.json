@@ -1,0 +1,257 @@
+{
+ "environment": "Chromium (Playwright), synthetic backend",
+ "passed": 50,
+ "failed": 0,
+ "results": [
+  {
+   "n": "expense lowers Available to spend by exactly the amount",
+   "pass": true,
+   "d": "13645280 -> 13600280"
+  },
+  {
+   "n": "edit form opens in edit mode with the amount and notes prefilled",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "changing the amount and the note together is refused without losing either input",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "edited note is shown in Activity after it confirms",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "editing keeps the sheet flow clean (no page errors)",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "amount correction changes Available by the difference",
+   "pass": true,
+   "d": "13600280 -> 13595280"
+  },
+  {
+   "n": "after the correction confirms, Available is unchanged and the queue is empty",
+   "pass": true,
+   "d": "13595280 vs 13595280"
+  },
+  {
+   "n": "income raises Available to spend by exactly the amount",
+   "pass": true,
+   "d": "13645280 -> 14645280"
+  },
+  {
+   "n": "income edit saves a note change without touching balances",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "transfer is neutral for Available to spend",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "transfer confirms and the queue is empty",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "Notes autocomplete offers earlier notes as chips",
+   "pass": true,
+   "d": "5"
+  },
+  {
+   "n": "choosing a suggestion fills Notes only",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "amount accepts digits only and groups thousands",
+   "pass": true,
+   "d": "12,345"
+  },
+  {
+   "n": "Save is visible without scrolling at 390x844",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "Save stays reachable when the keyboard inset shrinks the viewport",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "card purchase lowers Available (card debt counts)",
+   "pass": true,
+   "d": "13645280 -> 13345280"
+  },
+  {
+   "n": "card settlement is neutral for Available (cash and debt fall together)",
+   "pass": true,
+   "d": "13345280 vs 13345280"
+  },
+  {
+   "n": "allocating to a pocket lowers Available by the amount",
+   "pass": true,
+   "d": "13645280 -> 13445280"
+  },
+  {
+   "n": "releasing the same amount restores Available",
+   "pass": true,
+   "d": "13645280 vs 13645280"
+  },
+  {
+   "n": "investment contribution lowers Available by the amount",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "investment detail opens",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "bill payment is accepted and the sheet closes",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "the paid bill is marked \"(paid)\" for the period",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "foreign amount converts with the stored rate shown",
+   "pass": true,
+   "d": "108"
+  },
+  {
+   "n": "trip expense saved on this device with the foreign amount",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "Income mode shows its own chart",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "transaction detail opens from a category page",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "theme switch changes the page background and returns",
+   "pass": true,
+   "d": "rgb(15, 19, 17) / rgb(241, 244, 234)"
+  },
+  {
+   "n": "theme switching does not change financial figures",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "rapid Income/Expenses toggling ends in a consistent final state",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "rapid tab taps end on the last tab with no page error",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "rapid donut taps settle on a coherent state (centre text matches the selection)",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "digits occupy equal cells (1111111, 8888888 and 1234567 are the same width)",
+   "pass": true,
+   "d": "{\"ones\":232.359375,\"eights\":232.359375,\"mixed\":232.359375,\"live\":255.75,\"samples\":[255.78125,255.78125,255.78125,255.78125,255.78125,255.78125,255.78125,255.78125]}"
+  },
+  {
+   "n": "no horizontal layout shift while a number rolls",
+   "pass": true,
+   "d": "[255.78125,255.78125,255.78125,255.78125,255.78125,255.78125,255.78125,255.78125]"
+  },
+  {
+   "n": "reduced motion leaves no running Web Animations after a mode switch",
+   "pass": true,
+   "d": "0"
+  },
+  {
+   "n": "reduced motion: monthly bars are at their final heights immediately",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "touch drag across the daily chart moves the selected day",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "touch scrub across monthly bars changes the selected period",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "swiping down a dirty form does not discard it (it asks)",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "touch drag around the donut selects categories and the centre follows",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "no page errors in gesture flows",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "Trip toggle switches Total to Daily budget with a crossfade",
+   "pass": true,
+   "d": "{\"mode\":\"daily\",\"daily\":\"1\",\"total\":\"0\",\"txt\":\"Allowance today\\nRp 821,160\\nSpent today\\nRp 522,720\\nAverage per day\\nRp 2,857,680\"}"
+  },
+  {
+   "n": "the chosen budget view survives a re-render",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "and switches back to Total",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "opening a category page animates the monthly bars (entrance)",
+   "pass": true,
+   "d": "2"
+  },
+  {
+   "n": "bars settle, and selecting another period does not replay the entrance",
+   "pass": true,
+   "d": "0/0"
+  },
+  {
+   "n": "page errors stay empty through the chart choreography",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "pocket name and target edit is queued, confirmed and shown",
+   "pass": true,
+   "d": ""
+  },
+  {
+   "n": "privacy mode blurs sensitive values",
+   "pass": true,
+   "d": "blur(7px)"
+  }
+ ]
+}
